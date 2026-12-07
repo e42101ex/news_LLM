@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社群熱門 · 2026-12-07</title>
+<meta name="description" content="2026-12-07 社群熱門：台灣即時熱搜 10 則、網路溫度計 8 篇、台灣社群排行 10 平台、Bluesky 話題 12 個、AI 貼文 18 篇。">
+<style>
+:root{
+  --bg:#faf9f7; --card:#ffffff; --ink:#1c1b19; --muted:#6b6862; --line:#e6e2db;
+  --accent:#b4532a; --accent-soft:#f4e8e2; --badge:#efece6;
+  --shadow:0 1px 2px rgba(28,27,25,.05), 0 8px 24px -16px rgba(28,27,25,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#16150f; --card:#1f1e18; --ink:#efece4; --muted:#a09b90; --line:#302e26;
+    --accent:#e8875a; --accent-soft:#2c231d; --badge:#2a2822;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -16px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink); line-height:1.65;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:820px; margin:0 auto; padding:32px 20px 72px}
+header{border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:8px}
+h1{font-size:clamp(1.6rem,4.5vw,2.3rem); margin:0 0 6px; letter-spacing:-.02em}
+h1 a{text-decoration:none}
+.meta{color:var(--muted); font-size:.85rem; display:flex; flex-wrap:wrap; gap:6px 14px}
+.cat{
+  margin:44px 0 16px; font-size:.8rem; font-weight:700; letter-spacing:.12em;
+  color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:12px;
+}
+.cat::after{content:""; flex:1; height:1px; background:var(--line)}
+/* 限定在 .details 內：否則 padding 會誤套到 <article class="brief"> 上，
+   讓 brief 的縮圖撐不滿卡片寬度 */
+.details article{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:20px 22px; margin-bottom:14px; box-shadow:var(--shadow);
+}
+.details article.hot{border-left:3px solid var(--accent)}
+.head{display:flex; gap:16px; align-items:flex-start}
+.head .body{flex:1; min-width:0}
+.thumb{
+  flex:0 0 132px; width:132px; margin-top:2px;
+  border-radius:8px; overflow:hidden; background:var(--badge);
+}
+.thumb img{display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover}
+h3{font-size:1.12rem; margin:0 0 10px; line-height:1.45; letter-spacing:-.01em}
+.summary{margin:0 0 14px; color:var(--ink)}
+.row{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px}
+.badge{
+  font-size:.72rem; padding:2px 9px; border-radius:99px; background:var(--badge);
+  color:var(--muted); white-space:nowrap;
+}
+.badge.pri{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.links{list-style:none; margin:0; padding:0; border-top:1px dashed var(--line); padding-top:12px}
+.links li{display:flex; gap:10px; align-items:baseline; padding:3px 0; font-size:.88rem}
+.links .src{
+  flex:0 0 auto; min-width:104px; color:var(--accent); font-weight:600; font-size:.78rem;
+}
+.links a{text-decoration:none; border-bottom:1px solid transparent}
+.links a:hover{border-bottom-color:var(--accent)}
+.links time{flex:0 0 auto; margin-left:auto; color:var(--muted); font-size:.75rem; font-variant-numeric:tabular-nums}
+footer{margin-top:56px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem}
+footer .srcs{margin-top:8px; line-height:1.9}
+.empty{background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:40px; text-align:center; color:var(--muted)}
+/* ── 分類選單（吸頂） ── */
+.tabs{
+  position:sticky; top:0; z-index:20; margin:0 -20px 4px; padding:10px 20px;
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+  display:flex; flex-wrap:wrap; gap:6px; scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{
+  flex:0 0 auto; text-decoration:none; font-size:.85rem; font-weight:600;
+  padding:6px 13px; border-radius:99px; color:var(--muted);
+  border:1px solid var(--line); background:var(--card); white-space:nowrap;
+  transition:color .15s, border-color .15s;
+}
+.tabs a:hover{color:var(--accent); border-color:var(--accent)}
+.tabs a b{font-weight:600; opacity:.55; margin-left:4px; font-size:.78rem}
+
+/* ── 分類 brief ── */
+.briefs{
+  display:grid; gap:16px; margin:22px 0 12px;
+  grid-template-columns:repeat(auto-fill, minmax(210px, 1fr));
+  /* 突破 .wrap 的 820px，讓 brief 有 4-5 欄；下方文章維持窄版好閱讀 */
+  position:relative; left:50%; transform:translateX(-50%);
+  width:min(1180px, calc(100vw - 40px));
+}
+.brief{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column;
+}
+/* 比例放在 <img> 上而不是容器上：容器有 aspect-ratio 時，flex 版面會先決定高度
+   再用比例反推寬度，導致圖片撐不滿卡片。讓 img 自己撐出高度最穩。 */
+.brief-hero{display:block; position:relative; background:var(--badge); overflow:hidden}
+.brief-hero img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover}
+.brief-hero.broken{aspect-ratio:auto; background:none}   /* 圖掛掉時只留分類標籤 */
+.brief-hero.broken .brief-tag{position:static; display:inline-block}
+.brief-tag{
+  position:absolute; left:0; top:0; padding:4px 10px; font-size:.72rem; font-weight:700;
+  color:#fff; background:var(--accent); letter-spacing:.03em;
+}
+.brief-tag.plain{position:static; align-self:flex-start; margin-bottom:8px}  /* flex 子項要用 align-self 才不會被拉滿 */
+.brief-body{padding:12px 14px 14px; display:flex; flex-direction:column; flex:1}
+.brief-lead{
+  margin:0 0 10px; font-size:.97rem; line-height:1.42; font-weight:700; letter-spacing:-.01em;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+.brief-lead a{text-decoration:none}
+.brief-lead a:hover{color:var(--accent)}
+.brief-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+.brief-list li{padding:8px 0; border-bottom:1px solid var(--line); font-size:.85rem; line-height:1.45}
+.brief-list a{
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.brief-list li:last-child{border-bottom:0}
+.brief-list a{text-decoration:none; color:var(--muted)}
+.brief-list a:hover{color:var(--accent)}
+.brief-more{
+  margin-top:auto; padding-top:10px; font-size:.78rem; color:var(--accent);
+  text-decoration:none; font-weight:600;
+}
+.brief{padding:0; margin:0}
+.details{margin-top:40px; padding-top:8px; border-top:2px solid var(--ink)}
+.details-label{font-size:.8rem; font-weight:700; letter-spacing:.12em; color:var(--muted); margin:14px 0 0}
+h2.cat{scroll-margin-top:66px}
+article{scroll-margin-top:66px}
+
+@media (max-width:520px){
+  .briefs{grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px;
+          width:calc(100vw - 32px)}
+  .brief-lead{font-size:.9rem}
+  .head{gap:12px}
+  .thumb{flex-basis:96px; width:96px}
+  .links li{flex-wrap:wrap}
+  .links .src{min-width:0}
+  .links time{margin-left:0}
+}
+
+/* ── 分頁選單（AI 新聞 / 社群熱門） ── */
+.sections{display:flex; gap:8px; margin:0 0 14px}
+.sections a{
+  text-decoration:none; font-size:.95rem; font-weight:700; letter-spacing:.01em;
+  padding:8px 2px; color:var(--muted); border-bottom:3px solid transparent;
+}
+.sections a:hover{color:var(--ink)}
+.sections a.on{color:var(--ink); border-bottom-color:var(--accent)}
+
+/* ── 社群熱門頁 ── */
+.briefs.compact{align-items:start}   /* 熱搜卡片依內容高度，不要被拉齊 */
+.trend-rank{
+  position:absolute; right:0; top:0; padding:4px 9px; font-size:.72rem; font-weight:700;
+  color:#fff; background:rgba(0,0,0,.55); backdrop-filter:blur(2px);
+}
+.trend-meta{font-size:.78rem; color:var(--muted); margin:0 0 8px}
+.pills{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px}
+.pill{
+  display:flex; align-items:baseline; gap:7px; text-decoration:none;
+  background:var(--card); border:1px solid var(--line); border-radius:99px;
+  padding:7px 14px; font-size:.86rem; box-shadow:var(--shadow);
+}
+.pill:hover{border-color:var(--accent)}
+.pill b{font-weight:700}
+.pill span{font-size:.76rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.pill.hot b{color:var(--accent)}
+.kol-list{margin:0 0 4px; padding-left:0; list-style:none; counter-reset:kol}
+.kol-list li{
+  counter-increment:kol; display:flex; gap:9px; align-items:baseline;
+  padding:8px 0; border-bottom:1px solid var(--line); font-size:.9rem;
+  overflow-wrap:anywhere;
+}
+.kol-list li:last-child{border-bottom:0}
+.kol-list li::before{
+  content:"No." counter(kol); flex:0 0 auto; font-size:.74rem; font-weight:700;
+  color:var(--accent); font-variant-numeric:tabular-nums;
+}
+.posts{list-style:none; margin:0; padding:0}
+.post{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:16px 18px; margin-bottom:12px; box-shadow:var(--shadow);
+  display:flex; gap:14px; align-items:flex-start;
+}
+.post-body{flex:1; min-width:0}
+.post-who{font-size:.8rem; color:var(--muted); margin-bottom:6px}
+.post-who a{color:var(--accent); font-weight:600; text-decoration:none}
+.post-text{margin:0 0 10px; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6}
+.post-stats{display:flex; gap:14px; font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.post-stats a{color:var(--accent); text-decoration:none; margin-left:auto; font-weight:600}
+.post-thumb{flex:0 0 96px; width:96px; border-radius:8px; overflow:hidden; background:var(--badge)}
+.post-thumb img{display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover}
+.note{
+  background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent);
+  border-radius:8px; padding:12px 16px; margin:0 0 18px; font-size:.83rem; color:var(--muted);
+}
+@media (max-width:520px){
+  .post{padding:14px}
+  .post-thumb{flex-basis:72px; width:72px}
+}
+</style></head>
+<body>
+<div class="wrap">
+<nav class="sections" aria-label="分頁">
+  <a href="../../index.html">AI 相關新聞</a>
+  <a href="../../social/index.html" class="on">社群熱門</a>
+  <a href="../../hamster.html">鼠鼠天地</a>
+</nav><header>
+  <h1><a href="../../social/index.html">社群熱門</a></h1>
+  <div class="meta">
+    <span>2026-12-07</span>
+    <span>10 熱搜 · 8 溫度計 · 10 平台排行 · 3 KOL 榜 · 12 話題 · 18 貼文</span>
+    <span>收錄近 30 小時</span>
+    <span>更新於 12/07 08:10</span>
+    <a href="../../social/archive/index.html">歷史存檔</a>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="區塊">
+  <a href="#tw">台灣即時熱搜<b>10</b></a>
+<a href="#dv">網路溫度計<b>8</b></a><a href="#boards">台灣社群排行<b>10</b></a><a href="#kol">意見領袖 TOP 3<b>3</b></a>  <a href="#bsky">Bluesky 熱門話題<b>12</b></a>
+  <a href="#posts">AI 熱門貼文<b>18</b></a>
+</nav>
+
+
+<h2 class="cat" id="tw">台灣即時熱搜</h2>
+<section class="briefs compact">
+  <article class="brief">
+    <a class="brief-hero" href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/fcb9c9fb8ecb97b5.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">1</span>
+<span class="trend-rank">500+ 次搜尋</span>    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead">
+        <a href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">灰狼對快艇</a>
+      </h3>
+      <ul class="brief-list">
+        <li>
+          <a href="https://tw.sports.yahoo.com/news/nba-%E4%BA%BA%E4%B8%8D%E5%9C%A8%E5%BD%B1%E9%9F%BF%E5%8A%9B%E5%9C%A8-%E7%81%B0%E7%8B%BC%E9%9A%8A%E5%8F%8B%E7%9B%9B%E8%AE%9A-edwards-010726470.html" target="_blank" rel="noopener noreferrer">NBA》人不在影響力在 灰狼隊友盛讚 Edwards</a>
+<div class="post-who">Yahoo運動</div>        </li>
+        <li>
+          <a href="https://www.sportsv.net/articles/129732" target="_blank" rel="noopener noreferrer">灰狼後衛Bones Hyland在火場失去至親、差點無法打球，用32分絕殺告訴你什麼是感恩！ - NBA - 籃球</a>
+<div class="post-who">運動視界Sports Vision</div>        </li>
+        <li>
+          <a href="https://sports.ettoday.net/news/3283262" target="_blank" rel="noopener noreferrer">勇士棄將到明尼蘇達變頂級前鋒！庫明加明夏有望迎天價肥約</a>
+<div class="post-who">ETtoday運動雲</div>        </li>
+      </ul>
+    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/0a10c2c12514d75b.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">2</span>
+<span class="trend-rank">200+ 次搜尋</span>    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead">
+        <a href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">聽證會</a>
+      </h3>
+      <ul class="brief-list">
+        <li>
+          <a href="https://ec.ltn.com.tw/article/breakingnews/5664560" target="_blank" rel="noopener noreferrer">質詢黃仁勳的美參議員被揭收Anthropic捐款 19人涉款逾120萬美元</a>
+<div class="post-who">自由財經</div>        </li>
+        <li>
+          <a href="https://tw.stock.yahoo.com/news-story/b744cb40-5faf-4d86-9131-2685a376bcc8" target="_blank" rel="noopener noreferrer">黃仁勳出席美國國會聽證會｜新聞事件整理與重點摘要</a>
+<div class="post-who">Yahoo股市</div>        </li>
+        <li>
+          <a href="https://www.rti.org.tw/news?uid=3&amp;pid=1055870" target="_blank" rel="noopener noreferrer">輝達醜聞壯大美國會對中鷹派聲勢 考驗川普休戰路線</a>
+<div class="post-who">Rti 中央廣播電臺</div>        </li>
+      </ul>
+    </div>
+  </article>
+  <article class="brief">
+    <div class="brief-body">
+<span class="brief-tag plain">3</span>      <h3 class="brief-lead">
+        <a href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">營業額</a>
+      </h3>
+<p class="trend-meta">100+ 次搜尋</p>      <p class="trend-meta">（這個熱搜目前沒有相關新聞）</p>
+    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/b8f6c20b44849d6c.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">4</span>
+<span class="trend-rank">1000+ 次搜尋</span>    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead">
+        <a href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">股利</a>
+      </h3>
+      <ul class="brief-list">
+        <li>
+          <a href="https://tw.stock.yahoo.com/news/%E5%B9%B4%E9%A0%98200%E8%90%AC%E8%82%A1%E6%81%AF%E4%B8%8D%E7%94%A8%E7%B9%B3%E7%A8%85%E9%82%84%E5%80%92%E8%B3%BA-%E9%81%94%E4%BA%BA%E6%8F%AD%E5%AF%86etf%E9%85%8D%E6%81%AF%E5%B7%AE%E7%95%B0-150%E8%90%AC%E8%82%A1%E5%88%A9%E5%8F%8D%E7%B9%B3%E8%BF%9130%E8%90%AC-012000456.html" target="_blank" rel="noopener noreferrer">年領200萬股息不用繳稅還倒賺？達人揭密ETF配息差異 150萬股利反繳近30萬</a>
+<div class="post-who">Yahoo股市</div>        </li>
+        <li>
+          <a href="https://money.udn.com/money/story/6710/9923930" target="_blank" rel="noopener noreferrer">存股族報稅怎麼選？股利合併或分開計稅先看兩個數字 | 稅務法規 | 金融</a>
+<div class="post-who">經濟日報</div>        </li>
+        <li>
+          <a href="https://today.line.me/tw/v3/article/wJX678E" target="_blank" rel="noopener noreferrer">領了20萬股息卻被扣稅？超馬芭樂教你合法「愛台灣不繳稅」！比0055更抗跌、配息翻倍的避險神隊友曝光！</a>
+<div class="post-who">LINE TODAY</div>        </li>
+      </ul>
+    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/d185617a2a71ebfa.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">5</span>
+<span class="trend-rank">200+ 次搜尋</span>    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead">
+        <a href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">尼克對巫師</a>
+      </h3>
+      <ul class="brief-list">
+        <li>
+          <a href="https://udn.com/news/story/7002/9923008" target="_blank" rel="noopener noreferrer">NBA／衛冕冠軍尼克怎麼了？開季12勝10敗 布朗森點明致命問題</a>
+<div class="post-who">udn</div>        </li>
+        <li>
+          <a href="https://www.juksy.com/article/156887" target="_blank" rel="noopener noreferrer">NBA／衛冕尼克開季12勝10敗！布朗森 Jalen Brunson 點名致命問題在關鍵時刻</a>
+<div class="post-who">JUKSY 街星</div>        </li>
+        <li>
+          <a href="https://basketball.fanpiece.com/nolookpass/Perkins-%E4%B8%8D%E6%93%94%E5%BF%83%E7%B4%90%E7%B4%84%E4%BA%BA%E9%96%8B%E5%AD%A3%E4%BD%8E%E6%BD%AE-%E8%A1%9B%E5%86%95%E8%BB%8D%E5%BA%95%E8%98%8A%E4%BB%8D%E5%9C%A8-%E5%95%8F%E9%A1%8C%E5%9C%A8%E4%BA%BA%E5%BF%83-c1520468.html" target="_blank" rel="noopener noreferrer">Perkins 不擔心紐約人開季低潮：衛冕軍底蘊仍在，問題在人心| No Look Pass</a>
+<div class="post-who">籃球地帶</div>        </li>
+      </ul>
+    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/af326a19272c0b68.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">6</span>
+<span class="trend-rank">500+ 次搜尋</span>    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead">
+        <a href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">衛星</a>
+      </h3>
+      <ul class="brief-list">
+        <li>
+          <a href="https://www.cnn.com/2026/12/06/politics/china-space-weapon-intercepts-missile-in-test" target="_blank" rel="noopener noreferrer">Chinese space weapon intercepted a missile in test, US admiral says</a>
+<div class="post-who">CNN</div>        </li>
+        <li>
+          <a href="https://www.nytimes.com/2026/12/05/us/politics/china-tested-space-based-weapon.html" target="_blank" rel="noopener noreferrer">China Tested a Space-Based Weapon, U.S. Official Says</a>
+<div class="post-who">The New York Times</div>        </li>
+        <li>
+          <a href="https://www.reuters.com/business/aerospace-defense/chinas-brazen-weapon-test-lifts-veil-space-warfare-us-admiral-says-2026-12-05/" target="_blank" rel="noopener noreferrer">China&#39;s &#39;brazen&#39; weapon test lifts veil on space warfare, US admiral says</a>
+<div class="post-who">Reuters</div>        </li>
+      </ul>
+    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/873d9adf1e229769.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">7</span>
+<span class="trend-rank">200+ 次搜尋</span>    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead">
+        <a href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">汪希苓</a>
+      </h3>
+      <ul class="brief-list">
+        <li>
+          <a href="https://tw.news.yahoo.com/%E6%B1%AA%E5%B8%8C%E8%8B%9397%E6%AD%B2%E8%BE%AD%E4%B8%96-%E6%B1%9F%E5%8D%97%E6%A1%88%E6%88%90%E6%AD%B7%E5%8F%B2%E8%AC%8E%E5%9C%98-201000028.html" target="_blank" rel="noopener noreferrer">汪希苓97歲辭世 江南案成歷史謎團</a>
+<div class="post-who">Yahoo新聞</div>        </li>
+        <li>
+          <a href="https://udn.com/news/story/10930/9924121" target="_blank" rel="noopener noreferrer">江南案主角、前情報局長汪希苓辭世 享耆壽98歲</a>
+<div class="post-who">UDN</div>        </li>
+        <li>
+          <a href="https://www.mirrormedia.mg/story/20261207edi003" target="_blank" rel="noopener noreferrer">「江南案」遭判無期徒刑！前軍事情報局長汪希苓離世 享耆壽97歲</a>
+<div class="post-who">鏡週刊Mirror Media</div>        </li>
+      </ul>
+    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/7083241d805cf8c1.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">8</span>
+<span class="trend-rank">1000+ 次搜尋</span>    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead">
+        <a href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">雷霆對湖人</a>
+      </h3>
+      <ul class="brief-list">
+        <li>
+          <a href="https://sports.sina.cn/nba/other/2026-12-06/detail-inkcemrw4159497.d.html?vt=4" target="_blank" rel="noopener noreferrer">ESPN预测胜率：西部第三的湖人仅43.8% 伤兵满营的雷霆竟56.2%</a>
+<div class="post-who">新浪网</div>        </li>
+        <li>
+          <a href="https://m.hupu.com/bbs/644463888" target="_blank" rel="noopener noreferrer">[流言板]名记：湖人飞机因龙卷风预警备降堪萨斯城，23点才抵达俄城</a>
+<div class="post-who">手机虎扑网</div>        </li>
+        <li>
+          <a href="https://m.sohu.com/a/1111072177_120985647?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334" target="_blank" rel="noopener noreferrer">湖人vs雷霆前瞻：雷霆状态低迷遇强势湖人！能否守住主场完成强势反弹？</a>
+<div class="post-who">Sohu</div>        </li>
+      </ul>
+    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/7d6347031acf406f.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">9</span>
+<span class="trend-rank">200+ 次搜尋</span>    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead">
+        <a href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">騎士對魔術</a>
+      </h3>
+      <ul class="brief-list">
+        <li>
+          <a href="https://www.espn.com/nba/preview/_/gameId/401937098" target="_blank" rel="noopener noreferrer">Magic vs. Cavaliers (Dec 6, 2026) Pregame</a>
+<div class="post-who">ESPN</div>        </li>
+        <li>
+          <a href="https://sports.yahoo.com/nba/articles/cavs-vs-magic-game-thread-230000876.html" target="_blank" rel="noopener noreferrer">Cavs vs. Magic game thread</a>
+<div class="post-who">Yahoo Sports</div>        </li>
+        <li>
+          <a href="https://www.fearthesword.com/cavs-injury-report/55161/cavs-vs-magic-preview-how-to-watch-odds-and-injury-report" target="_blank" rel="noopener noreferrer">Cavs vs. Magic: Preview, how to watch, odds, and injury report</a>
+<div class="post-who">Fear The Sword</div>        </li>
+      </ul>
+    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/4416dcd5da7c28ee.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">10</span>
+<span class="trend-rank">1000+ 次搜尋</span>    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead">
+        <a href="https://trends.google.com/trending/rss?geo=TW" target="_blank" rel="noopener noreferrer">汽車拖吊</a>
+      </h3>
+      <ul class="brief-list">
+        <li>
+          <a href="https://news.pts.org.tw/article/838857" target="_blank" rel="noopener noreferrer">國道拖吊費30年首調漲 2027年元旦起漲10%至20%</a>
+<div class="post-who">公視新聞</div>        </li>
+        <li>
+          <a href="https://www.rti.org.tw/news?uid=3&amp;pid=1055845" target="_blank" rel="noopener noreferrer">國道、快速公路拖救費2027元旦起調漲 最高漲2成</a>
+<div class="post-who">Rti 中央廣播電臺</div>        </li>
+        <li>
+          <a href="https://www.storm.mg/lifestyle/11188218" target="_blank" rel="noopener noreferrer">交通部宣布重要新制！「國道開車2大新規」2027全台統一實施， 拖吊收費一次看</a>
+<div class="post-who">風傳媒</div>        </li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<h2 class="cat" id="dv">網路溫度計 熱門話題</h2>
+<section class="briefs compact">
+  <article class="brief">
+    <a class="brief-hero" href="https://dailyview.tw/popular/detail/34265" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/367b2db30004ec55.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+<span class="brief-tag">生活</span><span class="trend-rank">2026.12.06</span>    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead">
+        <a href="https://dailyview.tw/popular/detail/34265" target="_blank" rel="noopener noreferrer">2026家庭最愛品牌揭曉！10大類別冠軍一次看　教育最不能省、近4成家長願花錢買時間</a>
+      </h3>
+<p class="trend-meta">《未來親子》攜手《網路溫度計DailyView》，透過網路聲量及1,457份有效問卷，揭曉百大品牌評比、家庭消費趨勢與品牌信任關鍵。</p>    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://dailyview.tw/popular/detail/34263" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/e9765e5b6f4e6395.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+<span class="brief-tag">娛樂</span><span class="trend-rank">2026.12.06</span>    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead">
+        <a href="https://dailyview.tw/popular/detail/34263" target="_blank" rel="noopener noreferrer">2026年度回顧PLAY！三大串流平台新玩法、榜單一次看</a>
+      </h3>
+<p class="trend-meta">Spotify、KKBOX、YouTube年度回顧登場！從AI點播、音樂雙胞胎到鐵粉認證，三大平台新功能、查詢方式及年度熱門音樂榜單全攻略。</p>    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://dailyview.tw/popular/detail/34264" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/c80d914c133a9d27.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+<span class="brief-tag">生活</span><span class="trend-rank">2026.12.05</span>    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead">
+        <a href="https://dailyview.tw/popular/detail/34264" target="_blank" rel="noopener noreferrer">2026台北聖誕樹盤點！20米聖誕樹、寶可夢、哥吉拉　3大雙北耶誕打卡路線</a>
+      </h3>
+<p class="trend-meta">懶人包｜從信義區20米金色聖誕樹、史努比與寶可夢造景，到卡娜赫拉主題燈區，整理雙北熱門耶誕主題拍照景點、展期資訊及週末踩點路線。</p>    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://dailyview.tw/popular/detail/34262" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/81d9d031d3f4572c.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+<span class="brief-tag">生活</span><span class="trend-rank">2026.12.05</span>    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead">
+        <a href="https://dailyview.tw/popular/detail/34262" target="_blank" rel="noopener noreferrer">日本人的「師走」是什麼？從年越蕎麥麵、暖心關東煮到達摩祈願　感受日本文化的歲末靜好</a>
+      </h3>
+<p class="trend-meta">東京12月師走（日文：しわす / Shiwasu）文化指南，日本有哪些歲末迎新習俗？帶你快速認識日本的飲食文化與傳統儀式。</p>    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://dailyview.tw/popular/detail/34260" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/d44eee0f88eb9315.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+<span class="brief-tag">娛樂</span><span class="trend-rank">2026.12.04</span>    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead">
+        <a href="https://dailyview.tw/popular/detail/34260" target="_blank" rel="noopener noreferrer">Spotify、KKBOX 2026年度回顧登場！你的音樂品味幾歲？誰是你聽最多次的歌手？</a>
+      </h3>
+<p class="trend-meta">2026年度回顧怎麼看？整理兩平台App入口和抽大阪雙人機票的方法。</p>    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://dailyview.tw/popular/detail/34259" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/8c2c325f4ab225df.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+<span class="brief-tag">娛樂</span><span class="trend-rank">2026.12.04</span>    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead">
+        <a href="https://dailyview.tw/popular/detail/34259" target="_blank" rel="noopener noreferrer">《百日謊言》結局為何哭倒觀眾？收視率創tvN年度新高　3部時代虐戀韓劇推薦</a>
+      </h3>
+<p class="trend-meta">金裕貞、朴珍榮主演《百日謊言》迎來催淚結局，兩人詮釋日治時期的諜報愛情引發熱議；另推薦《陽光先生》、《雪降花》、《五月的青春》3部歷史虐戀韓劇。</p>    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://dailyview.tw/popular/detail/34257" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/36c4b6e4be29c9da.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+<span class="brief-tag">時事</span><span class="trend-rank">2026.12.04</span>    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead">
+        <a href="https://dailyview.tw/popular/detail/34257" target="_blank" rel="noopener noreferrer">社群炸鍋TOP 3｜普發2萬需4700億引熱議　蔡康永、小S合體節目暫緩　徐佳瑩新專輯登場</a>
+      </h3>
+<p class="trend-meta">往下滑！快速看懂過去24小時網路聲量熱議三件事與各方立場</p>    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://dailyview.tw/popular/detail/34234" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/d09d42b958d4c5e4.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+<span class="brief-tag">生活</span><span class="trend-rank">2026.12.04</span>    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead">
+        <a href="https://dailyview.tw/popular/detail/34234" target="_blank" rel="noopener noreferrer">全臺十大熱門商圈排名揭曉！逢甲聲量飆破15萬筆奪冠　臺中購物節助攻觀光消費熱潮</a>
+      </h3>
+<p class="trend-meta">逢甲商圈稱霸全臺、士林與寧夏夜市緊追其後！本文透過網路聲量揭曉十大人氣商圈排行，解析熱門商圈特色及觀光消費趨勢。</p>    </div>
+  </article>
+</section>
+
+<h2 class="cat" id="boards">台灣社群排行</h2>
+<p class="note">Social Lab（OpView 社群口碑資料庫）每週彙整各平台熱門事件。榜上的數據以圖表呈現，
+  這裡列出每週彙整的標題與觀測期間，點進去看完整排行。</p>
+<section class="briefs compact">
+  <article class="brief">
+    <a class="brief-hero" href="https://www.social-lab.cc/2026/11/leaderboard/%e5%85%ab%e5%8d%a6%e7%89%88%e7%86%b1%e8%ad%b02028%e8%97%8d%e7%99%bd%e5%b1%80%e5%8b%a2-%e7%9c%8b%e5%a5%bd%e9%bb%83%e5%9c%8b%e6%98%8c%e6%88%90%e6%9c%80%e5%a4%a7%e8%b4%8f%e5%ae%b6%ef%bc%9f%ef%bd%9cptt/" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/522292937edd3e92.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">PTT</span>
+    </a>
+    <div class="brief-body">
+      <ul class="brief-list">
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/%e5%85%ab%e5%8d%a6%e7%89%88%e7%86%b1%e8%ad%b02028%e8%97%8d%e7%99%bd%e5%b1%80%e5%8b%a2-%e7%9c%8b%e5%a5%bd%e9%bb%83%e5%9c%8b%e6%98%8c%e6%88%90%e6%9c%80%e5%a4%a7%e8%b4%8f%e5%ae%b6%ef%bc%9f%ef%bd%9cptt/" target="_blank" rel="noopener noreferrer">八卦版熱議2028藍白局勢 看好黃國昌成最大贏家？｜PTT熱門事件</a>
+<div class="post-who">11/23–11/29</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/%e8%b3%b4%e7%91%9e%e9%9a%86%e8%b3%87%e7%94%a2%e9%85%8d%e7%bd%ae%e9%81%ad%e8%b3%aa%e7%96%91-%e5%8f%b0%e8%82%a1%e5%a4%a7%e8%b7%8c%e5%bc%95%e8%82%a1%e7%a5%a8%e7%89%88%e7%86%b1%e8%ad%b0%ef%bd%9cptt/" target="_blank" rel="noopener noreferrer">賴瑞隆資產配置遭質疑 台股大跌引股票版熱議｜PTT熱門事件</a>
+<div class="post-who">11/16–11/22</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/%e9%bb%83%e4%bb%81%e5%8b%b3%e7%81%ab%e9%80%9f%e8%be%ad%e8%81%b7%e5%85%a8%e7%b6%b2%e9%9c%87%e9%a9%9a%ef%bc%81-%e7%be%85%e5%a4%a7%e4%bd%91%ef%bc%9a%e5%a5%b3%e4%ba%ba%e6%b2%92%e7%94%9f%e5%ad%a9%e5%ad%90/" target="_blank" rel="noopener noreferrer">黃仁勳火速辭職全網震驚！ 羅大佑：女人沒生孩子不會關心下一代｜PTT熱門事件</a>
+<div class="post-who">11/09–11/15</div>        </li>
+      </ul>
+      <a class="brief-more" href="https://www.social-lab.cc/ptt_charts/" target="_blank" rel="noopener noreferrer">PTT排行榜 →</a>
+    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://www.social-lab.cc/2026/11/leaderboard/%e8%ac%9d%e9%be%8d%e4%bb%8b%e6%95%97%e9%81%b8%e7%99%bc%e6%96%87%e6%84%9f%e8%ac%9d%e9%81%b8%e6%b0%91%e6%94%af%e6%8c%81-%e7%95%99%e8%a8%80%e5%8d%80%e5%8a%9b%e6%8c%ba%ef%bc%9a%e5%9b%9b%e5%b9%b4%e5%be%8c/" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/373fa8aa383b6f89.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">Facebook</span>
+    </a>
+    <div class="brief-body">
+      <ul class="brief-list">
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/%e8%ac%9d%e9%be%8d%e4%bb%8b%e6%95%97%e9%81%b8%e7%99%bc%e6%96%87%e6%84%9f%e8%ac%9d%e9%81%b8%e6%b0%91%e6%94%af%e6%8c%81-%e7%95%99%e8%a8%80%e5%8d%80%e5%8a%9b%e6%8c%ba%ef%bc%9a%e5%9b%9b%e5%b9%b4%e5%be%8c/" target="_blank" rel="noopener noreferrer">謝龍介敗選發文感謝選民支持 留言區力挺：四年後還會投你！｜Facebook熱門事件</a>
+<div class="post-who">11/23–11/29</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/%e6%b4%8b%e6%b5%81%e5%9c%a8%e6%b7%a1%e6%b0%b4%e6%b2%b3%e6%92%92%e5%86%a5%e7%b4%99%ef%bc%9f-%e6%99%ae%e7%99%bc2%e8%90%ac%e4%b8%89%e8%ae%80%e9%80%9a%e9%81%8e%e5%bc%95%e7%86%b1%e8%ad%b0%ef%bc%81%ef%bd%9c/" target="_blank" rel="noopener noreferrer">洋流在淡水河撒冥紙？ 普發2萬三讀通過引熱議！｜Facebook熱門事件</a>
+<div class="post-who">11/16–11/22</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/%e8%94%a1%e8%8b%b1%e6%96%87%e5%9b%9e%e6%87%89%e7%be%85%e5%a4%a7%e4%bd%91%e8%a8%80%e8%ab%96-%e8%ac%9d%e9%be%8d%e4%bb%8b%ef%bc%9a%e6%88%91%e5%8f%aa%e5%9c%a8%e6%84%8f%e9%81%b8%e5%be%8c%e8%83%bd%e6%94%b9/" target="_blank" rel="noopener noreferrer">蔡英文回應羅大佑言論 謝龍介：我只在意選後能改變台南｜Facebook熱門事件</a>
+<div class="post-who">11/09–11/15</div>        </li>
+      </ul>
+      <a class="brief-more" href="https://www.social-lab.cc/facebook-charts/" target="_blank" rel="noopener noreferrer">Facebook排行榜 →</a>
+    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://www.social-lab.cc/2026/11/leaderboard/%e5%8d%a1%e5%8f%8b%e5%9b%a0%e8%a9%90%e6%ac%ba%e5%b0%87%e5%85%a5%e7%9b%a3%e7%99%bc%e6%96%87%e6%b1%82%e5%8a%a9-%e6%9c%89%e7%95%99%e8%a8%80%e6%89%b9%e8%a9%95%e4%b9%9f%e6%9c%89%e4%ba%ba%e6%ba%ab%e9%a6%a8/" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/57c730b53ac3d0f4.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">Dcard</span>
+    </a>
+    <div class="brief-body">
+      <ul class="brief-list">
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/%e5%8d%a1%e5%8f%8b%e5%9b%a0%e8%a9%90%e6%ac%ba%e5%b0%87%e5%85%a5%e7%9b%a3%e7%99%bc%e6%96%87%e6%b1%82%e5%8a%a9-%e6%9c%89%e7%95%99%e8%a8%80%e6%89%b9%e8%a9%95%e4%b9%9f%e6%9c%89%e4%ba%ba%e6%ba%ab%e9%a6%a8/" target="_blank" rel="noopener noreferrer">卡友因詐欺將入監發文求助 有留言批評也有人溫馨提醒？｜Dcard熱門事件</a>
+<div class="post-who">11/23–11/29</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/%e5%8d%a1%e5%8f%8b%e5%80%9f%e8%b2%b8%e6%8a%95%e8%b3%87%e9%81%87%e8%82%a1%e7%81%bd-%e7%95%99%e8%a8%80%e5%8b%b8%ef%bc%9a%e5%85%88%e5%81%9c%e6%90%8d%ef%bd%9cdcard%e7%86%b1%e9%96%80%e4%ba%8b%e4%bb%b6/" target="_blank" rel="noopener noreferrer">卡友借貸投資遇股災 留言勸：先停損｜Dcard熱門事件</a>
+<div class="post-who">11/16–11/22</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/%e8%87%aa%e7%a8%b1%e4%b8%8d%e5%b0%8f%e5%bf%83%e8%b7%9f%e7%b6%b2%e5%8f%8b%e4%b8%8a%e5%ba%8a%e4%ba%86-%e7%95%99%e8%a8%80%e5%82%bb%e7%9c%bc%ef%bc%9a%e4%b8%8d%e5%b0%8f%e5%bf%83%e9%80%99%e5%80%8b%e8%a9%9e/" target="_blank" rel="noopener noreferrer">自稱不小心跟網友上床了 留言傻眼：不小心這個詞語是這樣用嗎｜Dcard熱門事件</a>
+<div class="post-who">11/09–11/15</div>        </li>
+      </ul>
+      <a class="brief-more" href="https://www.social-lab.cc/dcard_charts/" target="_blank" rel="noopener noreferrer">Dcard排行榜 →</a>
+    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://www.social-lab.cc/2026/11/leaderboard/%e6%b2%88%e4%bc%af%e6%b4%8b%e5%8f%96%e6%b6%88%e9%81%b8%e5%89%8d%e4%b9%8b%e5%a4%9c%e6%94%af%e6%8c%81%e8%80%85%e9%bd%8a%e6%89%93%e6%b0%a3-bts-%e7%b6%9c%e8%97%9d%e7%b2%89%e7%b5%b2%e9%97%9c%e6%b3%a8/" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/4e0523d11639aa36.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">Instagram</span>
+    </a>
+    <div class="brief-body">
+      <ul class="brief-list">
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/%e6%b2%88%e4%bc%af%e6%b4%8b%e5%8f%96%e6%b6%88%e9%81%b8%e5%89%8d%e4%b9%8b%e5%a4%9c%e6%94%af%e6%8c%81%e8%80%85%e9%bd%8a%e6%89%93%e6%b0%a3-bts-%e7%b6%9c%e8%97%9d%e7%b2%89%e7%b5%b2%e9%97%9c%e6%b3%a8/" target="_blank" rel="noopener noreferrer">沈伯洋取消選前之夜支持者齊打氣 BTS 綜藝粉絲關注 ｜Instagram熱門事件</a>
+<div class="post-who">11/23–11/29</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/owndays%e5%ae%98%e5%ae%a3%e4%bb%a3%e8%a8%80%e4%ba%ba%e5%91%a8%e5%ad%90%e7%91%9c-%e4%bd%95%e7%b4%ab%e5%a6%8d%e8%aa%8d%e6%84%9b%e9%bb%83%e5%ae%8f%e8%bb%92%ef%bd%9cinstagram%e7%86%b1%e9%96%80%e4%ba%8b/" target="_blank" rel="noopener noreferrer">OWNDAYS官宣代言人周子瑜  何紫妍認愛黃宏軒｜Instagram熱門事件</a>
+<div class="post-who">11/16–11/22</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/%e9%bb%83%e4%bb%81%e5%8b%b3%e5%9d%a6%e6%89%bf%e5%a9%9a%e5%a4%96%e6%83%85%e5%9c%a8%e5%8f%b0%e8%88%87%e9%bb%83%e6%a8%82%e8%a6%aa%e5%af%86%e4%ba%92%e5%8b%95%e6%9b%9d%e5%85%89%ef%bc%81-%e5%94%90%e6%96%b0/" target="_blank" rel="noopener noreferrer">黃仁勳坦承婚外情在台與黃樂親密互動曝光！ 唐新民左轟沈伯洋右嗆蔣萬安｜Instagram熱門事件</a>
+<div class="post-who">11/09–11/15</div>        </li>
+      </ul>
+      <a class="brief-more" href="https://www.social-lab.cc/instagram%e6%8e%92%e8%a1%8c%e6%a6%9c/" target="_blank" rel="noopener noreferrer">Instagram排行榜 →</a>
+    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://www.social-lab.cc/2026/11/leaderboard/%e7%b6%b2%e5%8f%8b%e8%b3%aa%e7%96%91%e5%8f%b0%e7%81%a3%e9%81%b8%e6%b0%91%e5%b0%8d%e6%b0%91%e4%b8%bb%e7%9a%84%e9%87%8d%e8%a6%96%e7%a8%8b%e5%ba%a6-%e7%95%99%e8%a8%80%e5%8d%80%e6%84%8f%e8%a6%8b%e5%85%a9/" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/40b78be8d13c65fa.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">Mobile01</span>
+    </a>
+    <div class="brief-body">
+      <ul class="brief-list">
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/%e7%b6%b2%e5%8f%8b%e8%b3%aa%e7%96%91%e5%8f%b0%e7%81%a3%e9%81%b8%e6%b0%91%e5%b0%8d%e6%b0%91%e4%b8%bb%e7%9a%84%e9%87%8d%e8%a6%96%e7%a8%8b%e5%ba%a6-%e7%95%99%e8%a8%80%e5%8d%80%e6%84%8f%e8%a6%8b%e5%85%a9/" target="_blank" rel="noopener noreferrer">網友質疑台灣選民對民主的重視程度 留言區意見兩極｜Mobile01熱門事件</a>
+<div class="post-who">11/23–11/29</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/asus%e6%9c%80%e6%96%b0%e7%ad%86%e9%9b%bb%e9%96%8b%e7%ae%b1-%e7%b6%b2%e5%8f%8b%e8%a9%95%ef%bc%9a%e5%8a%9f%e8%83%bd%e5%bc%b7%e5%a4%a7%e4%bd%86%e5%83%b9%e6%a0%bc%e4%b8%8d%e7%be%8e%e9%ba%97%ef%bc%9f/" target="_blank" rel="noopener noreferrer">ASUS最新筆電開箱 網友評：功能強大但價格不美麗？｜Mobile01熱門事件</a>
+<div class="post-who">11/16–11/22</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/%e6%af%92%e9%a7%95%e6%96%b0%e5%88%b6%e4%b8%8a%e8%b7%af6%e5%a4%a9%e8%88%89%e7%99%bc433%e4%bb%b6%ef%bc%81-%e5%81%9c%e8%bb%8a%e6%a0%bc%e5%af%ac%e5%83%852-5%e5%85%ac%e5%b0%ba%e4%bc%91%e6%97%85%e8%bb%8a/" target="_blank" rel="noopener noreferrer">毒駕新制上路6天舉發433件！ 停車格寬僅2.5公尺休旅車車主開門難｜Mobile01熱門事件</a>
+<div class="post-who">11/09–11/15</div>        </li>
+      </ul>
+      <a class="brief-more" href="https://www.social-lab.cc/mobile01-charts/" target="_blank" rel="noopener noreferrer">Mobile01排行榜 →</a>
+    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://www.social-lab.cc/2026/11/youtube/%e3%80%90%e6%94%9d%e5%be%92%e6%97%a5%e8%a8%98fun-tv%e3%80%91%e5%9c%8b%e5%ae%89%e8%ad%89%e5%af%a6%e4%b8%ad%e5%85%b1%e9%96%8b%e5%83%b9%e5%8d%83%e8%90%ac%e8%b2%b7%e5%85%87-%e7%b6%b2%e5%8f%8b%e5%bf%83/" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/233f12dcc5e3925b.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">YouTube</span>
+    </a>
+    <div class="brief-body">
+      <ul class="brief-list">
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/youtube/%e3%80%90%e6%94%9d%e5%be%92%e6%97%a5%e8%a8%98fun-tv%e3%80%91%e5%9c%8b%e5%ae%89%e8%ad%89%e5%af%a6%e4%b8%ad%e5%85%b1%e9%96%8b%e5%83%b9%e5%8d%83%e8%90%ac%e8%b2%b7%e5%85%87-%e7%b6%b2%e5%8f%8b%e5%bf%83/" target="_blank" rel="noopener noreferrer">【攝徒日記Fun TV】國安證實中共開價千萬買兇 網友心疼力挺：一定要注意安全｜YouTube熱門事件</a>
+<div class="post-who">11/23–11/29</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/youtube/%e3%80%90%e8%80%81%e7%8e%8b%e6%84%9b%e8%aa%aa%e7%ac%91%e3%80%91%e8%80%81%e7%8e%8b%e9%a0%90%e6%b8%ac%e9%81%b8%e5%be%8c%e5%8f%b0%e8%82%a1-%e7%b6%b2%e8%ae%9a%ef%bc%9a%e6%8a%95%e9%a1%a7%e7%95%8c%e6%9c%80/" target="_blank" rel="noopener noreferrer">【老王愛說笑】老王預測選後台股 網讚：投顧界最後的良心｜YouTube熱門事件</a>
+<div class="post-who">11/23–11/29</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/youtube/%e3%80%90%e6%96%b0%e8%81%9e%e9%9d%a2%e5%b0%8d%e9%9d%a2%e3%80%91%e6%b2%88%e4%bc%af%e6%b4%8b%e7%aa%81%e5%96%8a%e5%8d%a1%e5%b8%82%e6%b0%91%e4%b9%8b%e5%a4%9c%e6%94%b9%e7%b7%9a%e4%b8%8a%e7%9b%b4%e6%92%ad/" target="_blank" rel="noopener noreferrer">【新聞面對面】沈伯洋突喊卡市民之夜改線上直播 網熱議：化解塞車民怨還是真被卡路權？｜YouTube熱門事件</a>
+<div class="post-who">11/23–11/29</div>        </li>
+      </ul>
+      <a class="brief-more" href="https://www.social-lab.cc/hot-youtube/" target="_blank" rel="noopener noreferrer">YouTube排行榜 →</a>
+    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://www.social-lab.cc/2026/11/leaderboard/%e5%b8%82%e9%95%b7%e5%a4%a7%e9%81%b8%e5%89%8d%e5%a4%9a%e6%96%b9%e8%a9%b1%e9%a1%8c%e4%ba%a4%e9%8b%92-%e5%be%9e%e7%b6%93%e8%b2%bb%e5%88%b0%e8%b7%af%e6%ac%8a%e7%9a%86%e5%bc%95%e7%86%b1%e8%ad%b0%ef%bd%9c/" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/28e04e5ffe7a2795.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">新聞</span>
+    </a>
+    <div class="brief-body">
+      <ul class="brief-list">
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/%e5%b8%82%e9%95%b7%e5%a4%a7%e9%81%b8%e5%89%8d%e5%a4%9a%e6%96%b9%e8%a9%b1%e9%a1%8c%e4%ba%a4%e9%8b%92-%e5%be%9e%e7%b6%93%e8%b2%bb%e5%88%b0%e8%b7%af%e6%ac%8a%e7%9a%86%e5%bc%95%e7%86%b1%e8%ad%b0%ef%bd%9c/" target="_blank" rel="noopener noreferrer">市長大選前多方話題交鋒 從經費到路權皆引熱議｜新聞熱門事件</a>
+<div class="post-who">11/23–11/29</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/%e6%99%ae%e7%99%bc2%e8%90%ac%e6%81%90%e5%a2%9e%e5%8a%a0%e8%b2%a1%e6%94%bf%e8%b2%a0%e6%93%94%ef%bc%9f-%e5%80%99%e9%81%b8%e4%ba%ba%e8%b7%af%e9%82%8a%e4%be%bf%e6%ba%ba%e6%83%b9%e6%89%b9%e8%a9%95%ef%bd%9c/" target="_blank" rel="noopener noreferrer">普發2萬恐增加財政負擔？ 候選人路邊便溺惹批評｜新聞熱門事件</a>
+<div class="post-who">11/16–11/22</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/leaderboard/%e9%81%ad%e7%be%85%e5%a4%a7%e4%bd%91%e9%bb%9e%e5%90%8d%e6%b2%92%e5%ad%a9%e5%ad%90%ef%bc%81-%e8%94%a1%e8%8b%b1%e6%96%87%e4%bb%a5%e3%80%88%e7%ab%a5%e5%b9%b4%e3%80%89%e5%9b%9e%e6%87%89%ef%bc%9a%e7%94%a8/" target="_blank" rel="noopener noreferrer">遭羅大佑點名沒孩子！ 蔡英文以〈童年〉回應：用盡全力護台灣每個孩子｜新聞熱門事件</a>
+<div class="post-who">11/09–11/15</div>        </li>
+      </ul>
+      <a class="brief-more" href="https://www.social-lab.cc/news_charts/" target="_blank" rel="noopener noreferrer">新聞排行榜 →</a>
+    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://www.social-lab.cc/2026/11/opinion-leadership/facebook-kol/%e3%80%90%e8%94%a1%e5%ba%b7%e6%b0%b8%e3%80%91%e7%99%bc%e6%96%87%e9%87%91%e5%8f%a5%e3%80%8c%e6%b2%92%e9%81%93%e7%90%86%e7%9f%87%e7%9c%bc%e5%8e%bb%e5%90%83%e5%b1%8e%e3%80%8d%e5%90%b815%e8%90%ac%e8%ae%9a/" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/461ca877295e0216.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">Facebook 意見領袖</span>
+    </a>
+    <div class="brief-body">
+      <ul class="brief-list">
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/opinion-leadership/facebook-kol/%e3%80%90%e8%94%a1%e5%ba%b7%e6%b0%b8%e3%80%91%e7%99%bc%e6%96%87%e9%87%91%e5%8f%a5%e3%80%8c%e6%b2%92%e9%81%93%e7%90%86%e7%9f%87%e7%9c%bc%e5%8e%bb%e5%90%83%e5%b1%8e%e3%80%8d%e5%90%b815%e8%90%ac%e8%ae%9a/" target="_blank" rel="noopener noreferrer">【蔡康永】發文金句「沒道理矇眼去吃屎」吸15萬讚 網共鳴：可以講究何必將就</a>
+<div class="post-who">11/23–11/29</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/opinion-leadership/facebook-kol/toyz%e5%87%ba%e7%8d%84%e7%94%9c%e6%9b%ac%e8%88%87%e5%a6%bb%e5%90%88%e7%85%a7-%e9%a4%a8%e9%95%b7%e7%99%bc%e6%96%87%e5%8a%9b%e6%8c%ba%e6%9f%af%e6%96%87%e5%93%b2%ef%bc%9f/" target="_blank" rel="noopener noreferrer">Toyz出獄甜曬與妻合照 館長發文力挺柯文哲？</a>
+<div class="post-who">11/16–11/22</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/opinion-leadership/facebook-kol/%e7%be%85%e5%a4%a7%e4%bd%91%e8%a8%80%e8%ab%96%e6%8e%80%e7%86%b1%e8%ad%b0-%e8%94%a1%e8%8b%b1%e6%96%87%e3%80%81%e8%a9%b9%e9%9b%85%e9%9b%af%e6%8e%a5%e9%80%a3%e7%99%bc%e8%81%b2%ef%bc%9a%e6%b2%92%e6%9c%89/" target="_blank" rel="noopener noreferrer">羅大佑言論掀熱議 蔡英文、詹雅雯接連發聲：沒有孩子一樣愛孩子</a>
+<div class="post-who">11/09–11/15</div>        </li>
+      </ul>
+      <a class="brief-more" href="https://www.social-lab.cc/facebook%e4%ba%ba%e6%b0%a3%e6%84%8f%e8%a6%8b%e9%a0%98%e8%a2%96%e6%8e%92%e8%a1%8c%e6%a6%9c/" target="_blank" rel="noopener noreferrer">Facebook 意見領袖排行榜 →</a>
+    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://www.social-lab.cc/2026/11/opinion-leadership/instagram-kol/%e3%80%90%e8%8c%83%e5%8d%89%e6%ac%a3%e3%80%91%e6%b7%b1%e5%a4%9c%e8%a1%97%e9%a0%ad%e7%86%b1%e8%88%9e%e6%a8%99%e8%a8%98bts%e7%94%b0%e6%9f%be%e5%9c%8b-%e7%95%99%e8%a8%80%e5%8d%80%e8%ae%9a%ef%bc%9a/" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/4209e82d16805905.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">Instagram 意見領袖</span>
+    </a>
+    <div class="brief-body">
+      <ul class="brief-list">
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/opinion-leadership/instagram-kol/%e3%80%90%e8%8c%83%e5%8d%89%e6%ac%a3%e3%80%91%e6%b7%b1%e5%a4%9c%e8%a1%97%e9%a0%ad%e7%86%b1%e8%88%9e%e6%a8%99%e8%a8%98bts%e7%94%b0%e6%9f%be%e5%9c%8b-%e7%95%99%e8%a8%80%e5%8d%80%e8%ae%9a%ef%bc%9a/" target="_blank" rel="noopener noreferrer">【范卉欣】深夜街頭熱舞標記BTS田柾國 留言區讚：跳得太好看了</a>
+<div class="post-who">11/23–11/29</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/opinion-leadership/instagram-kol/%e6%8f%92%e7%95%ab%e5%ae%b6%e6%95%99%e5%ad%b8%e5%a6%82%e4%bd%95%e7%95%ab%e5%87%ba%e5%a4%a2%e5%b9%bb%e7%b4%ab%e8%89%b2%e6%89%87%e8%b2%9d-%e7%b6%b2%e5%8f%8b%e7%ac%91%ef%bc%9a%e7%9c%bc%e7%9d%9b%e6%9c%83/" target="_blank" rel="noopener noreferrer">插畫家教學如何畫出夢幻紫色扇貝 網友笑：眼睛會了但手不會</a>
+<div class="post-who">11/16–11/22</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/opinion-leadership/instagram-kol/%e7%ab%a0%e8%8b%a5%e6%a5%a0%e9%96%8b%e5%bf%83%e6%85%b6%e7%94%9f%e4%ba%ab%e5%8f%97%e5%bf%ab%e6%84%8f%e4%ba%ba%e7%94%9f-%e6%9d%8e%e5%a4%9a%e6%85%a7%e5%85%ac%e9%96%8b%e9%9f%93%e5%9c%8b3%e5%ae%b6%e5%bf%85/" target="_blank" rel="noopener noreferrer">章若楠開心慶生享受快意人生 李多慧公開韓國3家必逛店台灣也能買到</a>
+<div class="post-who">11/09–11/15</div>        </li>
+      </ul>
+      <a class="brief-more" href="https://www.social-lab.cc/instagram%e4%ba%ba%e6%b0%a3%e6%84%8f%e8%a6%8b%e9%a0%98%e8%a2%96%e6%8e%92%e8%a1%8c%e6%a6%9c/" target="_blank" rel="noopener noreferrer">Instagram 意見領袖排行榜 →</a>
+    </div>
+  </article>
+  <article class="brief">
+    <a class="brief-hero" href="https://www.social-lab.cc/2026/11/opinion-leadership/youtube-kol/%e3%80%90%e9%98%bf%e5%85%88%e8%aa%aa%e6%95%85%e4%ba%8b%e3%80%91%e6%8f%ad%e6%97%a5%e6%9c%ac%e3%80%8c%e4%ba%94%e6%98%9f%e5%92%8c%e7%89%9b%e9%bb%91%e5%ba%97%e3%80%8d%e8%b7%a8%e5%9c%8b%e5%ae%b0%e5%ae%a2/" target="_blank" rel="noopener noreferrer">
+      <img src="../../img/2026-12-07/58d208ac3697bc2e.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">YouTube 意見領袖</span>
+    </a>
+    <div class="brief-body">
+      <ul class="brief-list">
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/opinion-leadership/youtube-kol/%e3%80%90%e9%98%bf%e5%85%88%e8%aa%aa%e6%95%85%e4%ba%8b%e3%80%91%e6%8f%ad%e6%97%a5%e6%9c%ac%e3%80%8c%e4%ba%94%e6%98%9f%e5%92%8c%e7%89%9b%e9%bb%91%e5%ba%97%e3%80%8d%e8%b7%a8%e5%9c%8b%e5%ae%b0%e5%ae%a2/" target="_blank" rel="noopener noreferrer">【阿先說故事】揭日本「五星和牛黑店」跨國宰客內幕 網友驚：以後去日本不敢大意</a>
+<div class="post-who">11/23–11/29</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/opinion-leadership/youtube-kol/%e9%bb%91%e9%be%8d%e5%ae%a3%e5%b8%83%e4%ba%ba%e7%94%9f%e6%96%b0%e7%af%87%e7%ab%a0%ef%bc%9f%e7%9b%a7%e7%a7%80%e7%87%95%e9%bc%93%e5%8b%b5%e9%81%b8%e6%b0%91%e5%8b%87%e6%95%a2%e6%8a%95%e7%a5%a8%ef%bc%81/" target="_blank" rel="noopener noreferrer">黑龍宣布人生新篇章？盧秀燕鼓勵選民勇敢投票！</a>
+<div class="post-who">11/16–11/22</div>        </li>
+        <li>
+          <a href="https://www.social-lab.cc/2026/11/opinion-leadership/youtube-kol/%e6%b7%98%e5%af%b6100%e8%90%ac%e8%b2%b7%e6%88%bf%e5%90%ab%e5%ae%b6%e5%85%b7%e9%9a%b1%e8%97%8f%e6%88%90%e6%9c%ac%e5%85%a8%e5%85%ac%e9%96%8b-%e8%b2%93%e8%b2%93%e8%9f%b2%e5%92%96%e6%b3%a2%e7%9c%8b/" target="_blank" rel="noopener noreferrer">淘寶100萬買房含家具隱藏成本全公開 貓貓蟲咖波看鬼片反應超可愛</a>
+<div class="post-who">11/09–11/15</div>        </li>
+      </ul>
+      <a class="brief-more" href="https://www.social-lab.cc/youtube%e4%ba%ba%e6%b0%a3%e6%84%8f%e8%a6%8b%e9%a0%98%e8%a2%96%e6%8e%92%e8%a1%8c%e6%a6%9c/" target="_blank" rel="noopener noreferrer">YouTube 意見領袖排行榜 →</a>
+    </div>
+  </article>
+</section>
+
+<h2 class="cat" id="kol">人氣意見領袖 TOP 3</h2>
+<p class="note">Social Lab 依社群聲量統計的各平台人氣意見領袖前三名。</p>
+<section class="briefs compact">
+  <article class="brief">
+    <div class="brief-body">
+      <span class="brief-tag plain">Facebook</span>
+      <ol class="kol-list">
+<li>Toyz</li><li>飆捍</li><li>蔡康永</li>      </ol>
+      <a class="brief-more" href="https://www.social-lab.cc/kol_ranking/" target="_blank" rel="noopener noreferrer">完整榜單 →</a>
+    </div>
+  </article>
+  <article class="brief">
+    <div class="brief-body">
+      <span class="brief-tag plain">Instagram</span>
+      <ol class="kol-list">
+<li>愛麗絲氛圍插畫 Fernweh illustration (@fernweh_illustration)</li><li>范76 (@fan_76_boy)</li><li>Jasmine Yong香米 (@jasmine.y____)</li>      </ol>
+      <a class="brief-more" href="https://www.social-lab.cc/kol_ranking/" target="_blank" rel="noopener noreferrer">完整榜單 →</a>
+    </div>
+  </article>
+  <article class="brief">
+    <div class="brief-body">
+      <span class="brief-tag plain">YouTube</span>
+      <ol class="kol-list">
+<li>哇係黑龍</li><li>盧秀燕</li><li>老肉雜談</li>      </ol>
+      <a class="brief-more" href="https://www.social-lab.cc/kol_ranking/" target="_blank" rel="noopener noreferrer">完整榜單 →</a>
+    </div>
+  </article>
+</section>
+
+<h2 class="cat" id="bsky">Bluesky 熱門話題</h2>
+<p class="note">Bluesky 的全站熱門話題，以英語圈的娛樂、體育、政治為主，僅供參考。</p>
+<div class="pills">
+  <a class="pill" href="https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/0318a3c36a41"
+     target="_blank" rel="noopener noreferrer">
+    <b>F-16 crash: friendly fire suspected</b>
+    <span>1,362 篇</span>
+  </a>
+  <a class="pill" href="https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/e9b70ebdfda8"
+     target="_blank" rel="noopener noreferrer">
+    <b>Kennedy questions Lutnick on Nvidia chips</b>
+    <span>1,253 篇</span>
+  </a>
+  <a class="pill" href="https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/43e155ffb555"
+     target="_blank" rel="noopener noreferrer">
+    <b>Eisenkot government confidence vote</b>
+    <span>991 篇</span>
+  </a>
+  <a class="pill" href="https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/f84384b2cd5d"
+     target="_blank" rel="noopener noreferrer">
+    <b>AI-generated games flood storefronts</b>
+    <span>887 篇</span>
+  </a>
+  <a class="pill" href="https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/62d26dc0b57e"
+     target="_blank" rel="noopener noreferrer">
+    <b>Zelda: Ocarina of Time remake</b>
+    <span>769 篇</span>
+  </a>
+  <a class="pill" href="https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/c9634d91195a"
+     target="_blank" rel="noopener noreferrer">
+    <b>Unseasonably warm December weather</b>
+    <span>652 篇</span>
+  </a>
+  <a class="pill" href="https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/ba2e428335df"
+     target="_blank" rel="noopener noreferrer">
+    <b>Fox News raw roadkill diet story</b>
+    <span>457 篇</span>
+  </a>
+  <a class="pill" href="https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/87f900e5824c"
+     target="_blank" rel="noopener noreferrer">
+    <b>Kevin Godley dies at 81</b>
+    <span>342 篇</span>
+  </a>
+  <a class="pill" href="https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/0e9d92cd34ca"
+     target="_blank" rel="noopener noreferrer">
+    <b>How bad a president you&#39;d be</b>
+    <span>337 篇</span>
+  </a>
+  <a class="pill" href="https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/4078de3ffafc"
+     target="_blank" rel="noopener noreferrer">
+    <b>Lesbian bars urge buying drinks</b>
+    <span>264 篇</span>
+  </a>
+  <a class="pill" href="https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/6a90f2a41236"
+     target="_blank" rel="noopener noreferrer">
+    <b>Pentagon retires term &#34;friendly fire&#34;</b>
+    <span>259 篇</span>
+  </a>
+  <a class="pill" href="https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/5930ddc3de20"
+     target="_blank" rel="noopener noreferrer">
+    <b>Memorable professor outfits</b>
+    <span>127 篇</span>
+  </a>
+</div>
+
+<h2 class="cat" id="posts">AI 熱門貼文（Bluesky）</h2>
+<p class="note">以 30 小時內、依讚數與轉發數排序，已過濾掉 AI 繪圖標籤與明顯洗版內容。</p>
+<ul class="posts">
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/kevinmkruse.bsky.social" target="_blank" rel="noopener noreferrer">Kevin M. Kruse</a>
+        <span>@kevinmkruse.bsky.social</span>
+· 12/06 06:41· 命中「AI agent」      </div>
+      <p class="post-text">I remain baffled by this insistence that we *have* to use AI or we&#39;ll be &#34;left behind&#34; -- how? where, exactly? -- but this piece just makes it sound like exhausting.
+
+Instead of constantly coaching and fine-tuning the AI agent to replicate prose I&#39;m imagining, I could ... just write it myself?</p>
+      <div class="post-stats">
+        <span>♥ 4,275</span>
+        <span>↻ 688</span>
+        <span>💬 200</span>
+<a href="https://bsky.app/profile/kevinmkruse.bsky.social/post/3n3xespfeqs2z" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+  </li>
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/kevinmkruse.bsky.social" target="_blank" rel="noopener noreferrer">Kevin M. Kruse</a>
+        <span>@kevinmkruse.bsky.social</span>
+· 12/06 07:16· 命中「AI agent」      </div>
+      <p class="post-text">The more I think about this the more it depresses me.
+
+You spent a *week* of your finite time on this planet feeding pictures to an AI agent to craft a single sentence? 
+
+And then you had to wade through *hundreds* of sentences?
+
+And the best one was this vapid fucking simile?
+
+I need a drink</p>
+      <div class="post-stats">
+        <span>♥ 3,570</span>
+        <span>↻ 202</span>
+        <span>💬 63</span>
+<a href="https://bsky.app/profile/kevinmkruse.bsky.social/post/3n3xgrwmi2c2m" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+  </li>
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/noelreports.com" target="_blank" rel="noopener noreferrer">NOELREPORTS</a>
+        <span>@noelreports.com</span>
+· 12/06 17:49· 命中「NVIDIA AI」      </div>
+      <p class="post-text">Russia purchased Nvidia chips worth over $100 million since 2022, according to a Yle investigation. Customs documents show more than 300 companies from various countries exported products to Russia despite US and EU sanctions. The chips are used for drones and AI military purposes. #Ukraine</p>
+      <div class="post-stats">
+        <span>♥ 675</span>
+        <span>↻ 300</span>
+        <span>💬 22</span>
+<a href="https://bsky.app/profile/noelreports.com/post/3n3yk5q6bfc2q" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+    <div class="post-thumb">
+      <img src="../../img/2026-12-07/9752c82b8b410db0.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </li>
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/jtp.bsky.social" target="_blank" rel="noopener noreferrer">jenny tightpants</a>
+        <span>@jtp.bsky.social</span>
+· 12/06 09:38· 命中「Anthropic」      </div>
+      <p class="post-text">anthropic</p>
+      <div class="post-stats">
+        <span>♥ 1,150</span>
+        <span>↻ 62</span>
+        <span>💬 7</span>
+<a href="https://bsky.app/profile/jtp.bsky.social/post/3n3xopbe7r22h" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+    <div class="post-thumb">
+      <img src="../../img/2026-12-07/a026efcbe3659be8.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </li>
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/mary1kathy.bsky.social" target="_blank" rel="noopener noreferrer">KittyKatGirl😻🙏💞🐞</a>
+        <span>@mary1kathy.bsky.social</span>
+· 12/07 05:21· 命中「NVIDIA AI」      </div>
+      <p class="post-text">Tying together what we’ve learned in the past week: Elon Musk&#39;s Starlink &amp; Jensen Huang&#39;s Nvidia AI chips both seem to have been used in Iran&#39;s deadly attacks on U.S. troops in the Middle East.
+
+What would be happening differently if hostiles were bribing Trump &amp; cronies to destroy America?
+
+See it?</p>
+      <div class="post-stats">
+        <span>♥ 478</span>
+        <span>↻ 187</span>
+        <span>💬 17</span>
+<a href="https://bsky.app/profile/mary1kathy.bsky.social/post/3n3zqtkd5c22j" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+  </li>
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/edzitron.com" target="_blank" rel="noopener noreferrer">Ed Zitron</a>
+        <span>@edzitron.com</span>
+· 12/06 12:46· 命中「OpenAI」      </div>
+      <p class="post-text">Joined Antonia Hylton on MSNOW to talk about how we need to start arresting people at AI labs for their reckless use of experimental technology, how OpenAI is a financial timebomb with stagnant revenues and dodgy numbers, and why the actual AI crisis to fear is an economic one.</p>
+      <div class="post-stats">
+        <span>♥ 626</span>
+        <span>↻ 87</span>
+        <span>💬 16</span>
+<a href="https://bsky.app/profile/edzitron.com/post/3n3xz76atwc2j" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+  </li>
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/motherjones.com" target="_blank" rel="noopener noreferrer">Mother Jones</a>
+        <span>@motherjones.com</span>
+· 12/07 04:17· 命中「OpenAI」      </div>
+      <p class="post-text">NEWS: OpenAI can no longer keep a school shooter&#39;s disturbing ChatGPT logs secret, a US judge has ruled. The Tumbler Ridge killer&#39;s chats, first uncovered by our investigation, will soon be further known to the public.</p>
+      <div class="post-stats">
+        <span>♥ 382</span>
+        <span>↻ 184</span>
+        <span>💬 10</span>
+<span>🔗 motherjones.com</span><a href="https://bsky.app/profile/motherjones.com/post/3n3znailwke2i" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+  </li>
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/jtp.bsky.social" target="_blank" rel="noopener noreferrer">jenny tightpants</a>
+        <span>@jtp.bsky.social</span>
+· 12/06 13:56· 命中「Anthropic」      </div>
+      <p class="post-text">the feds are silencing anthropic? damn i wish it worked, they never shut the fuck up</p>
+      <div class="post-stats">
+        <span>♥ 527</span>
+        <span>↻ 13</span>
+        <span>💬 3</span>
+<a href="https://bsky.app/profile/jtp.bsky.social/post/3n3y554pdjc26" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+  </li>
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/retr0.id" target="_blank" rel="noopener noreferrer">David Buchanan</a>
+        <span>@retr0.id</span>
+· 12/07 03:15· 命中「LLM」      </div>
+      <p class="post-text">idk if anyone&#39;s noticed yet but DRM is like 110% dead now. if there&#39;s any DRM bothering you you can just ask an LLM to remove it</p>
+      <div class="post-stats">
+        <span>♥ 293</span>
+        <span>↻ 44</span>
+        <span>💬 10</span>
+<a href="https://bsky.app/profile/retr0.id/post/3n3zjrfigqc2q" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+  </li>
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/rebeccasolnit.bsky.social" target="_blank" rel="noopener noreferrer">Rebecca Solnit</a>
+        <span>@rebeccasolnit.bsky.social</span>
+· 12/06 05:52· 命中「NVIDIA AI」      </div>
+      <p class="post-text">And lo! All across the land, crypto is crashing, Trumpfunds are failing, Nvidia is looking like a clown show, AI hatred is ripening into useful restrictions, data centers are being defeated, and Flock is doing mass layoffs. Happy holidays!</p>
+      <div class="post-stats">
+        <span>♥ 272</span>
+        <span>↻ 47</span>
+        <span>💬 2</span>
+<span>🔗 theguardian.com</span><a href="https://bsky.app/profile/rebeccasolnit.bsky.social/post/3n3xc3n4bi22w" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+  </li>
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/opinionhaver.bsky.social" target="_blank" rel="noopener noreferrer">William B. Fuckley</a>
+        <span>@opinionhaver.bsky.social</span>
+· 12/06 04:11· 命中「OpenAI」      </div>
+      <p class="post-text">In devastating news for statistics, new OpenAI lean proof shows that correlation is causation.</p>
+      <div class="post-stats">
+        <span>♥ 306</span>
+        <span>↻ 17</span>
+        <span>💬 12</span>
+<a href="https://bsky.app/profile/opinionhaver.bsky.social/post/3n3x4gs4go22y" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+  </li>
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/theophite.bsky.social" target="_blank" rel="noopener noreferrer">rev. howard arson</a>
+        <span>@theophite.bsky.social</span>
+· 12/07 03:28· 命中「LLM」      </div>
+      <p class="post-text">pasted something into the wrong window and the LLM decided to produce the world&#39;s most schizophrenic infographic</p>
+      <div class="post-stats">
+        <span>♥ 285</span>
+        <span>↻ 19</span>
+        <span>💬 44</span>
+<a href="https://bsky.app/profile/theophite.bsky.social/post/3n3zkj5yois22" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+    <div class="post-thumb">
+      <img src="../../img/2026-12-07/135ac9e3f7ec958b.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </li>
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/brunodias.dev" target="_blank" rel="noopener noreferrer">Bruno Dias</a>
+        <span>@brunodias.dev</span>
+· 12/06 14:38· 命中「LLM」      </div>
+      <p class="post-text">&#34;Personal&#34; LLM agents are so absurd, like, I&#39;m gonna get myself a scheming vizier to run my life—determine which emails I read, what I buy, how I direct my attention. I&#39;m going to rent this as a SaaS product from an adtech company.</p>
+      <div class="post-stats">
+        <span>♥ 241</span>
+        <span>↻ 31</span>
+        <span>💬 4</span>
+<a href="https://bsky.app/profile/brunodias.dev/post/3n3y7idkht22k" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+  </li>
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/proptermalone.bsky.social" target="_blank" rel="noopener noreferrer">post malone ergo propter malone</a>
+        <span>@proptermalone.bsky.social</span>
+· 12/06 02:42· 命中「LLM」      </div>
+      <p class="post-text">this blurb feel like LLM cadence to anyone else?</p>
+      <div class="post-stats">
+        <span>♥ 233</span>
+        <span>↻ 7</span>
+        <span>💬 43</span>
+<a href="https://bsky.app/profile/proptermalone.bsky.social/post/3n3wxgpkcu22h" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+  </li>
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/sandyernestallen.bsky.social" target="_blank" rel="noopener noreferrer">Sandy Ernest Allen</a>
+        <span>@sandyernestallen.bsky.social</span>
+· 12/06 20:56· 命中「Anthropic」      </div>
+      <p class="post-text">Yeah. Why I feel so angry at the amount on that Anthropic deposit ... My book took me 8 years to write ... and a lifetime of learning to write and thought preceded those ...</p>
+      <div class="post-stats">
+        <span>♥ 173</span>
+        <span>↻ 29</span>
+        <span>💬 1</span>
+<a href="https://bsky.app/profile/sandyernestallen.bsky.social/post/3n3yulacpvk2n" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+  </li>
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/rebeccasolnit.bsky.social" target="_blank" rel="noopener noreferrer">Rebecca Solnit</a>
+        <span>@rebeccasolnit.bsky.social</span>
+· 12/06 07:09· 命中「Anthropic」      </div>
+      <p class="post-text">Meanwhile I&#39;m waiting for my check from Anthropic for stealing my work. It should be quite a bit larger than this. Will earmark it for donations to climate and democracy groups.</p>
+      <div class="post-stats">
+        <span>♥ 197</span>
+        <span>↻ 15</span>
+        <span>💬 3</span>
+<a href="https://bsky.app/profile/rebeccasolnit.bsky.social/post/3n3xgeippas2t" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+  </li>
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/sorrowscopes.bsky.social" target="_blank" rel="noopener noreferrer">Sorrowscopes</a>
+        <span>@sorrowscopes.bsky.social</span>
+· 12/07 04:00· 命中「Gemini」      </div>
+      <p class="post-text">Gemini: God and the Devil had a discussion this week, their first in a millennium. Neither can remember creating you</p>
+      <div class="post-stats">
+        <span>♥ 153</span>
+        <span>↻ 33</span>
+        <span>💬 7</span>
+<a href="https://bsky.app/profile/sorrowscopes.bsky.social/post/3n3zmbukb5226" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+  </li>
+  <li class="post">
+    <div class="post-body">
+      <div class="post-who">
+        <a href="https://bsky.app/profile/democracynow.org" target="_blank" rel="noopener noreferrer">Democracy Now!</a>
+        <span>@democracynow.org</span>
+· 12/06 04:56· 命中「NVIDIA AI」      </div>
+      <p class="post-text">The Jensen Huang spy scandal is really about corruption.</p>
+      <div class="post-stats">
+        <span>♥ 132</span>
+        <span>↻ 29</span>
+        <span>💬 1</span>
+<span>🔗 democracynow.org</span><a href="https://bsky.app/profile/democracynow.org/post/3n3x6w7rstv25" target="_blank" rel="noopener noreferrer">看原文 →</a>      </div>
+    </div>
+  </li>
+</ul>
+
+<footer>
+  <div>由 <code>auto_report_news</code> 自動產生 · 熱搜來自 Google Trends（TW）、
+    熱門話題來自網路溫度計 DailyView、平台排行來自 Social Lab（OpView）、
+    話題與貼文來自 Bluesky 公開 API。</div>
+  <div class="srcs">Threads 未納入：官方 API 沒有 trending 端點，且熱度數據（讚／回覆）只能讀自己的貼文，無法排序熱門。</div>
+</footer>
+</div>
+</body>
+</html>

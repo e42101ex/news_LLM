@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 每日新聞彙整 · 2026-12-07</title>
+<meta name="description" content="2026-12-07 AI 新聞彙整：40 個主題、42 篇報導，同主題不同來源已整合。">
+<style>
+:root{
+  --bg:#faf9f7; --card:#ffffff; --ink:#1c1b19; --muted:#6b6862; --line:#e6e2db;
+  --accent:#b4532a; --accent-soft:#f4e8e2; --badge:#efece6;
+  --shadow:0 1px 2px rgba(28,27,25,.05), 0 8px 24px -16px rgba(28,27,25,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#16150f; --card:#1f1e18; --ink:#efece4; --muted:#a09b90; --line:#302e26;
+    --accent:#e8875a; --accent-soft:#2c231d; --badge:#2a2822;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -16px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink); line-height:1.65;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:820px; margin:0 auto; padding:32px 20px 72px}
+header{border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:8px}
+h1{font-size:clamp(1.6rem,4.5vw,2.3rem); margin:0 0 6px; letter-spacing:-.02em}
+h1 a{text-decoration:none}
+.meta{color:var(--muted); font-size:.85rem; display:flex; flex-wrap:wrap; gap:6px 14px}
+.cat{
+  margin:44px 0 16px; font-size:.8rem; font-weight:700; letter-spacing:.12em;
+  color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:12px;
+}
+.cat::after{content:""; flex:1; height:1px; background:var(--line)}
+/* 限定在 .details 內：否則 padding 會誤套到 <article class="brief"> 上，
+   讓 brief 的縮圖撐不滿卡片寬度 */
+.details article{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:20px 22px; margin-bottom:14px; box-shadow:var(--shadow);
+}
+.details article.hot{border-left:3px solid var(--accent)}
+.head{display:flex; gap:16px; align-items:flex-start}
+.head .body{flex:1; min-width:0}
+.thumb{
+  flex:0 0 132px; width:132px; margin-top:2px;
+  border-radius:8px; overflow:hidden; background:var(--badge);
+}
+.thumb img{display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover}
+h3{font-size:1.12rem; margin:0 0 10px; line-height:1.45; letter-spacing:-.01em}
+.summary{margin:0 0 14px; color:var(--ink)}
+.row{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px}
+.badge{
+  font-size:.72rem; padding:2px 9px; border-radius:99px; background:var(--badge);
+  color:var(--muted); white-space:nowrap;
+}
+.badge.pri{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.links{list-style:none; margin:0; padding:0; border-top:1px dashed var(--line); padding-top:12px}
+.links li{display:flex; gap:10px; align-items:baseline; padding:3px 0; font-size:.88rem}
+.links .src{
+  flex:0 0 auto; min-width:104px; color:var(--accent); font-weight:600; font-size:.78rem;
+}
+.links a{text-decoration:none; border-bottom:1px solid transparent}
+.links a:hover{border-bottom-color:var(--accent)}
+.links time{flex:0 0 auto; margin-left:auto; color:var(--muted); font-size:.75rem; font-variant-numeric:tabular-nums}
+footer{margin-top:56px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem}
+footer .srcs{margin-top:8px; line-height:1.9}
+.empty{background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:40px; text-align:center; color:var(--muted)}
+/* ── 分類選單（吸頂） ── */
+.tabs{
+  position:sticky; top:0; z-index:20; margin:0 -20px 4px; padding:10px 20px;
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+  display:flex; flex-wrap:wrap; gap:6px; scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{
+  flex:0 0 auto; text-decoration:none; font-size:.85rem; font-weight:600;
+  padding:6px 13px; border-radius:99px; color:var(--muted);
+  border:1px solid var(--line); background:var(--card); white-space:nowrap;
+  transition:color .15s, border-color .15s;
+}
+.tabs a:hover{color:var(--accent); border-color:var(--accent)}
+.tabs a b{font-weight:600; opacity:.55; margin-left:4px; font-size:.78rem}
+
+/* ── 分類 brief ── */
+.briefs{
+  display:grid; gap:16px; margin:22px 0 12px;
+  grid-template-columns:repeat(auto-fill, minmax(210px, 1fr));
+  /* 突破 .wrap 的 820px，讓 brief 有 4-5 欄；下方文章維持窄版好閱讀 */
+  position:relative; left:50%; transform:translateX(-50%);
+  width:min(1180px, calc(100vw - 40px));
+}
+.brief{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column;
+}
+/* 比例放在 <img> 上而不是容器上：容器有 aspect-ratio 時，flex 版面會先決定高度
+   再用比例反推寬度，導致圖片撐不滿卡片。讓 img 自己撐出高度最穩。 */
+.brief-hero{display:block; position:relative; background:var(--badge); overflow:hidden}
+.brief-hero img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover}
+.brief-hero.broken{aspect-ratio:auto; background:none}   /* 圖掛掉時只留分類標籤 */
+.brief-hero.broken .brief-tag{position:static; display:inline-block}
+.brief-tag{
+  position:absolute; left:0; top:0; padding:4px 10px; font-size:.72rem; font-weight:700;
+  color:#fff; background:var(--accent); letter-spacing:.03em;
+}
+.brief-tag.plain{position:static; align-self:flex-start; margin-bottom:8px}  /* flex 子項要用 align-self 才不會被拉滿 */
+.brief-body{padding:12px 14px 14px; display:flex; flex-direction:column; flex:1}
+.brief-lead{
+  margin:0 0 10px; font-size:.97rem; line-height:1.42; font-weight:700; letter-spacing:-.01em;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+.brief-lead a{text-decoration:none}
+.brief-lead a:hover{color:var(--accent)}
+.brief-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+.brief-list li{padding:8px 0; border-bottom:1px solid var(--line); font-size:.85rem; line-height:1.45}
+.brief-list a{
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.brief-list li:last-child{border-bottom:0}
+.brief-list a{text-decoration:none; color:var(--muted)}
+.brief-list a:hover{color:var(--accent)}
+.brief-more{
+  margin-top:auto; padding-top:10px; font-size:.78rem; color:var(--accent);
+  text-decoration:none; font-weight:600;
+}
+.brief{padding:0; margin:0}
+.details{margin-top:40px; padding-top:8px; border-top:2px solid var(--ink)}
+.details-label{font-size:.8rem; font-weight:700; letter-spacing:.12em; color:var(--muted); margin:14px 0 0}
+h2.cat{scroll-margin-top:66px}
+article{scroll-margin-top:66px}
+
+@media (max-width:520px){
+  .briefs{grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px;
+          width:calc(100vw - 32px)}
+  .brief-lead{font-size:.9rem}
+  .head{gap:12px}
+  .thumb{flex-basis:96px; width:96px}
+  .links li{flex-wrap:wrap}
+  .links .src{min-width:0}
+  .links time{margin-left:0}
+}
+
+/* ── 分頁選單（AI 新聞 / 社群熱門） ── */
+.sections{display:flex; gap:8px; margin:0 0 14px}
+.sections a{
+  text-decoration:none; font-size:.95rem; font-weight:700; letter-spacing:.01em;
+  padding:8px 2px; color:var(--muted); border-bottom:3px solid transparent;
+}
+.sections a:hover{color:var(--ink)}
+.sections a.on{color:var(--ink); border-bottom-color:var(--accent)}
+
+/* ── 社群熱門頁 ── */
+.briefs.compact{align-items:start}   /* 熱搜卡片依內容高度，不要被拉齊 */
+.trend-rank{
+  position:absolute; right:0; top:0; padding:4px 9px; font-size:.72rem; font-weight:700;
+  color:#fff; background:rgba(0,0,0,.55); backdrop-filter:blur(2px);
+}
+.trend-meta{font-size:.78rem; color:var(--muted); margin:0 0 8px}
+.pills{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px}
+.pill{
+  display:flex; align-items:baseline; gap:7px; text-decoration:none;
+  background:var(--card); border:1px solid var(--line); border-radius:99px;
+  padding:7px 14px; font-size:.86rem; box-shadow:var(--shadow);
+}
+.pill:hover{border-color:var(--accent)}
+.pill b{font-weight:700}
+.pill span{font-size:.76rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.pill.hot b{color:var(--accent)}
+.kol-list{margin:0 0 4px; padding-left:0; list-style:none; counter-reset:kol}
+.kol-list li{
+  counter-increment:kol; display:flex; gap:9px; align-items:baseline;
+  padding:8px 0; border-bottom:1px solid var(--line); font-size:.9rem;
+  overflow-wrap:anywhere;
+}
+.kol-list li:last-child{border-bottom:0}
+.kol-list li::before{
+  content:"No." counter(kol); flex:0 0 auto; font-size:.74rem; font-weight:700;
+  color:var(--accent); font-variant-numeric:tabular-nums;
+}
+.posts{list-style:none; margin:0; padding:0}
+.post{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:16px 18px; margin-bottom:12px; box-shadow:var(--shadow);
+  display:flex; gap:14px; align-items:flex-start;
+}
+.post-body{flex:1; min-width:0}
+.post-who{font-size:.8rem; color:var(--muted); margin-bottom:6px}
+.post-who a{color:var(--accent); font-weight:600; text-decoration:none}
+.post-text{margin:0 0 10px; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6}
+.post-stats{display:flex; gap:14px; font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.post-stats a{color:var(--accent); text-decoration:none; margin-left:auto; font-weight:600}
+.post-thumb{flex:0 0 96px; width:96px; border-radius:8px; overflow:hidden; background:var(--badge)}
+.post-thumb img{display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover}
+.note{
+  background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent);
+  border-radius:8px; padding:12px 16px; margin:0 0 18px; font-size:.83rem; color:var(--muted);
+}
+@media (max-width:520px){
+  .post{padding:14px}
+  .post-thumb{flex-basis:72px; width:72px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="sections" aria-label="分頁">
+  <a href="../index.html" class="on">AI 相關新聞</a>
+  <a href="../social/index.html">社群熱門</a>
+  <a href="../hamster.html">鼠鼠天地</a>
+</nav><header>
+  <h1><a href="../index.html">AI 每日新聞彙整</a></h1>
+  <div class="meta">
+    <span>2026-12-07</span>
+    <span>40 個主題 · 42 篇報導</span>
+    <span>收錄近 30 小時</span>
+    <span>更新於 12/07 08:10</span>
+    <a href="../archive/index.html">歷史存檔</a>
+  </div>
+</header>
+
+
+<nav class="tabs" aria-label="主題分類">
+  <a href="#cat0">其他<b>40</b></a>
+</nav>
+
+<section class="briefs">
+  <article class="brief">
+    <a class="brief-hero" href="#t0000">
+      <img src="../img/2026-12-07/132d626c381d8e95.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">其他</span>
+    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead"><a href="#t0000">DIGITIMES Today：老黃聽證透露5大變化 | 日本半導體轉向AI全產業 | 中國AI加速轉向本土算力</a></h3>
+      <ul class="brief-list">
+        <li><a href="#t0001">淺談 CES 2027：沒有新顯卡，PC 廠商還能賣什麼？</a></li>
+        <li><a href="#t0002">聯發科AI轉型絕無僅有？　IC設計界：PC、手機衰退已「不分規格」</a></li>
+        <li><a href="#t0003">華邦電矽電容躍第二成長曲線　長約大單助力2027~2028營收跳升</a></li>
+      </ul>
+      <a class="brief-more" href="#cat0">看這個分類的 40 則 →</a>
+    </div>
+  </article>
+</section>
+
+<div class="details">
+<p class="details-label">全部主題</p>
+
+<h2 class="cat" id="cat0">其他</h2>
+<article id="t0000">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">digitimes</span><span class="badge">today</span><span class="badge">compute</span>      </div>
+      <h3>DIGITIMES Today：老黃聽證透露5大變化 | 日本半導體轉向AI全產業 | 中國AI加速轉向本土算力</h3>
+<p class="summary">早安。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/132d626c381d8e95.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000777143_9OY0TZ8E5H70WS26MPREV&amp;wpidx=5" target="_blank" rel="noopener noreferrer">DIGITIMES Today：老黃聽證透露5大變化 | 日本半導體轉向AI全產業 | 中國AI加速轉向本土算力</a>
+      <time datetime="2026-12-06T21:00:00+00:00">12/07 05:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0001">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">ces</span><span class="badge">2027</span><span class="badge">nvidia</span>      </div>
+      <h3>淺談 CES 2027：沒有新顯卡，PC 廠商還能賣什麼？</h3>
+<p class="summary">過去每逢 CES，PC 廠商最期待的消息之一，莫過於 NVIDIA 發表新 GeForce GPU。尤其對電競 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/9b2220ef8459e381.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://technews.tw/2026/12/07/ces-2027-pc-manufacturers-without-new-graphics-cards" target="_blank" rel="noopener noreferrer">淺談 CES 2027：沒有新顯卡，PC 廠商還能賣什麼？</a>
+      <time datetime="2026-12-06T16:00:10+00:00">12/07 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0002">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">google</span>      </div>
+      <h3>聯發科AI轉型絕無僅有？　IC設計界：PC、手機衰退已「不分規格」</h3>
+<p class="summary">聯發科成功打入Google TPU的AI轉型方向，看來並非每家台灣IC設計公司都能快速跟上腳步。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/faa8b24146bf6ccb.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=777071&amp;wpidx=4" target="_blank" rel="noopener noreferrer">聯發科AI轉型絕無僅有？　IC設計界：PC、手機衰退已「不分規格」</a>
+      <time datetime="2026-12-06T16:00:00+00:00">12/07 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0003">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">2028</span><span class="badge">2027</span><span class="badge">si-cap</span>      </div>
+      <h3>華邦電矽電容躍第二成長曲線　長約大單助力2027~2028營收跳升</h3>
+<p class="summary">受到AI晶片功耗提升，矽電容（Si-Cap）成為高階運算的關鍵供電元件，華邦電子近來持續擴充矽電容布局。業界傳出，日系客戶將擴大下單、喊出單月需求放大至2萬片，但因短期產能有限，將可望預付貨款及簽訂3年LTA長約，預期2027年持續放量後，到2028年矽電容...</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/129aa093cec1bc2d.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&amp;cat=40&amp;id=0000777111_BKS0PVJD2SEY800K97N1O&amp;wpidx=3" target="_blank" rel="noopener noreferrer">華邦電矽電容躍第二成長曲線　長約大單助力2027~2028營收跳升</a>
+      <time datetime="2026-12-06T16:00:00+00:00">12/07 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0004">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">hbm</span>      </div>
+      <h3>AI手機大勢撞上記憶體缺貨　晶片業者如何解僵局？</h3>
+<p class="summary">手機記憶體價格飆漲，業者縮減中低階手機新品，以及調漲手機售價等結果，已讓2026年手機全年出貨量預估將出現15~20%的跌幅。考量記憶體短缺情況將延續，同時手機又更須滿足執行AI功能所需，半導體供應鏈端多已開始研擬提高儲存與運算效率的新晶片架構方案。&lt;br /...</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/911764a84075fa31.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&amp;cat=40&amp;id=0000777121_NZQ25YWQ1AL4XA2Z78XP5&amp;wpidx=3" target="_blank" rel="noopener noreferrer">AI手機大勢撞上記憶體缺貨　晶片業者如何解僵局？</a>
+      <time datetime="2026-12-06T16:00:00+00:00">12/07 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0005">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">datacenter</span><span class="badge">compute</span>      </div>
+      <h3>美國擴大算力管制恐成雙面刃　中國AI與半導體自主化再提速</h3>
+<p class="summary">美國日前決議更新AI晶片出口的管制措施，並將限制範圍由實體晶片出口延伸至境外遠端算力存取，市場預期，除晶片業者與相關供應鏈廠家將受到影響外，預期AI模型開發商、資料中心及雲端服務等業者，短期營運亦將受到衝擊。其中，中國業者的動態又最受市場留意。...</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/871408e428f16d63.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000777148_ESV2P5FM3YCGYV9XVJWRT&amp;wpidx=5" target="_blank" rel="noopener noreferrer">美國擴大算力管制恐成雙面刃　中國AI與半導體自主化再提速</a>
+      <time datetime="2026-12-06T16:00:00+00:00">12/07 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0006">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">4.8</span><span class="badge">datacenter</span><span class="badge">starmason</span>      </div>
+      <h3>越南擴張AI基礎設施　攜手新加坡砸4.8億美元建資料中心</h3>
+<p class="summary">越南Starmason資料中心園區於12月3日動土。越南持續擴張人工智慧（AI）基礎設施，並積極與海外業者合作。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/d441ac9b3359aaa1.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=9&amp;id=0000777145_HEI23DC73KFX9A6V2Z2W7&amp;wpidx=5" target="_blank" rel="noopener noreferrer">越南擴張AI基礎設施　攜手新加坡砸4.8億美元建資料中心</a>
+      <time datetime="2026-12-06T16:00:00+00:00">12/07 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0007">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">safety</span><span class="badge">amy</span><span class="badge">dr.</span>      </div>
+      <h3>【Amy &amp; Dr. Chip】量子安全加密技術有弱點？　Anthropic敲響資安警鐘</h3>
+    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/f69e8424b1a746a1.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000776984_FRHLL26G78PQLH53IUHBG&amp;wpidx=5" target="_blank" rel="noopener noreferrer">【Amy &amp; Dr. Chip】量子安全加密技術有弱點？　Anthropic敲響資安警鐘</a>
+      <time datetime="2026-12-06T16:00:00+00:00">12/07 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0008">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">meta</span><span class="badge">google</span><span class="badge">tpu</span>      </div>
+      <h3>Google TPU傳Meta雙路搶租　後續建置決定ASIC規模天花板</h3>
+<p class="summary">近期外媒指出，Meta接近敲定與Crux AI的算力租賃協議，將租用以Google TPU建置的算力，雙方洽談5年期租約、規模約375 MW、金額估計達數百億美元，約佔Crux AI在2027年預計推出的500 MW的75%。同時，Meta也即將與Google...</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/e5d595d29e13b1a7.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000777126_J302J8WD1E272J77HEF6Y&amp;wpidx=5" target="_blank" rel="noopener noreferrer">Google TPU傳Meta雙路搶租　後續建置決定ASIC規模天花板</a>
+      <time datetime="2026-12-06T16:00:00+00:00">12/07 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0009">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">safety</span>      </div>
+      <h3>美國催促升級後量子加密 　歐洲憂淪資安局外人</h3>
+<p class="summary">美國政府與科技大廠接連警告，人工智慧（AI）發展可能威脅現行加密技術，歐洲擔憂未能及時取得相關資訊，在全球資安布局中慢半拍。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/823ac695021aeca6.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000777140_YXG2UI3P3BU1C31IBWNL2&amp;wpidx=5" target="_blank" rel="noopener noreferrer">美國催促升級後量子加密 　歐洲憂淪資安局外人</a>
+      <time datetime="2026-12-06T16:00:00+00:00">12/07 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0010">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">worldacd</span><span class="badge">market</span><span class="badge">data</span>      </div>
+      <h3>亞太空運價11月中再飆高　台韓半導體貨量年增25%</h3>
+<p class="summary">全球空運市場迎來旺季前的運力緊張，亞太至美國航線尤其受到科技與人工智慧（AI）相關貨物支撐。WorldACD Market Data最新資料顯示，亞太各主要出口地前往美國的計費重量（chargeable weight）較2025年同期增加15%，台灣與南韓更分別成長約...</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/908fb39bd4a8241f.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000776974_W0E8Z4K98YPL4S36AXVLA&amp;wpidx=5" target="_blank" rel="noopener noreferrer">亞太空運價11月中再飆高　台韓半導體貨量年增25%</a>
+      <time datetime="2026-12-06T16:00:00+00:00">12/07 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0011">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">agent</span><span class="badge">datacenter</span><span class="badge">physical</span>      </div>
+      <h3>日本半導體轉向AI全產業　實體AI、資料中心與邊緣運算不缺席</h3>
+<p class="summary">日本半導體政策再度擴大戰略範圍，不再僅以先進製程、晶圓廠投資及半導體供應鏈為政策核心，而是將AI代理（AI Agent）、世界模型、實體AI（Physical AI）及資料中心投資納入國家產業戰略，建立跨領域整合架構。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/3bba6947e7d63ba6.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000776954_31OLQEQY45R7A95B7DW28&amp;wpidx=5" target="_blank" rel="noopener noreferrer">日本半導體轉向AI全產業　實體AI、資料中心與邊緣運算不缺席</a>
+      <time datetime="2026-12-06T16:00:00+00:00">12/07 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0012">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">arf</span><span class="badge">euv</span><span class="badge">fujifilm</span>      </div>
+      <h3>富士軟片加碼先進光阻劑投資　強化ArF、EUV材料布局</h3>
+<p class="summary">富士軟片（Fujifilm）宣布，將擴增半導體材料事業子公司Fujifilm Electronics Materials位於日本靜岡縣吉田町的靜岡工廠生產設備，投資金額約180億日圓（約1.12億美元），因應資料中心用人工智慧（AI）伺服器需求日益攀升。該公司將強化高效能...</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/92fea04e7584fabd.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000777073_Q1J1DGBN67NUVH46IEGSA&amp;wpidx=5" target="_blank" rel="noopener noreferrer">富士軟片加碼先進光阻劑投資　強化ArF、EUV材料布局</a>
+      <time datetime="2026-12-06T16:00:00+00:00">12/07 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0013">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">spacex</span><span class="badge">robot</span>      </div>
+      <h3>SpaceX 总裁格温妮：AI 数据中心建设急需焊工电工，技工收入常超刚毕业工程师</h3>
+<p class="summary">IT之家 12 月 7 日消息，AI 企业争相建造支撑大模型的数据中心，SpaceX 总裁格温妮 · 肖特韦尔（Gwynne Shotwell）表示，美国现在急需这类劳动者，至少 SpaceX 愿意支付高额薪酬。 当地时间 2026 年 12 月 5 日，她在里根国防论坛的采访中说，SpaceX 的技术工人收入常常高于刚毕业的工程师。“这应该成为新的美国常态，”她说，“我们需要焊工、管道工、电工。” 虽然开发聊天机器人的人并不是蓝领，但大模型背后的大量代码只是整个链条里很小的一环。要支撑 Grok、Claude、ChatGPT 每天海量的请求，AI 公司</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/eeafd848292893c0.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/037/807.htm" target="_blank" rel="noopener noreferrer">SpaceX 总裁格温妮：AI 数据中心建设急需焊工电工，技工收入常超刚毕业工程师</a>
+      <time datetime="2026-12-06T15:39:33+00:00">12/06 23:39</time>
+    </li>
+  </ul>
+</article>
+<article id="t0014">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">isomorphic</span><span class="badge">labs</span><span class="badge">google</span>      </div>
+      <h3>Isomorphic Labs 還沒做過人體實驗就募到 50 億美元，AI 製藥熱潮是否過熱</h3>
+<p class="summary">在科技股波動加劇之際，市場對人工智慧是否已被過度追捧的疑慮，再度延伸到藥物研發領域。Alphabet 旗下、從 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/472adc9584c0ce64.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://technews.tw/2026/12/07/biology-is-outsmarting-investors-betting-billions-on-ai-drugs" target="_blank" rel="noopener noreferrer">Isomorphic Labs 還沒做過人體實驗就募到 50 億美元，AI 製藥熱潮是否過熱</a>
+      <time datetime="2026-12-06T15:20:47+00:00">12/06 23:20</time>
+    </li>
+  </ul>
+</article>
+<article id="t0015">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">xing4.1-preview</span><span class="badge">4.1</span><span class="badge">huawei</span>      </div>
+      <h3>华为计算：中电信发布基于昇腾超节点训练千亿参数 MoE 大模型 Xing4.1-Preview</h3>
+<p class="summary">IT之家 12 月 7 日消息， 中国电信 12 月 4 日正式发布星辰大模型系列新成员 Xing4.1-Preview ，此前该模型已在各大平台开源。华为计算官方宣布， 千亿参数 MoE 大模型 Xing4.1-Preview 基于昇腾超节点训练 ，实现能力与效率双突破。 据介绍， Xing4.1-Preview 总参数规模达 285B，推理激活参数量 17B ，原生支持 1M 上下文窗口。该模型面向长上下文交互、复杂推理、代码生成与 AI 智能体工作流，应用场景覆盖智能体协同办公、深度研究、智能体编程与文档密集型业务。 华为官方透露， 中电信团队从模</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/9fca8926b3907946.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/037/804.htm" target="_blank" rel="noopener noreferrer">华为计算：中电信发布基于昇腾超节点训练千亿参数 MoE 大模型 Xing4.1-Preview</a>
+      <time datetime="2026-12-06T15:17:48+00:00">12/06 23:17</time>
+    </li>
+  </ul>
+</article>
+<article id="t0016">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">nsa</span><span class="badge">regulation</span><span class="badge">openai</span>      </div>
+      <h3>消息称美国国家安全局拟对 AI 密码学研究实施大范围限制，谷歌、OpenAI 及 Anthropic 已暂停相关研究</h3>
+<p class="summary">IT之家 12 月 7 日消息，据路透社当地时间 12 月 6 日报道，两名知情人士透露，由于越来越担心人工智能能够找出支撑数字经济的加密算法漏洞，美国国家安全局（NSA）正考虑对 AI 企业开展的密码学研究推出大范围限制措施。 知情人士表示，潜在新规包括： 要求 AI 行业人员开展敏感密码学工作时必须持有美国政府核发的安全许可，同时采取措施限制商用 AI 用户搜寻加密算法漏洞的能力 。 知情人士称，配套方案里还计划要求：所有依托 AI 取得的重大密码破解相关发现，必须先交由该情报机构审阅。 消息人士透露，Alphabet 旗下谷歌、OpenAI 以及 </p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/5239137022cb4a57.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/037/798.htm" target="_blank" rel="noopener noreferrer">消息称美国国家安全局拟对 AI 密码学研究实施大范围限制，谷歌、OpenAI 及 Anthropic 已暂停相关研究</a>
+      <time datetime="2026-12-06T14:56:58+00:00">12/06 22:56</time>
+    </li>
+  </ul>
+</article>
+<article id="t0017">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">anything</span><span class="badge">vibe-coding</span><span class="badge">shuts</span>      </div>
+      <h3>Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation</h3>
+<p class="summary">Anything is recommending that its app-building customers migrate to rival Replit.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/d2d7e91686e209b5.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation" target="_blank" rel="noopener noreferrer">Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation</a>
+      <time datetime="2026-12-06T13:42:49+00:00">12/06 21:42</time>
+    </li>
+  </ul>
+</article>
+<article id="t0018">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">a14</span><span class="badge">amd</span>      </div>
+      <h3>【科技早餐】台積電美國第五座晶圓廠動土！NVIDIA 延交季報、重查部分台灣出貨</h3>
+<p class="summary">【科技早餐】今天精選 6 則國內外重要科技新聞。 ＊台積電美國第五座晶圓廠動土！AMD 規劃採用 A14 製程 台積電 12 月 4 日在美國亞利桑那州舉行第五座先進晶圓廠動土典禮，並正式啟動鳳凰城南方擴建園區，美國總統川普（Donald Trump）也出席活動。川普宣稱台積電在美投資總額將達 3,650 億美元，但台積電隨後向《Reuters》澄清，董事長暨總裁魏哲家提及的 1,000 億美元已納入先前公布的投資計畫，累計投資承諾仍為 2,650 億美元。南北兩大園區合計約 2,000 英畝，規劃涵蓋 4 奈米、3 奈米、2 奈米及 A14 製程，並結</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/f69b459dc7663c65.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechOrange 科技報橘</span>
+      <a href="https://techorange.com/2026/12/07/tsmc-arizona-fab5-nvidia-export-compliance" target="_blank" rel="noopener noreferrer">【科技早餐】台積電美國第五座晶圓廠動土！NVIDIA 延交季報、重查部分台灣出貨</a>
+      <time datetime="2026-12-06T13:30:00+00:00">12/06 21:30</time>
+    </li>
+  </ul>
+</article>
+<article id="t0019">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">snl</span><span class="badge">lampoons</span><span class="badge">bipartisan</span>      </div>
+      <h3>SNL lampoons the ‘bipartisan whoopass’ of Jensen Huang’s Senate hearing</h3>
+<p class="summary">This was probably inevitable.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/82d6e34c591de5ba.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing" target="_blank" rel="noopener noreferrer">SNL lampoons the ‘bipartisan whoopass’ of Jensen Huang’s Senate hearing</a>
+      <time datetime="2026-12-06T13:03:40+00:00">12/06 21:03</time>
+    </li>
+  </ul>
+</article>
+<article id="t0020">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">attorney</span><span class="badge">general</span><span class="badge">todd</span>      </div>
+      <h3>Attorney General Todd Blanche doesn’t think Nvidia committed any crimes</h3>
+<p class="summary">The U.S. attorney general appeared on multiple Sunday news shows to defend Nvidia.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/62fc6531f23ab9f4.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes" target="_blank" rel="noopener noreferrer">Attorney General Todd Blanche doesn’t think Nvidia committed any crimes</a>
+      <time datetime="2026-12-06T12:29:22+00:00">12/06 20:29</time>
+    </li>
+  </ul>
+</article>
+<article id="t0021">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">url</span><span class="badge">https</span><span class="badge">comments</span>      </div>
+      <h3>LLM UI smells and how to avoid them</h3>
+<p class="summary">Article URL: https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb Comments URL: https://news.ycombinator.com/item?id=50783703 Points: 635 # Comments: 270</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/4831b21530ca109d.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">Hacker News (100+)</span>
+      <a href="https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi" target="_blank" rel="noopener noreferrer">Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI</a>
+      <time datetime="2026-12-06T12:21:36+00:00">12/06 20:21</time>
+    </li>
+    <li>
+      <span class="src">Hacker News (100+)</span>
+      <a href="https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb" target="_blank" rel="noopener noreferrer">LLM UI smells and how to avoid them</a>
+      <time datetime="2026-12-06T05:36:11+00:00">12/06 13:36</time>
+    </li>
+  </ul>
+</article>
+<article id="t0022">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">apple</span><span class="badge">build</span><span class="badge">agents</span>      </div>
+      <h3>Apple could build an App Store for AI agents</h3>
+<p class="summary">We know Apple is racing to turn Siri into a fully agentic AI chatbot and is working to integrate it with third-party services. There had been speculation that those third-party extensions could get their own section of the App Store. But the latest from Bloomberg&#39;s Mark Gurman su</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/b18e07c354c5a0ec.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">The Verge AI</span>
+      <a href="https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store" target="_blank" rel="noopener noreferrer">Apple could build an App Store for AI agents</a>
+      <time datetime="2026-12-06T11:11:59+00:00">12/06 19:11</time>
+    </li>
+  </ul>
+</article>
+<article id="t0023">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">pangram</span><span class="badge">ceo</span><span class="badge">should</span>      </div>
+      <h3>Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’</h3>
+<p class="summary">Even Pangram CEO Max Spero thinks that it’s a mistake to treat the startup’s AI detection tool as “infallible.”</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/039d8d49d8f772ac.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible" target="_blank" rel="noopener noreferrer">Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’</a>
+      <time datetime="2026-12-06T08:32:36+00:00">12/06 16:32</time>
+    </li>
+  </ul>
+</article>
+<article id="t0024">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">youtube</span><span class="badge">demonetizing</span><span class="badge">music</span>      </div>
+      <h3>YouTube is demonetizing AI music</h3>
+<p class="summary">YouTube is demonetizing AI-generated music across its platforms. The move comes after other streaming platforms including Tidal and Deezer have taken steps to remove most fully AI-generated music from their royalty pools. It&#39;s also launching a new likeness detection tool for flag</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/1b06ba4ed7b227de.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">The Verge AI</span>
+      <a href="https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music" target="_blank" rel="noopener noreferrer">YouTube is demonetizing AI music</a>
+      <time datetime="2026-12-06T08:21:15+00:00">12/06 16:21</time>
+    </li>
+  </ul>
+</article>
+<article id="t0025">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">bayesline</span>      </div>
+      <h3>越級挑戰是常態，金融新創 Bayesline 憑「對事嚴格、對人溫和」心法在 AI 時代突圍</h3>
+<p class="summary">隨著人工智慧（AI）大幅提升小型團隊產出程式碼的速度，紐約金融科技新創 Bayesline 正將「快速決策」與 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/a353db93d755a7a1.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://technews.tw/2026/12/07/innovation-leadership-ai-era" target="_blank" rel="noopener noreferrer">越級挑戰是常態，金融新創 Bayesline 憑「對事嚴格、對人溫和」心法在 AI 時代突圍</a>
+      <time datetime="2026-12-06T08:00:00+00:00">12/06 16:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0026">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">apple</span><span class="badge">1337.18</span>      </div>
+      <h3>古尔曼：苹果公司正内部讨论为人工智能助手打造应用商店</h3>
+<p class="summary">IT之家 12 月 6 日消息，彭博社记者马克 · 古尔曼今日发布新一期《Power On》，爆料称苹果公司正在进行关于为人工智能助手打造应用商店的内部讨论。其中一种设想是，当用户下载某个 iPhone 应用时，相关的智能助手也会自动安装到用户设备上 —— 就像现在的 iMessage 扩展功能一样。 IT之家从文中获悉，古尔曼提到，与 2007 年苹果为移动计算重新设计软件不同，公司内部似乎没有动力为这个新时代重新设计 iOS。相反，过去几年，苹果一直在现有基于应用的操作系统和界面中叠加人工智能技术和 Siri 助手功能，而非从根本上重新思考其软件以适</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/d4784055ccf0ea60.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/037/793.htm" target="_blank" rel="noopener noreferrer">古尔曼：苹果公司正内部讨论为人工智能助手打造应用商店</a>
+      <time datetime="2026-12-06T07:44:17+00:00">12/06 15:44</time>
+    </li>
+  </ul>
+</article>
+<article id="t0027">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">intel</span><span class="badge">steam</span><span class="badge">ps5</span>      </div>
+      <h3>解谜游戏《塔罗斯的法则 3》2027 年 3 月 11 日发售，登陆 Steam、PS5、XBOX</h3>
+<p class="summary">IT之家 12 月 6 日消息，解谜游戏《塔罗斯的法则》系列官方近日宣布，该系列的第三部将于 2027 年 3 月 11 日发售。 《塔罗斯的法则 3》今年 5 月首次公开时仅提及了 PC (Steam) 和 PS5 平台， 新预告确认其也将登陆 XBOX 。 IT之家注意到，《塔罗斯的法则 3》在 PC 端需要 64bit 处理器、Windows 11 (24H2) 操作系统、80GB 可用固态硬盘存储空间，详细配置要求如下： 最低配置： 处理器：4 核 CPU @ 2.5GHz，AMD Ryzen 5 或 Intel Core i3/i5； 内存：8</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/567233a08c820f0f.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/037/781.htm" target="_blank" rel="noopener noreferrer">解谜游戏《塔罗斯的法则 3》2027 年 3 月 11 日发售，登陆 Steam、PS5、XBOX</a>
+      <time datetime="2026-12-06T06:15:08+00:00">12/06 14:15</time>
+    </li>
+  </ul>
+</article>
+<article id="t0028">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+      </div>
+      <h3>韩国将向大学生提供生成式 AI 付费服务的免费使用权</h3>
+<p class="summary">IT之家 12 月 6 日消息，据韩联社报道，韩国教育部今日表示，将从明年 3 月起推进“大学生 AI 共同订阅支持项目”， 让大学生无需承担个人费用即可在学业和研究中使用生成式人工智能 。 韩国教育部计划明年全年为该项目向高校提供约 200 亿韩元 （IT之家注：现汇率约合 1.01 亿元人民币） 资助。预计该项目将以政府财政预算作为启动资金，高校同步分担部分订阅费用。 韩国教育部就项目推进背景强调称：“大学生的 AI 应用能力不仅影响学业与研究，还直接关系到就业”，“受大学生个人经济条件及所在高校是否提供支持的影响，不同群体间的 AI 应用水平恐出现</p>    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/037/778.htm" target="_blank" rel="noopener noreferrer">韩国将向大学生提供生成式 AI 付费服务的免费使用权</a>
+      <time datetime="2026-12-06T05:57:51+00:00">12/06 13:57</time>
+    </li>
+  </ul>
+</article>
+<article id="t0029">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">tidal</span><span class="badge">building</span><span class="badge">safe</span>      </div>
+      <h3>Tidal Is Building a Safe Haven From AI Music Slop</h3>
+<p class="summary">Tidal is about to scrub 29 million AI-generated songs from its platform and will ban any future uploads. It’s part of an effort to appease artists and listeners.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/5b582e23cf37abd7.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">Wired AI</span>
+      <a href="https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop" target="_blank" rel="noopener noreferrer">Tidal Is Building a Safe Haven From AI Music Slop</a>
+      <time datetime="2026-12-06T04:00:00+00:00">12/06 12:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0030">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">2022</span>      </div>
+      <h3>搜狐张朝阳：AI 大模型投资回报仍待验证，真人账号仍是核心</h3>
+<p class="summary">IT之家 12 月 6 日消息，2026 搜狐视频关注流国风盛典于 12 月 6 日在北京举办。 据新浪科技报道，搜狐创始人、董事局主席兼首席执行官张朝阳谈及 AI 大模型时表示，从算法战胜国际象棋、围棋，到 2022 年后大模型能力的突破，AI 已在数学、物理等自然科学研究中展现出重要价值，让科研效率大幅度提升， 但大模型的算力投入、能耗和数据中心建设成本较高，商业回报仍需要时间证明 。 面对 AI 图片、AI 视频等生成式内容进入平台的趋势，张朝阳表示，关注流对表达形式保持开放。用户可以使用文字、图片、实拍视频或 AI 生成视频进行创作， 但最重要的</p>    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/037/763.htm" target="_blank" rel="noopener noreferrer">搜狐张朝阳：AI 大模型投资回报仍待验证，真人账号仍是核心</a>
+      <time datetime="2026-12-06T03:58:26+00:00">12/06 11:58</time>
+    </li>
+  </ul>
+</article>
+<article id="t0031">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">nvidia</span>      </div>
+      <h3>傳遭 Nvidia 要求暫停 AI 伺服器出貨，仁寶、華碩發重訊澄清</h3>
+<p class="summary">針對外媒報導 Nvidia 因應美國出口管制措施，要求部分台灣 AI 伺服器合作夥伴暫停出貨，並點名仁寶、華碩 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/c855d027882f9b78.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://finance.technews.tw/2026/12/06/nvidia-ai-server-compal-asus-2" target="_blank" rel="noopener noreferrer">傳遭 Nvidia 要求暫停 AI 伺服器出貨，仁寶、華碩發重訊澄清</a>
+      <time datetime="2026-12-06T02:53:58+00:00">12/06 10:53</time>
+    </li>
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://finance.technews.tw/2026/12/06/nvidia-ai-server-compal-asus" target="_blank" rel="noopener noreferrer">Nvidia 收緊 AI 伺服器出口審查，傳仁寶、華碩部分出貨喊停</a>
+      <time datetime="2026-12-05T20:38:40+00:00">12/06 04:38</time>
+    </li>
+  </ul>
+</article>
+<article id="t0032">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">3.5</span><span class="badge">mckinsey</span>      </div>
+      <h3>麦肯锡为员工推出“2026 年度 AI 报告”，为 3.5 万名员工总结 AI 使用情况</h3>
+<p class="summary">IT之家 12 月 6 日消息，据《商业内幕》今天报道，全球管理咨询公司麦肯锡（McKinsey）近日向 3.5 万名员工发送一份个性化报告，总结他们 2026 年的 AI 使用情况。这份报告看起来很像 Spotify 每年都有的年度报告， 涵盖员工过去一年如何使用 AI 、 借助 AI 完成了什么任务 。 IT之家从原报道获悉，这份报告将员工划分为 AI 初学者、进阶学习者、熟练用户和高级用户，展示他们使用频率最高的工具和应用场景、Token 消耗量、智能体与技能使用情况，以及过去一年的学习进展。 同时，该报告还根据每位员工的使用习惯，为其匹配专属 A</p>    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/037/753.htm" target="_blank" rel="noopener noreferrer">麦肯锡为员工推出“2026 年度 AI 报告”，为 3.5 万名员工总结 AI 使用情况</a>
+      <time datetime="2026-12-06T02:47:46+00:00">12/06 10:47</time>
+    </li>
+  </ul>
+</article>
+<article id="t0033">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+      </div>
+      <h3>国家数据集团：有不法分子假冒国家数据集团名义开发 App、网页等，已向有关部门举报</h3>
+<p class="summary">IT之家 12 月 6 日消息，国家数据集团有限公司今日发布严正声明称，近期，国家数据集团有限公司（以下简称“国家数据集团”）接到多名群众反映， 有不法分子假冒国家数据集团名义开发 App、网页等，谎称向国家数据集团移交数据领域业务，或宣称可通过相关 App、网页签到领取积分，兑换礼品 。 为维护社会公众合法权益和公司声誉，现声明如下： 一、国家数据集团从未开发、运营上述 App、网页，亦未授权任何单位或个人以我司名义开展相关活动。 二、网络流传的国家数据集团统一承接业务移交的通知及相关文件、印章等均系伪造，相关活动与国家数据集团无任何关联。 三、请广大</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/615bdd0c115c1ce4.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/037/752.htm" target="_blank" rel="noopener noreferrer">国家数据集团：有不法分子假冒国家数据集团名义开发 App、网页等，已向有关部门举报</a>
+      <time datetime="2026-12-06T02:37:27+00:00">12/06 10:37</time>
+    </li>
+  </ul>
+</article>
+<article id="t0034">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">minimax</span><span class="badge">msa</span><span class="badge">hbm</span>      </div>
+      <h3>闫俊杰：MiniMax 发明了稀疏注意力机制 MSA</h3>
+<p class="summary">IT之家 12 月 6 日消息，据《科创板日报》报道，MiniMax 伙伴日今天在沪举行，MiniMax 创始人闫俊杰表示，新发布的 M4 大模型应该是现在国内最好的模型。但公司内部的评分只做到了 50 分，还有提升空间。 闫俊杰认为，MiniMax 过去一年投入了大量精力，构建 AI 原生基建，包括集群、沙盒系统、存储系统等，以支撑大模型研发和业务应用，在国内有限的算力条件下，训练最大量级的模型。 他还透露，目前国内非常缺乏 HBM（IT之家注：高带宽内存），希望系统设计尽可能少依赖 HBM，为 此 MiniMax 发明了稀疏注意力机制 MSA ， 并</p>    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/037/750.htm" target="_blank" rel="noopener noreferrer">闫俊杰：MiniMax 发明了稀疏注意力机制 MSA</a>
+      <time datetime="2026-12-06T02:16:56+00:00">12/06 10:16</time>
+    </li>
+  </ul>
+</article>
+<article id="t0035">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">gpu</span><span class="badge">5000</span><span class="badge">20000</span>      </div>
+      <h3>摩尔线程交付 2 万卡全功能 GPU 刷新单体纪录，集群点亮用于大模型训练</h3>
+<p class="summary">IT之家 12 月 6 日消息，摩尔线程今日公告称，公司全功能 GPU 产品 MTT S5000 累计 20,000 卡 订单对应产品已全部完成交付，应用于终端客户主导建设的大型智算集群。 公告称，本次交付产品应用于终端客户主导建设的大型智算集群，公司为该项目的 GPU 产品供应方。终端客户通过 OEM 及经销渠道向公司下达订单，公司主要提供基于 MTTS5000 的全功能 GPU 产品。根据公司经营情况统计，公司就该项目累计订单对应的 GPU 产品数量已达 20,000 卡，相关订单涉及产品已全部完成交付。 IT之家从公告获悉，近期，该公司收到终端客户</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/7bc2a579733e460f.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/037/721.htm" target="_blank" rel="noopener noreferrer">摩尔线程交付 2 万卡全功能 GPU 刷新单体纪录，集群点亮用于大模型训练</a>
+      <time datetime="2026-12-06T01:48:22+00:00">12/06 09:48</time>
+    </li>
+  </ul>
+</article>
+<article id="t0036">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">colossus</span><span class="badge">amazon</span><span class="badge">spacex</span>      </div>
+      <h3>马斯克：Colossus 2 数据中心 IT 电力容量将在约 30 天内翻倍</h3>
+<p class="summary">IT之家 12 月 6 日消息，马斯克在 X 上发文称，SpaceX 的 Colossus 2 数据中心 IT 电力容量将在约 30 天内增至目前的两倍。 根据其转发的消息， Colossus 2 目前是全球最大的 AI 数据中心，IT 电力容量达 1246 兆瓦 ，超过亚马逊位于新卡莱尔园区的 1037 兆瓦和 OpenAI 位于阿比林的“星际之门”数据中心的 824 兆瓦。 据此推算，Colossus 2 的 IT 电力容量届时将达到约 2.5 吉瓦（GW）。 美国田纳西河谷管理局（TVA）此前宣布，SpaceX 旗下 Colossus 2 数据中心</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/3997401ae3cffdf2.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/037/720.htm" target="_blank" rel="noopener noreferrer">马斯克：Colossus 2 数据中心 IT 电力容量将在约 30 天内翻倍</a>
+      <time datetime="2026-12-06T01:39:23+00:00">12/06 09:39</time>
+    </li>
+  </ul>
+</article>
+<article id="t0037">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">minimax</span><span class="badge">opensource</span>      </div>
+      <h3>MiniMax 创始人闫俊杰：下一代视频模型，是智能的视觉表达层</h3>
+<p class="summary">IT之家 12 月 6 日消息，据证券时报今日报道，MiniMax 伙伴日 12 月 6 日在沪举行。MiniMax 创始人闫俊杰表示，公司的开源视频模型 H3 开放权重仅 4 个月，累计下载量已突破 2 亿次。 下一代视频模型，是智能的视觉表达层 。 他认为，可以将 DiT（Diffusion Transformer）架构想象成一种可视化工具， 能够与语言模型交互 。模型生成能力会越来越强，生成将变得实时、可交互，并对文化娱乐产业产生巨大影响。 IT之家注意到，闫俊杰此前透露，H3 在过去两个月内下载量呈爆发式增长。近 30 天内， 该模型平均下载速度</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/f514943ca381b916.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/037/719.htm" target="_blank" rel="noopener noreferrer">MiniMax 创始人闫俊杰：下一代视频模型，是智能的视觉表达层</a>
+      <time datetime="2026-12-06T01:37:08+00:00">12/06 09:37</time>
+    </li>
+  </ul>
+</article>
+<article id="t0038">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+      </div>
+      <h3>AI 找到胡椒與維生素 B3 配方，無酒精啤酒喝起來更像真酒</h3>
+<p class="summary">比利時研究團隊利用人工智慧（AI）解析酒精帶來的厚實口感、香氣與溫熱感，找出能讓無酒精飲料喝起來更像真酒的成分 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/fee9d86f9d246985.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://technews.tw/2026/12/06/scientists-use-ai-to-make-alcohol-free-beer-wine-and-gin-taste-more-like-the-real-thing" target="_blank" rel="noopener noreferrer">AI 找到胡椒與維生素 B3 配方，無酒精啤酒喝起來更像真酒</a>
+      <time datetime="2026-12-06T00:00:35+00:00">12/06 08:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0039">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">diffx-p3</span>      </div>
+      <h3>AI 預測山崩新突破，從沒看過的地點也能提前掌握邊坡加速位移</h3>
+<p class="summary">墨爾本大學團隊發表生成式 AI 框架 DiffX-P3，結合邊坡破壞物理、歷史山崩經驗與機率預測，只用早期地表 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-07/dd35c5e0fa502131.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://technews.tw/2026/12/06/how-the-physics-of-slope-failure-helps-ai-forecast-instability-at-new-sites" target="_blank" rel="noopener noreferrer">AI 預測山崩新突破，從沒看過的地點也能提前掌握邊坡加速位移</a>
+      <time datetime="2026-12-05T23:00:33+00:00">12/06 07:00</time>
+    </li>
+  </ul>
+</article>
+</div>
+<footer>
+  <div>由 <code>auto_report_news</code> 自動產生 · 分群為機器判定，摘要僅供快速瀏覽，細節請點原文。</div>
+  <div class="srcs">來源：DIGITIMES · Hacker News (100+) · IT之家 · TechCrunch AI · TechOrange 科技報橘 · The Verge AI · Wired AI · 科技新報 TechNews</div>
+</footer>
+</div>
+</body>
+</html>
