@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 每日新聞彙整 · 2026-12-09</title>
+<meta name="description" content="2026-12-09 AI 新聞彙整：40 個主題、64 篇報導，同主題不同來源已整合。">
+<style>
+:root{
+  --bg:#faf9f7; --card:#ffffff; --ink:#1c1b19; --muted:#6b6862; --line:#e6e2db;
+  --accent:#b4532a; --accent-soft:#f4e8e2; --badge:#efece6;
+  --shadow:0 1px 2px rgba(28,27,25,.05), 0 8px 24px -16px rgba(28,27,25,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#16150f; --card:#1f1e18; --ink:#efece4; --muted:#a09b90; --line:#302e26;
+    --accent:#e8875a; --accent-soft:#2c231d; --badge:#2a2822;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -16px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink); line-height:1.65;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:820px; margin:0 auto; padding:32px 20px 72px}
+header{border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:8px}
+h1{font-size:clamp(1.6rem,4.5vw,2.3rem); margin:0 0 6px; letter-spacing:-.02em}
+h1 a{text-decoration:none}
+.meta{color:var(--muted); font-size:.85rem; display:flex; flex-wrap:wrap; gap:6px 14px}
+.cat{
+  margin:44px 0 16px; font-size:.8rem; font-weight:700; letter-spacing:.12em;
+  color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:12px;
+}
+.cat::after{content:""; flex:1; height:1px; background:var(--line)}
+/* 限定在 .details 內：否則 padding 會誤套到 <article class="brief"> 上，
+   讓 brief 的縮圖撐不滿卡片寬度 */
+.details article{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:20px 22px; margin-bottom:14px; box-shadow:var(--shadow);
+}
+.details article.hot{border-left:3px solid var(--accent)}
+.head{display:flex; gap:16px; align-items:flex-start}
+.head .body{flex:1; min-width:0}
+.thumb{
+  flex:0 0 132px; width:132px; margin-top:2px;
+  border-radius:8px; overflow:hidden; background:var(--badge);
+}
+.thumb img{display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover}
+h3{font-size:1.12rem; margin:0 0 10px; line-height:1.45; letter-spacing:-.01em}
+.summary{margin:0 0 14px; color:var(--ink)}
+.row{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px}
+.badge{
+  font-size:.72rem; padding:2px 9px; border-radius:99px; background:var(--badge);
+  color:var(--muted); white-space:nowrap;
+}
+.badge.pri{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.links{list-style:none; margin:0; padding:0; border-top:1px dashed var(--line); padding-top:12px}
+.links li{display:flex; gap:10px; align-items:baseline; padding:3px 0; font-size:.88rem}
+.links .src{
+  flex:0 0 auto; min-width:104px; color:var(--accent); font-weight:600; font-size:.78rem;
+}
+.links a{text-decoration:none; border-bottom:1px solid transparent}
+.links a:hover{border-bottom-color:var(--accent)}
+.links time{flex:0 0 auto; margin-left:auto; color:var(--muted); font-size:.75rem; font-variant-numeric:tabular-nums}
+footer{margin-top:56px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem}
+footer .srcs{margin-top:8px; line-height:1.9}
+.empty{background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:40px; text-align:center; color:var(--muted)}
+/* ── 分類選單（吸頂） ── */
+.tabs{
+  position:sticky; top:0; z-index:20; margin:0 -20px 4px; padding:10px 20px;
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+  display:flex; flex-wrap:wrap; gap:6px; scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{
+  flex:0 0 auto; text-decoration:none; font-size:.85rem; font-weight:600;
+  padding:6px 13px; border-radius:99px; color:var(--muted);
+  border:1px solid var(--line); background:var(--card); white-space:nowrap;
+  transition:color .15s, border-color .15s;
+}
+.tabs a:hover{color:var(--accent); border-color:var(--accent)}
+.tabs a b{font-weight:600; opacity:.55; margin-left:4px; font-size:.78rem}
+
+/* ── 分類 brief ── */
+.briefs{
+  display:grid; gap:16px; margin:22px 0 12px;
+  grid-template-columns:repeat(auto-fill, minmax(210px, 1fr));
+  /* 突破 .wrap 的 820px，讓 brief 有 4-5 欄；下方文章維持窄版好閱讀 */
+  position:relative; left:50%; transform:translateX(-50%);
+  width:min(1180px, calc(100vw - 40px));
+}
+.brief{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column;
+}
+/* 比例放在 <img> 上而不是容器上：容器有 aspect-ratio 時，flex 版面會先決定高度
+   再用比例反推寬度，導致圖片撐不滿卡片。讓 img 自己撐出高度最穩。 */
+.brief-hero{display:block; position:relative; background:var(--badge); overflow:hidden}
+.brief-hero img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover}
+.brief-hero.broken{aspect-ratio:auto; background:none}   /* 圖掛掉時只留分類標籤 */
+.brief-hero.broken .brief-tag{position:static; display:inline-block}
+.brief-tag{
+  position:absolute; left:0; top:0; padding:4px 10px; font-size:.72rem; font-weight:700;
+  color:#fff; background:var(--accent); letter-spacing:.03em;
+}
+.brief-tag.plain{position:static; align-self:flex-start; margin-bottom:8px}  /* flex 子項要用 align-self 才不會被拉滿 */
+.brief-body{padding:12px 14px 14px; display:flex; flex-direction:column; flex:1}
+.brief-lead{
+  margin:0 0 10px; font-size:.97rem; line-height:1.42; font-weight:700; letter-spacing:-.01em;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+.brief-lead a{text-decoration:none}
+.brief-lead a:hover{color:var(--accent)}
+.brief-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+.brief-list li{padding:8px 0; border-bottom:1px solid var(--line); font-size:.85rem; line-height:1.45}
+.brief-list a{
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.brief-list li:last-child{border-bottom:0}
+.brief-list a{text-decoration:none; color:var(--muted)}
+.brief-list a:hover{color:var(--accent)}
+.brief-more{
+  margin-top:auto; padding-top:10px; font-size:.78rem; color:var(--accent);
+  text-decoration:none; font-weight:600;
+}
+.brief{padding:0; margin:0}
+.details{margin-top:40px; padding-top:8px; border-top:2px solid var(--ink)}
+.details-label{font-size:.8rem; font-weight:700; letter-spacing:.12em; color:var(--muted); margin:14px 0 0}
+h2.cat{scroll-margin-top:66px}
+article{scroll-margin-top:66px}
+
+@media (max-width:520px){
+  .briefs{grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px;
+          width:calc(100vw - 32px)}
+  .brief-lead{font-size:.9rem}
+  .head{gap:12px}
+  .thumb{flex-basis:96px; width:96px}
+  .links li{flex-wrap:wrap}
+  .links .src{min-width:0}
+  .links time{margin-left:0}
+}
+
+/* ── 分頁選單（AI 新聞 / 社群熱門） ── */
+.sections{display:flex; gap:8px; margin:0 0 14px}
+.sections a{
+  text-decoration:none; font-size:.95rem; font-weight:700; letter-spacing:.01em;
+  padding:8px 2px; color:var(--muted); border-bottom:3px solid transparent;
+}
+.sections a:hover{color:var(--ink)}
+.sections a.on{color:var(--ink); border-bottom-color:var(--accent)}
+
+/* ── 社群熱門頁 ── */
+.briefs.compact{align-items:start}   /* 熱搜卡片依內容高度，不要被拉齊 */
+.trend-rank{
+  position:absolute; right:0; top:0; padding:4px 9px; font-size:.72rem; font-weight:700;
+  color:#fff; background:rgba(0,0,0,.55); backdrop-filter:blur(2px);
+}
+.trend-meta{font-size:.78rem; color:var(--muted); margin:0 0 8px}
+.pills{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px}
+.pill{
+  display:flex; align-items:baseline; gap:7px; text-decoration:none;
+  background:var(--card); border:1px solid var(--line); border-radius:99px;
+  padding:7px 14px; font-size:.86rem; box-shadow:var(--shadow);
+}
+.pill:hover{border-color:var(--accent)}
+.pill b{font-weight:700}
+.pill span{font-size:.76rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.pill.hot b{color:var(--accent)}
+.kol-list{margin:0 0 4px; padding-left:0; list-style:none; counter-reset:kol}
+.kol-list li{
+  counter-increment:kol; display:flex; gap:9px; align-items:baseline;
+  padding:8px 0; border-bottom:1px solid var(--line); font-size:.9rem;
+  overflow-wrap:anywhere;
+}
+.kol-list li:last-child{border-bottom:0}
+.kol-list li::before{
+  content:"No." counter(kol); flex:0 0 auto; font-size:.74rem; font-weight:700;
+  color:var(--accent); font-variant-numeric:tabular-nums;
+}
+.posts{list-style:none; margin:0; padding:0}
+.post{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:16px 18px; margin-bottom:12px; box-shadow:var(--shadow);
+  display:flex; gap:14px; align-items:flex-start;
+}
+.post-body{flex:1; min-width:0}
+.post-who{font-size:.8rem; color:var(--muted); margin-bottom:6px}
+.post-who a{color:var(--accent); font-weight:600; text-decoration:none}
+.post-text{margin:0 0 10px; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6}
+.post-stats{display:flex; gap:14px; font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.post-stats a{color:var(--accent); text-decoration:none; margin-left:auto; font-weight:600}
+.post-thumb{flex:0 0 96px; width:96px; border-radius:8px; overflow:hidden; background:var(--badge)}
+.post-thumb img{display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover}
+.note{
+  background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent);
+  border-radius:8px; padding:12px 16px; margin:0 0 18px; font-size:.83rem; color:var(--muted);
+}
+@media (max-width:520px){
+  .post{padding:14px}
+  .post-thumb{flex-basis:72px; width:72px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="sections" aria-label="分頁">
+  <a href="../index.html" class="on">AI 相關新聞</a>
+  <a href="../social/index.html">社群熱門</a>
+  <a href="../hamster.html">鼠鼠天地</a>
+</nav><header>
+  <h1><a href="../index.html">AI 每日新聞彙整</a></h1>
+  <div class="meta">
+    <span>2026-12-09</span>
+    <span>40 個主題 · 64 篇報導</span>
+    <span>收錄近 30 小時</span>
+    <span>更新於 12/09 08:10</span>
+    <a href="../archive/index.html">歷史存檔</a>
+  </div>
+</header>
+
+
+<nav class="tabs" aria-label="主題分類">
+  <a href="#cat0">其他<b>40</b></a>
+</nav>
+
+<section class="briefs">
+  <article class="brief">
+    <a class="brief-hero" href="#t0037">
+      <img src="../img/2026-12-09/3b9fdcbb6cc31071.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">其他</span>
+    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead"><a href="#t0037">Create and edit images in Search with Nano Banana 3, our best image model yet.</a></h3>
+      <ul class="brief-list">
+        <li><a href="#t0042">換AI工具不必從頭教起！輝達、OpenAI、微軟與Notion聯手推「可互通情境」標準</a></li>
+        <li><a href="#t0012">Microsoft president says AI models converse using &#34;language&#34; humans don&#39;t understand</a></li>
+        <li><a href="#t0017">Anthropic blocks Claude from cybersecurity research that could crack encryption</a></li>
+      </ul>
+      <a class="brief-more" href="#cat0">看這個分類的 40 則 →</a>
+    </div>
+  </article>
+</section>
+
+<div class="details">
+<p class="details-label">全部主題</p>
+
+<h2 class="cat" id="cat0">其他</h2>
+<article id="t0037" class="hot">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">7 家媒體報導</span><span class="badge">banana</span><span class="badge">nano</span><span class="badge">image</span>      </div>
+      <h3>Create and edit images in Search with Nano Banana 3, our best image model yet.</h3>
+<p class="summary">Create and edit images in Google Search with Nano Banana 3. Enjoy precise step-by-step editing and transparent backgrounds. See what&#39;s new.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/3b9fdcbb6cc31071.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">Ars Technica AI</span>
+      <a href="https://arstechnica.com/ai/2026/12/google-unveils-nano-banana-3-image-model-supporting-transparency-and-layers" target="_blank" rel="noopener noreferrer">Google unveils Nano Banana 3 image model supporting transparency and layers</a>
+      <time datetime="2026-12-08T09:14:00+00:00">12/08 17:14</time>
+    </li>
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers" target="_blank" rel="noopener noreferrer">Google’s Nano Banana 3 adds layers to take on pro image editing</a>
+      <time datetime="2026-12-08T09:00:00+00:00">12/08 17:00</time>
+    </li>
+    <li>
+      <span class="src">The Verge AI</span>
+      <a href="https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator" target="_blank" rel="noopener noreferrer">Google’s Nano Banana 3 AI image generator can match your custom style</a>
+      <time datetime="2026-12-08T09:00:00+00:00">12/08 17:00</time>
+    </li>
+    <li>
+      <span class="src">Wired AI</span>
+      <a href="https://www.wired.com/story/google-wants-ai-art-to-grow-up-and-hired-an-ex-apple-designer-to-lead-the-effort" target="_blank" rel="noopener noreferrer">Google Wants AI Art to Grow Up—and Hired an Ex-Apple Designer to Lead the Effort</a>
+      <time datetime="2026-12-08T09:00:00+00:00">12/08 17:00</time>
+    </li>
+    <li>
+      <span class="src">Google AI</span>
+      <a href="https://blog.google/products-and-platforms/products/search/nano-banana-3-search" target="_blank" rel="noopener noreferrer">Create and edit images in Search with Nano Banana 3, our best image model yet.</a>
+      <time datetime="2026-12-08T09:00:00+00:00">12/08 17:00</time>
+    </li>
+    <li>
+      <span class="src">ZDNet AI</span>
+      <a href="https://www.zdnet.com/innovation/google-nano-banana-3-release" target="_blank" rel="noopener noreferrer">Google’s new Nano Banana 3 could be a Photoshop killer</a>
+      <time datetime="2026-12-08T09:00:00+00:00">12/08 17:00</time>
+    </li>
+    <li>
+      <span class="src">Google DeepMind</span>
+      <a href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images" target="_blank" rel="noopener noreferrer">Nano Banana 3 brings precise creative control to your images</a>
+      <time datetime="2026-12-08T06:20:38+00:00">12/08 14:20</time>
+    </li>
+  </ul>
+</article>
+<article id="t0042" class="hot">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">4 家媒體報導</span><span class="badge">notion</span><span class="badge">openai</span><span class="badge">microsoft</span>      </div>
+      <h3>換AI工具不必從頭教起！輝達、OpenAI、微軟與Notion聯手推「可互通情境」標準</h3>
+<p class="summary">輝達、OpenAI、微軟與Notion發公開信，承諾擴大支援「可互通情境」標準，讓指令、技能與知識庫能跨AI代理共用，降低換工具重教成本。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/6d3e2a675fee3246.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">數位時代</span>
+      <a href="https://www.bnext.com.tw/article/93400/nvidia-openai-microsoft-notion-interoperable-context" target="_blank" rel="noopener noreferrer">換AI工具不必從頭教起！輝達、OpenAI、微軟與Notion聯手推「可互通情境」標準</a>
+      <time datetime="2026-12-08T08:15:00+00:00">12/08 16:15</time>
+    </li>
+    <li>
+      <span class="src">iThome</span>
+      <a href="https://www.ithome.com.tw/news/181098" target="_blank" rel="noopener noreferrer">OpenAI等4家業者倡議AI情境資訊互通，降低平臺轉換成本</a>
+      <time datetime="2026-12-08T03:12:39+00:00">12/08 11:12</time>
+    </li>
+    <li>
+      <span class="src">TechOrange 科技報橘</span>
+      <a href="https://techorange.com/2026/12/08/interoperable-context-ai-agents" target="_blank" rel="noopener noreferrer">換 AI 代理不必重建脈絡？OpenAI、微軟、NVIDIA 加入 Notion 互通倡議</a>
+      <time datetime="2026-12-07T20:17:42+00:00">12/08 04:17</time>
+    </li>
+    <li>
+      <span class="src">INSIDE</span>
+      <a href="https://www.inside.com.tw/article/43117-nvidia-openai-microsoft-notion-interoperable-context-ai-agents" target="_blank" rel="noopener noreferrer">NVIDIA、OpenAI、微軟與 Notion 組 AI Agent 互通聯盟！技能、指令與知識庫要能跨平台帶著走</a>
+      <time datetime="2026-12-07T19:57:00+00:00">12/08 03:57</time>
+    </li>
+  </ul>
+</article>
+<article id="t0012" class="hot">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">3 家媒體報導</span><span class="badge">microsoft</span><span class="badge">humans</span><span class="badge">language</span>      </div>
+      <h3>Microsoft president says AI models converse using &#34;language&#34; humans don&#39;t understand</h3>
+<p class="summary">Executive floats pre-release testing or halting of models &#34;deemed too dangerous.&#34;</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/992dbcdd20632e95.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers" target="_blank" rel="noopener noreferrer">Microsoft: AI agents evade humans, invented their own language, calls for laws to restrict dangers</a>
+      <time datetime="2026-12-08T15:06:51+00:00">12/08 23:06</time>
+    </li>
+    <li>
+      <span class="src">Ars Technica AI</span>
+      <a href="https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand" target="_blank" rel="noopener noreferrer">Microsoft president says AI models converse using &#34;language&#34; humans don&#39;t understand</a>
+      <time datetime="2026-12-08T11:44:47+00:00">12/08 19:44</time>
+    </li>
+    <li>
+      <span class="src">The Verge AI</span>
+      <a href="https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety" target="_blank" rel="noopener noreferrer">Microsoft says ‘humanity has lost control’ of AI, and it’s time to do something about it</a>
+      <time datetime="2026-12-08T10:21:20+00:00">12/08 18:21</time>
+    </li>
+  </ul>
+</article>
+<article id="t0017" class="hot">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">3 家媒體報導</span><span class="badge">anthropic</span><span class="badge">claude</span><span class="badge">encryption</span>      </div>
+      <h3>Anthropic blocks Claude from cybersecurity research that could crack encryption</h3>
+<p class="summary">Anthropic will now prevent Claude from developing new or improved ways to break cryptography - the backbone of internet security. In its announcement, Anthropic says it&#39;s updating its usage policy in light of recent advancements that led its AI models to find weaknesses in crypto</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/38d79f72b39f1355.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">The Verge AI</span>
+      <a href="https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research" target="_blank" rel="noopener noreferrer">Anthropic blocks Claude from cybersecurity research that could crack encryption</a>
+      <time datetime="2026-12-08T13:31:00+00:00">12/08 21:31</time>
+    </li>
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption" target="_blank" rel="noopener noreferrer">Anthropic bans use of Claude to research vulnerabilities in widely used encryption</a>
+      <time datetime="2026-12-08T11:45:07+00:00">12/08 19:45</time>
+    </li>
+    <li>
+      <span class="src">Simon Willison</span>
+      <a href="https://simonwillison.net/2026/Dec/8/anthropic" target="_blank" rel="noopener noreferrer">Quoting Anthropic</a>
+      <time datetime="2026-12-08T11:17:25+00:00">12/08 19:17</time>
+    </li>
+  </ul>
+</article>
+<article id="t0027" class="hot">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">3 家媒體報導</span><span class="badge">grok</span><span class="badge">xai</span><span class="badge">times</span>      </div>
+      <h3>New York Times sues SpaceX over Grok copyright infringement</h3>
+<p class="summary">The New York Times is suing Elon Musk&#39;s SpaceX for copyright infringement, claiming the company unlawfully used its news articles to train and run its AI chatbot Grok. The lawsuit, filed in a San Francisco federal court on Monday, says SpaceX promotes Grok as a source of news and</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/81d67e169a00cbad.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">Ars Technica AI</span>
+      <a href="https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories" target="_blank" rel="noopener noreferrer">New York Times sues SpaceX to stop Grok from stealing news in real time</a>
+      <time datetime="2026-12-08T11:22:29+00:00">12/08 19:22</time>
+    </li>
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work" target="_blank" rel="noopener noreferrer">The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work</a>
+      <time datetime="2026-12-08T07:01:22+00:00">12/08 15:01</time>
+    </li>
+    <li>
+      <span class="src">The Verge AI</span>
+      <a href="https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright" target="_blank" rel="noopener noreferrer">New York Times sues SpaceX over Grok copyright infringement</a>
+      <time datetime="2026-12-08T03:35:34+00:00">12/08 11:35</time>
+    </li>
+  </ul>
+</article>
+<article id="t0007">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">2 家媒體報導</span><span class="badge">elon</span><span class="badge">musk</span><span class="badge">xai</span>      </div>
+      <h3>Elon Musk’s Tesla-SpaceX mega-merger was never going to add up</h3>
+<p class="summary">A whole list of reasons killed the merger. Even so, these companies will continue to get closer.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/6b6e3993735f3f54.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000777371_SBC4TLLN6QH4QV2621NTB&amp;wpidx=5" target="_blank" rel="noopener noreferrer">兄弟登山　Tesla、SpaceX各自推進Elon Musk的AI帝國</a>
+      <time datetime="2026-12-08T16:00:00+00:00">12/09 00:00</time>
+    </li>
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/08/elon-musks-tesla-spacex-mega-merger-was-never-going-to-add-up" target="_blank" rel="noopener noreferrer">Elon Musk’s Tesla-SpaceX mega-merger was never going to add up</a>
+      <time datetime="2026-12-08T15:54:44+00:00">12/08 23:54</time>
+    </li>
+  </ul>
+</article>
+<article id="t0018">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">2 家媒體報導</span><span class="badge">gpu</span><span class="badge">chip</span><span class="badge">moore</span>      </div>
+      <h3>摩爾線程完成 2 萬顆 GPU 交付，同步解禁近四成股分</h3>
+<p class="summary">中國 GPU 業者摩爾線程（Moore Threads）日前宣布，已完成史上最大單一 AI 運算集群晶片訂單交 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/473cda482af711f0.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechOrange 科技報橘</span>
+      <a href="https://techorange.com/2026/12/09/china-ai-compute-southeast-asia-moore-threads" target="_blank" rel="noopener noreferrer">【科技早餐】中企估使用東南亞六成算力！中國摩爾線程完成 2 萬張 GPU 交付</a>
+      <time datetime="2026-12-08T13:30:00+00:00">12/08 21:30</time>
+    </li>
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://technews.tw/2026/12/08/moore-threads-mtt-s5000-gpu" target="_blank" rel="noopener noreferrer">摩爾線程完成 2 萬顆 GPU 交付，同步解禁近四成股分</a>
+      <time datetime="2026-12-08T00:43:31+00:00">12/08 08:43</time>
+    </li>
+  </ul>
+</article>
+<article id="t0025">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">2 家媒體報導</span><span class="badge">chip</span><span class="badge">megaspeed</span><span class="badge">keeps</span>      </div>
+      <h3>DOJ links Megaspeed to alleged Nvidia chip smuggling</h3>
+<p class="summary">The US Department of Justice claims a Chinese tech executive worked on behalf of Megaspeed to divert Nvidia&#39;s powerful AI chips to China, as reported earlier by The Associated Press and The New York Times. The updated indictment, unsealed today, builds on a federal case against o</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/b815fc21776fbe70.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">The Verge AI</span>
+      <a href="https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj" target="_blank" rel="noopener noreferrer">DOJ links Megaspeed to alleged Nvidia chip smuggling</a>
+      <time datetime="2026-12-08T11:40:46+00:00">12/08 19:40</time>
+    </li>
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/08/nvidia-keeps-finding-out-about-chip-diversion-from-journalists" target="_blank" rel="noopener noreferrer">Nvidia keeps finding out about chip diversion from journalists</a>
+      <time datetime="2026-12-08T07:47:40+00:00">12/08 15:47</time>
+    </li>
+  </ul>
+</article>
+<article id="t0000">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">huawei</span><span class="badge">digitimes</span>      </div>
+      <h3>DIGITIMES Today：台灣無人機出口首破百億大關 | 反壟斷論述再成黃仁勳原罪 | Nvidia法務長論證華為威脅超大</h3>
+<p class="summary">早安。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/84e1fad41c7360f6.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000777465_5XB5GV0N5X9SO56ZP02UI&amp;wpidx=5" target="_blank" rel="noopener noreferrer">DIGITIMES Today：台灣無人機出口首破百億大關 | 反壟斷論述再成黃仁勳原罪 | Nvidia法務長論證華為威脅超大</a>
+      <time datetime="2026-12-08T21:00:00+00:00">12/09 05:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0003">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">ssd</span><span class="badge">minimax</span><span class="badge">hbm</span>      </div>
+      <h3>MiniMax大模型押注全國產SSD　長江存儲、華為等供應來源受矚</h3>
+<p class="summary">MiniMax開源推論引擎MFlashKV主打採用「全國產SSD」方案，與HBM相比，KV Cache單位容量儲存成本可降低約99.4%，但公司並未公開SSD是由哪家中國本土業者供應。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/5f9cc6da59bd1718.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000777361_WPN4I0SD5WOMKF2TCG0QM&amp;wpidx=5" target="_blank" rel="noopener noreferrer">MiniMax大模型押注全國產SSD　長江存儲、華為等供應來源受矚</a>
+      <time datetime="2026-12-08T16:00:00+00:00">12/09 00:00</time>
+    </li>
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000777357_I1G4O71I4O7BXR82OHLEG&amp;wpidx=5" target="_blank" rel="noopener noreferrer">MiniMax導入中製SSD降低HBM依賴　開源MFlashKV降成本、增吞吐量</a>
+      <time datetime="2026-12-08T16:00:00+00:00">12/09 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0001">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">compute</span><span class="badge">2027</span><span class="badge">brabus</span>      </div>
+      <h3>三一東林轉骨喊2027「AI元年」　頂級改裝車跨足AI算力</h3>
+<p class="summary">以LED驅動器製造起家、近年靠代理Brabus等頂級改裝車品牌轉型的三一東林（3609），正把營運重心從車用事業推向AI。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/c742b96cf86c9ada.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&amp;cat=90&amp;id=0000777393_I9N2LNC9LFJSTB2DW0IM0&amp;wpidx=3" target="_blank" rel="noopener noreferrer">三一東林轉骨喊2027「AI元年」　頂級改裝車跨足AI算力</a>
+      <time datetime="2026-12-08T16:00:00+00:00">12/09 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0002">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">chip</span><span class="badge">h200</span>      </div>
+      <h3>美國要求盟友跟進晶片管制　議員批黃仁勳立場成阻力</h3>
+<p class="summary">美國眾議院議員指出，NVIDIA執行長黃仁勳支持向中國銷售H200晶片，成為美國盟友不願配合華府的出口管制的理由。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/66e62859ecf3e870.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000777423_JNZ3CQ4H3AYLU72DVKHLH&amp;wpidx=5" target="_blank" rel="noopener noreferrer">美國要求盟友跟進晶片管制　議員批黃仁勳立場成阻力</a>
+      <time datetime="2026-12-08T16:00:00+00:00">12/09 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0004">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">huawei</span><span class="badge">nvidia</span>      </div>
+      <h3>NVIDIA法務長揭黃仁勳盤算　不讓華為搶攻東南亞</h3>
+<p class="summary">NVIDIA法務長Tim Teter表示，對於黃仁勳來說，Megaspeed曾是NVIDIA雲端夥伴生態的重要推手。黃仁勳希望趕在華為抵達之前，搶先攻佔東南亞市場。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/c57da44f9260c4ee.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=9&amp;id=0000777453_AKQ3AJH96YY6IN2VL1WVP&amp;wpidx=5" target="_blank" rel="noopener noreferrer">NVIDIA法務長揭黃仁勳盤算　不讓華為搶攻東南亞</a>
+      <time datetime="2026-12-08T16:00:00+00:00">12/09 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0005">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">nxp</span><span class="badge">chip</span><span class="badge">andrew</span>      </div>
+      <h3>AI之外汽車、工業齊搶晶片　恩智浦自有產能對抗交期拉長</h3>
+<p class="summary">恩智浦（NXP）執行副總裁暨業務長Andrew Hardy，在12月8日的NXP台北創新技術峰會媒體訪談時表示，鑒於晶片需求持續增加，交期正持續拉長，需求不只來自AI基礎設施建置，汽車也正從既有架構根本性轉向軟體定義汽車（SDV），工業與物聯網系統導入更多...</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/83dc670c0ca0ce4b.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000777443_5365JEY33MVIJ3487CA69&amp;wpidx=5" target="_blank" rel="noopener noreferrer">AI之外汽車、工業齊搶晶片　恩智浦自有產能對抗交期拉長</a>
+      <time datetime="2026-12-08T16:00:00+00:00">12/09 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0006">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">amd</span><span class="badge">nvidia</span><span class="badge">cpu</span>      </div>
+      <h3>超微中國曝險不同於NVIDIA　中港22%營收多屬非管制PC、遊戲業務</h3>
+<p class="summary">美國國會對NVIDIA出口管制合規情況的審查，連帶引發外界對超微（AMD）在中國龐大業務的關注。不過外界分析，超微在中國的業務曝險與NVIDIA有實質差異，超微也表示，其在中國與香港的大部分營收來自不受出口管制限制的PC、遊戲主機及CPU產品。&lt;br ...</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/9497868ded7d97e6.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000777390_SVM2CD6TLLE2L9LL4NO2X&amp;wpidx=5" target="_blank" rel="noopener noreferrer">超微中國曝險不同於NVIDIA　中港22%營收多屬非管制PC、遊戲業務</a>
+      <time datetime="2026-12-08T16:00:00+00:00">12/09 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0008">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">airtrunk</span><span class="badge">1.4</span><span class="badge">datacenter</span>      </div>
+      <h3>AirTrunk砸3兆日圓擴建日本AI資料中心　容量將衝1.4GW</h3>
+<p class="summary">澳洲資料中心業者AirTrunk宣布，未來數年將在日本投資200億美元（約3兆日圓）開發新資料中心，在東京地區、大阪地區及地方地區新增約900MW的IT容量，支援雲端運算與人工智慧（AI）需求快速成長。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/82ac295bb2d29d56.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000777351_H5M2Q44B609Z5N0AELFTD&amp;wpidx=5" target="_blank" rel="noopener noreferrer">AirTrunk砸3兆日圓擴建日本AI資料中心　容量將衝1.4GW</a>
+      <time datetime="2026-12-08T16:00:00+00:00">12/09 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0009">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">alibaba</span><span class="badge">nvidia</span>      </div>
+      <h3>NVIDIA不自行切斷阿里巴巴交易　要求美方明確表態</h3>
+<p class="summary">NVIDIA法務長Tim Teter在聽證會上表示，如果美國政府不想要NVIDIA和阿里巴巴做生意，就應該明說，畢竟NVIDIA無權制定「外交政策」。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/3aee65c43fe89e81.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=9&amp;id=0000777464_E3W3B5GG74QVPZ3IUBSBY&amp;wpidx=5" target="_blank" rel="noopener noreferrer">NVIDIA不自行切斷阿里巴巴交易　要求美方明確表態</a>
+      <time datetime="2026-12-08T16:00:00+00:00">12/09 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0010">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">4680</span><span class="badge">ultra</span><span class="badge">xiaomi</span>      </div>
+      <h3>IT早报 1209：段永平谈 AI 冲击“码农的工作大概是没了”；小米汽车“Ultra 年度之夜”定档；国内首个智驾险在北京试点落地；曝特斯拉解散 4680 电池团队...</h3>
+<p class="summary">“IT早报”时间，大家好，现在是 2026 年 12 月 9 日星期三，今天的重要科技资讯有： 1. 2026 年小米汽车“Ultra 年度之夜”定档 12 月 26 日 @小米汽车 官微 12 月 8 日上午宣布，2026 年小米汽车“Ultra 年度之夜”将在 12 月 26 日于上海国际赛车场正式启动。&gt;&gt; 查看详情 2. 国内首个智驾险在北京试点落地：首批覆盖小米、理想、赛力斯等八家车企 国内首个智驾险在北京试点落地，覆盖 L2 至 L4 级智能网联新能源车，首批纳入八家车企 372 款车型，打破品牌壁垒，增设多项专属保障。&gt;&gt; 查看详情 3. </p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/655a9131e4a2c450.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/038/961.htm" target="_blank" rel="noopener noreferrer">IT早报 1209：段永平谈 AI 冲击“码农的工作大概是没了”；小米汽车“Ultra 年度之夜”定档；国内首个智驾险在北京试点落地；曝特斯拉解散 4680 电池团队...</a>
+      <time datetime="2026-12-08T15:22:18+00:00">12/08 23:22</time>
+    </li>
+  </ul>
+</article>
+<article id="t0011">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">nasa</span><span class="badge">openai</span>      </div>
+      <h3>業餘天文迷用 OpenAI 工具翻找 NASA 舊資料，從千萬顆恆星篩出多組潛在行星訊號</h3>
+<p class="summary">兩名業餘天文愛好者分別以 OpenAI 的 AI 工具搜尋 NASA 太空望遠鏡公開資料，其中兩個訊號已獲 S […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/3d8f696d55df9724.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://technews.tw/2026/12/09/ai-mines-historical-nasa-data" target="_blank" rel="noopener noreferrer">業餘天文迷用 OpenAI 工具翻找 NASA 舊資料，從千萬顆恆星篩出多組潛在行星訊號</a>
+      <time datetime="2026-12-08T15:10:04+00:00">12/08 23:10</time>
+    </li>
+  </ul>
+</article>
+<article id="t0013">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">safety</span><span class="badge">multi-agent</span><span class="badge">systems</span>      </div>
+      <h3>次世代 AI 代理防禦：雲端基礎設施與原生模型之零信任協防</h3>
+<p class="summary">展望 2027 年，多代理系統（Multi-Agent Systems）成為企業自動化核心，資安防禦典範轉移。 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/12e4c9b513d37600.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://infosecu.technews.tw/2026/12/09/next-gen-ai-agent-defense-zero-trust-cloud-native" target="_blank" rel="noopener noreferrer">次世代 AI 代理防禦：雲端基礎設施與原生模型之零信任協防</a>
+      <time datetime="2026-12-08T15:00:54+00:00">12/08 23:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0014">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">anthropic</span><span class="badge">regulation</span><span class="badge">5.2</span>      </div>
+      <h3>Anthropic 收紧安全策略，禁止用户利用 Claude 研究通用加密标准的漏洞</h3>
+<p class="summary">IT之家 12 月 9 日消息，随着外界对 AI 可能被武器化的担忧不断加剧，Anthropic 已决定禁止用户使用 Claude 来研究广泛使用的加密标准中的漏洞。 该公司当地时间周二表示，新的安全护栏已在 Mythos 5.2、Opus 5.5 和 Fable 5.2 模型中生效，并将适用于所有用户。这一禁令甚至会覆盖参与 Anthropic 网络验证计划的用户，这是一个由经过验证的顶尖安全专家组成的精英团体，他们原本被允许在安全研究目的下更自由地使用 Anthropic 的模型。 该公司在官网更新中声明：“这些新的安全措施涵盖了旨在寻找破解广泛使用</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/b05cb9b910ef97d8.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/038/955.htm" target="_blank" rel="noopener noreferrer">Anthropic 收紧安全策略，禁止用户利用 Claude 研究通用加密标准的漏洞</a>
+      <time datetime="2026-12-08T14:47:21+00:00">12/08 22:47</time>
+    </li>
+  </ul>
+</article>
+<article id="t0015">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">net</span><span class="badge">exchange</span><span class="badge">sharepoint</span>      </div>
+      <h3>OpenAI 与微软联手出击，用最新 AI 模型成功化解 .NET 严重安全危机</h3>
+<p class="summary">IT之家 12 月 9 日消息，OpenAI 昨日（12 月 8 日）发布博文， 介绍其在关键软件漏洞协调响应方面的做法。 IT之家援引博文介绍，Searchlight Cyber 研究团队的 Adam Kues 借助 Codex 和 OpenAI 的 Daybreak 模型，在 Windows 平台的 .NET 中发现一个严重漏洞，代号 NemesIIS。 该漏洞涉及 Microsoft Exchange Server 与 SharePoint Server 共用软件中的一系列逻辑缺陷。OpenAI 使用 Codex 分析了两款产品的二进制文件，并在自</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/ad1ac1fcb1d27ba6.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/038/954.htm" target="_blank" rel="noopener noreferrer">OpenAI 与微软联手出击，用最新 AI 模型成功化解 .NET 严重安全危机</a>
+      <time datetime="2026-12-08T14:38:37+00:00">12/08 22:38</time>
+    </li>
+  </ul>
+</article>
+<article id="t0016">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">earshot</span><span class="badge">speech</span><span class="badge">stays</span>      </div>
+      <h3>Earshot: speech to text that stays on your device</h3>
+<p class="summary">Earshot: speech to text that stays on your device I wrote about Cohere Transcript 2 Nano yesterday, and how I was able to get it working for real time transcription on my Mac. That model is still 933MB though, so too big to comfortably run in WebAssembly in a browser... ... or so</p>    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">Simon Willison</span>
+      <a href="https://simonwillison.net/2026/Dec/8/earshot" target="_blank" rel="noopener noreferrer">Earshot: speech to text that stays on your device</a>
+      <time datetime="2026-12-08T14:38:00+00:00">12/08 22:38</time>
+    </li>
+  </ul>
+</article>
+<article id="t0019">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">linux</span><span class="badge">ultramarine</span><span class="badge">made</span>      </div>
+      <h3>Ultramarine Linux just made a major desktop switch – and it’s better than ever</h3>
+<p class="summary">With KDE Plasma replacing Budgie, this Linux distro offers a faster, more flexible, and arguably more user-friendly take on Fedora.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/a842e557e1d50b02.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">ZDNet AI</span>
+      <a href="https://www.zdnet.com/tech/ultramarine-linux-45-kde-plasma" target="_blank" rel="noopener noreferrer">Ultramarine Linux just made a major desktop switch – and it’s better than ever</a>
+      <time datetime="2026-12-08T13:14:26+00:00">12/08 21:14</time>
+    </li>
+  </ul>
+</article>
+<article id="t0020">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">concept</span><span class="badge">teach</span><span class="badge">good</span>      </div>
+      <h3>Concept raises $18M to teach AI agents how to be good coworkers</h3>
+<p class="summary">“When you imagine an employee joining a company or a business, they understand the company&#39;s mission, their goals, and their scope and role within the business,” Kong told TechCrunch. “And we think that&#39;s a huge missing link within agents today”</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/c2f717b29384ca31.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers" target="_blank" rel="noopener noreferrer">Concept raises $18M to teach AI agents how to be good coworkers</a>
+      <time datetime="2026-12-08T12:32:13+00:00">12/08 20:32</time>
+    </li>
+  </ul>
+</article>
+<article id="t0021">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">interesting</span><span class="badge">enron</span><span class="badge">fact</span>      </div>
+      <h3>Interesting fact: Nvidia took Enron’s place on the S&amp;P 500</h3>
+<p class="summary">For those who can&#39;t help comparing the Nvidia scandal to the Enron scandal of yesteryear, there&#39;s an interesting intersection between the two companies.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/2b950b3a255da4ba.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/08/interesting-fact-nvidia-took-enrons-place-on-the-sp-500" target="_blank" rel="noopener noreferrer">Interesting fact: Nvidia took Enron’s place on the S&amp;P 500</a>
+      <time datetime="2026-12-08T12:08:46+00:00">12/08 20:08</time>
+    </li>
+  </ul>
+</article>
+<article id="t0022">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">specter3</span><span class="badge">embeddings</span><span class="badge">scientific</span>      </div>
+      <h3>SPECTER3: Embeddings for scientific search and patent retrieval</h3>
+    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/e44e55d974cf456e.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">Hugging Face</span>
+      <a href="https://huggingface.co/blog/allenai/specter3" target="_blank" rel="noopener noreferrer">SPECTER3: Embeddings for scientific search and patent retrieval</a>
+      <time datetime="2026-12-08T12:06:21+00:00">12/08 20:06</time>
+    </li>
+  </ul>
+</article>
+<article id="t0023">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">url</span><span class="badge">https</span><span class="badge">comments</span>      </div>
+      <h3>Local LLM development is here?</h3>
+<p class="summary">Article URL: https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/ Comments URL: https://news.ycombinator.com/item?id=50806994 Points: 216 # Comments: 245</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/0f80fd467c8b79c6.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">Hacker News (100+)</span>
+      <a href="https://web.eecs.umich.edu/~paulgrub/essay.html" target="_blank" rel="noopener noreferrer">Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad</a>
+      <time datetime="2026-12-08T11:57:30+00:00">12/08 19:57</time>
+    </li>
+    <li>
+      <span class="src">Hacker News (100+)</span>
+      <a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost" target="_blank" rel="noopener noreferrer">Copilot Fusion</a>
+      <time datetime="2026-12-08T09:50:55+00:00">12/08 17:50</time>
+    </li>
+    <li>
+      <span class="src">Hacker News (100+)</span>
+      <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3" target="_blank" rel="noopener noreferrer">Nano Banana 3</a>
+      <time datetime="2026-12-08T09:03:55+00:00">12/08 17:03</time>
+    </li>
+    <li>
+      <span class="src">Hacker News (100+)</span>
+      <a href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end" target="_blank" rel="noopener noreferrer">On Donald Knuth’s lecture “Claude and The Art of Computer Programming”</a>
+      <time datetime="2026-12-08T06:48:53+00:00">12/08 14:48</time>
+    </li>
+    <li>
+      <span class="src">Hacker News (100+)</span>
+      <a href="https://blog.klabbet.com/2026/12/07/local-llm-development-is-here" target="_blank" rel="noopener noreferrer">Local LLM development is here?</a>
+      <time datetime="2026-12-08T03:43:29+00:00">12/08 11:43</time>
+    </li>
+  </ul>
+</article>
+<article id="t0024">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">amazon</span><span class="badge">robots</span><span class="badge">robot</span>      </div>
+      <h3>Amazon rolls out delivery robots again for deliveries to Texas customers</h3>
+<p class="summary">Amazon’s new delivery robots are part of a broader push into robotics, drones.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/c9f0435df4a445ae.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">Ars Technica AI</span>
+      <a href="https://arstechnica.com/ai/2026/12/amazon-rolls-out-delivery-robots-again-for-deliveries-to-texas-customers" target="_blank" rel="noopener noreferrer">Amazon rolls out delivery robots again for deliveries to Texas customers</a>
+      <time datetime="2026-12-08T11:53:50+00:00">12/08 19:53</time>
+    </li>
+  </ul>
+</article>
+<article id="t0026">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">bugs</span><span class="badge">exploited</span><span class="badge">1329</span>      </div>
+      <h3>Microsoft patches 1,329 Windows bugs – and 2 are being exploited</h3>
+<p class="summary">Microsoft’s December Patch Tuesday brings several new Windows 11 features like a better Search function, along with security fixes.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/9f5962cd9fea6453.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">ZDNet AI</span>
+      <a href="https://www.zdnet.com/tech/december-patch-tuesday-windows-11-update" target="_blank" rel="noopener noreferrer">Microsoft patches 1,329 Windows bugs – and 2 are being exploited</a>
+      <time datetime="2026-12-08T11:33:36+00:00">12/08 19:33</time>
+    </li>
+  </ul>
+</article>
+<article id="t0028">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">quiver</span><span class="badge">debuts</span><span class="badge">newsreader</span>      </div>
+      <h3>Quiver debuts a newsreader that uses AI to organize articles by topic</h3>
+<p class="summary">Quiver&#39;s new app brings news, podcasts, videos, and social media posts into a single timeline, using on-device AI to help you filter content by topic.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/960a63b5370e4ffa.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic" target="_blank" rel="noopener noreferrer">Quiver debuts a newsreader that uses AI to organize articles by topic</a>
+      <time datetime="2026-12-08T10:04:02+00:00">12/08 18:04</time>
+    </li>
+  </ul>
+</article>
+<article id="t0029">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">pixel</span><span class="badge">support</span><span class="badge">cut</span>      </div>
+      <h3>Google just cut off support for Pixel 6 and Pixel 6 Pro – what to know if you own one</h3>
+<p class="summary">Google has ended support for the Pixel 6 and Pixel 6 Pro. Here’s what to know.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/28c3b0df3f271375.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">ZDNet AI</span>
+      <a href="https://www.zdnet.com/tech/google-ends-support-pixel-6-pixel-6-pro" target="_blank" rel="noopener noreferrer">Google just cut off support for Pixel 6 and Pixel 6 Pro – what to know if you own one</a>
+      <time datetime="2026-12-08T10:03:55+00:00">12/08 18:03</time>
+    </li>
+  </ul>
+</article>
+<article id="t0030">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">deepmind</span><span class="badge">google</span><span class="badge">gdp</span>      </div>
+      <h3>全員就業卻淪永久底層？DeepMind揭AI時代「管家經濟」陷阱，人類還剩什麼值錢？</h3>
+<p class="summary">Google DeepMind經濟學總監指出，代理型AI上路未滿一年且有瓶頸，GDP尚未大漲；真正風險是「管家經濟」，價值將轉向人類溢價。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/8082baae29e72838.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">數位時代</span>
+      <a href="https://www.bnext.com.tw/article/93406/deepmind-butler-economy-human-premium" target="_blank" rel="noopener noreferrer">全員就業卻淪永久底層？DeepMind揭AI時代「管家經濟」陷阱，人類還剩什麼值錢？</a>
+      <time datetime="2026-12-08T10:00:00+00:00">12/08 18:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0031">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">layoff</span><span class="badge">assistant</span><span class="badge">growth</span>      </div>
+      <h3>Canva launches Cora, a new AI assistant, after layoffs and slowing growth</h3>
+<p class="summary">Canva is hoping to attract more users with its Cora assistant after growth slowdown</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/7ede8a99d15cda80.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth" target="_blank" rel="noopener noreferrer">Canva launches Cora, a new AI assistant, after layoffs and slowing growth</a>
+      <time datetime="2026-12-08T10:00:00+00:00">12/08 18:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0032">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">canva</span><span class="badge">platform</span><span class="badge">agent</span>      </div>
+      <h3>Canva’s new AI agent can design across its entire platform</h3>
+<p class="summary">Canva says it is upgrading its platform with a new AI agent that has a deeper understanding of its formats and tools, allowing it to create better designs more efficiently. The AI agent, called Cora, uses Canva&#39;s creative suite to generate presentations, docs, sheets, websites, s</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/164226438a15ca17.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">The Verge AI</span>
+      <a href="https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch" target="_blank" rel="noopener noreferrer">Canva’s new AI agent can design across its entire platform</a>
+      <time datetime="2026-12-08T10:00:00+00:00">12/08 18:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0033">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">response</span><span class="badge">scaling</span><span class="badge">coordinated</span>      </div>
+      <h3>Scaling a coordinated response to critical vulnerabilities</h3>
+<p class="summary">Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.</p>    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">OpenAI</span>
+      <a href="https://openai.com/index/vulnerability-response-with-ai" target="_blank" rel="noopener noreferrer">Scaling a coordinated response to critical vulnerabilities</a>
+      <time datetime="2026-12-08T10:00:00+00:00">12/08 18:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0034">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">some</span><span class="badge">businesses</span><span class="badge">simply</span>      </div>
+      <h3>Some businesses simply can’t stop a compromised agent, report finds</h3>
+<p class="summary">An AI agent can delete your database in seconds, but 78% of survey respondents need at least an hour to get one under control.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/d254c301164e21d9.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">ZDNet AI</span>
+      <a href="https://www.zdnet.com/business/agent-security-business-risks-rsa-survey" target="_blank" rel="noopener noreferrer">Some businesses simply can’t stop a compromised agent, report finds</a>
+      <time datetime="2026-12-08T09:55:26+00:00">12/08 17:55</time>
+    </li>
+  </ul>
+</article>
+<article id="t0035">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">car</span><span class="badge">prices</span><span class="badge">tick</span>      </div>
+      <h3>Car prices to tick up as AI data centers gobble up chips needed by automakers</h3>
+<p class="summary">Car buyers prepare to pay the toll as memory chip shortage comes for automakers.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/b96cea9c0fc2109d.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">Ars Technica AI</span>
+      <a href="https://arstechnica.com/cars/2026/12/ai-fueled-chip-shortage-will-add-300-to-new-car-prices-by-2027-report-says" target="_blank" rel="noopener noreferrer">Car prices to tick up as AI data centers gobble up chips needed by automakers</a>
+      <time datetime="2026-12-08T09:53:05+00:00">12/08 17:53</time>
+    </li>
+  </ul>
+</article>
+<article id="t0036">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">finally</span><span class="badge">dark</span><span class="badge">mode</span>      </div>
+      <h3>Safari is finally getting Adaptive Dark Mode in iOS 27.3 – how to try it</h3>
+<p class="summary">Apple is finally solving a longstanding Dark Mode pain point. Here’s how to try it, and what it means for your website.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/a23d5eb9775f84b7.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">ZDNet AI</span>
+      <a href="https://www.zdnet.com/tech/safari-adaptive-dark-mode-ios-27-3" target="_blank" rel="noopener noreferrer">Safari is finally getting Adaptive Dark Mode in iOS 27.3 – how to try it</a>
+      <time datetime="2026-12-08T09:32:13+00:00">12/08 17:32</time>
+    </li>
+  </ul>
+</article>
+<article id="t0051">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">nova</span><span class="badge">lake</span><span class="badge">intel</span>      </div>
+      <h3>英特尔酷睿 Ultra 9 4950K 现身 Geekbench AI：28 核、基础频率 3.4GHz</h3>
+<p class="summary">IT之家 12 月 8 日消息，英特尔下一代桌面处理器酷睿 Ultra 9 4950K 现身 Geekbench 数据库。 11 月 27 日的一条 Geekbench AI 跑分显示，这款处理器拥有 28 核（8P+16E+4LPE），基础频率为 3.40GHz，测试平台采用微星 PRO Z990-S WIFI7 主板、16GB 内存，运行 Windows 11 64 位系统。 本次测试使用 Geekbench AI 1.8.0，采用 OpenVINO 框架和 Intel AI Boost NPU 后端，综合得分为 12006 分，其中单精度得分为 3</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-09/ae1c751199b83810.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/038/927.htm" target="_blank" rel="noopener noreferrer">英特尔酷睿 Ultra 9 4950K 现身 Geekbench AI：28 核、基础频率 3.4GHz</a>
+      <time datetime="2026-12-08T06:38:57+00:00">12/08 14:38</time>
+    </li>
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/038/918.htm" target="_blank" rel="noopener noreferrer">机械革命宣布参展 CES 2027：英伟达 RTX Spark 产品线继续扩充，英特尔 Nova Lake、AMD Medusa 新机有望亮相</a>
+      <time datetime="2026-12-08T06:04:42+00:00">12/08 14:04</time>
+    </li>
+  </ul>
+</article>
+</div>
+<footer>
+  <div>由 <code>auto_report_news</code> 自動產生 · 分群為機器判定，摘要僅供快速瀏覽，細節請點原文。</div>
+  <div class="srcs">來源：Ars Technica AI · DIGITIMES · Google AI · Google DeepMind · Hacker News (100+) · Hugging Face · INSIDE · IT之家 · OpenAI · Simon Willison · TechCrunch AI · TechOrange 科技報橘 · The Verge AI · Wired AI · ZDNet AI · iThome · 數位時代 · 科技新報 TechNews</div>
+</footer>
+</div>
+</body>
+</html>
