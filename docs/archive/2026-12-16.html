@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 每日新聞彙整 · 2026-12-16</title>
+<meta name="description" content="2026-12-16 AI 新聞彙整：40 個主題、59 篇報導，同主題不同來源已整合。">
+<style>
+:root{
+  --bg:#faf9f7; --card:#ffffff; --ink:#1c1b19; --muted:#6b6862; --line:#e6e2db;
+  --accent:#b4532a; --accent-soft:#f4e8e2; --badge:#efece6;
+  --shadow:0 1px 2px rgba(28,27,25,.05), 0 8px 24px -16px rgba(28,27,25,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#16150f; --card:#1f1e18; --ink:#efece4; --muted:#a09b90; --line:#302e26;
+    --accent:#e8875a; --accent-soft:#2c231d; --badge:#2a2822;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -16px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink); line-height:1.65;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:820px; margin:0 auto; padding:32px 20px 72px}
+header{border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:8px}
+h1{font-size:clamp(1.6rem,4.5vw,2.3rem); margin:0 0 6px; letter-spacing:-.02em}
+h1 a{text-decoration:none}
+.meta{color:var(--muted); font-size:.85rem; display:flex; flex-wrap:wrap; gap:6px 14px}
+.cat{
+  margin:44px 0 16px; font-size:.8rem; font-weight:700; letter-spacing:.12em;
+  color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:12px;
+}
+.cat::after{content:""; flex:1; height:1px; background:var(--line)}
+/* 限定在 .details 內：否則 padding 會誤套到 <article class="brief"> 上，
+   讓 brief 的縮圖撐不滿卡片寬度 */
+.details article{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:20px 22px; margin-bottom:14px; box-shadow:var(--shadow);
+}
+.details article.hot{border-left:3px solid var(--accent)}
+.head{display:flex; gap:16px; align-items:flex-start}
+.head .body{flex:1; min-width:0}
+.thumb{
+  flex:0 0 132px; width:132px; margin-top:2px;
+  border-radius:8px; overflow:hidden; background:var(--badge);
+}
+.thumb img{display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover}
+h3{font-size:1.12rem; margin:0 0 10px; line-height:1.45; letter-spacing:-.01em}
+.summary{margin:0 0 14px; color:var(--ink)}
+.row{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px}
+.badge{
+  font-size:.72rem; padding:2px 9px; border-radius:99px; background:var(--badge);
+  color:var(--muted); white-space:nowrap;
+}
+.badge.pri{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.links{list-style:none; margin:0; padding:0; border-top:1px dashed var(--line); padding-top:12px}
+.links li{display:flex; gap:10px; align-items:baseline; padding:3px 0; font-size:.88rem}
+.links .src{
+  flex:0 0 auto; min-width:104px; color:var(--accent); font-weight:600; font-size:.78rem;
+}
+.links a{text-decoration:none; border-bottom:1px solid transparent}
+.links a:hover{border-bottom-color:var(--accent)}
+.links time{flex:0 0 auto; margin-left:auto; color:var(--muted); font-size:.75rem; font-variant-numeric:tabular-nums}
+footer{margin-top:56px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem}
+footer .srcs{margin-top:8px; line-height:1.9}
+.empty{background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:40px; text-align:center; color:var(--muted)}
+/* ── 分類選單（吸頂） ── */
+.tabs{
+  position:sticky; top:0; z-index:20; margin:0 -20px 4px; padding:10px 20px;
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+  display:flex; flex-wrap:wrap; gap:6px; scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{
+  flex:0 0 auto; text-decoration:none; font-size:.85rem; font-weight:600;
+  padding:6px 13px; border-radius:99px; color:var(--muted);
+  border:1px solid var(--line); background:var(--card); white-space:nowrap;
+  transition:color .15s, border-color .15s;
+}
+.tabs a:hover{color:var(--accent); border-color:var(--accent)}
+.tabs a b{font-weight:600; opacity:.55; margin-left:4px; font-size:.78rem}
+
+/* ── 分類 brief ── */
+.briefs{
+  display:grid; gap:16px; margin:22px 0 12px;
+  grid-template-columns:repeat(auto-fill, minmax(210px, 1fr));
+  /* 突破 .wrap 的 820px，讓 brief 有 4-5 欄；下方文章維持窄版好閱讀 */
+  position:relative; left:50%; transform:translateX(-50%);
+  width:min(1180px, calc(100vw - 40px));
+}
+.brief{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column;
+}
+/* 比例放在 <img> 上而不是容器上：容器有 aspect-ratio 時，flex 版面會先決定高度
+   再用比例反推寬度，導致圖片撐不滿卡片。讓 img 自己撐出高度最穩。 */
+.brief-hero{display:block; position:relative; background:var(--badge); overflow:hidden}
+.brief-hero img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover}
+.brief-hero.broken{aspect-ratio:auto; background:none}   /* 圖掛掉時只留分類標籤 */
+.brief-hero.broken .brief-tag{position:static; display:inline-block}
+.brief-tag{
+  position:absolute; left:0; top:0; padding:4px 10px; font-size:.72rem; font-weight:700;
+  color:#fff; background:var(--accent); letter-spacing:.03em;
+}
+.brief-tag.plain{position:static; align-self:flex-start; margin-bottom:8px}  /* flex 子項要用 align-self 才不會被拉滿 */
+.brief-body{padding:12px 14px 14px; display:flex; flex-direction:column; flex:1}
+.brief-lead{
+  margin:0 0 10px; font-size:.97rem; line-height:1.42; font-weight:700; letter-spacing:-.01em;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+.brief-lead a{text-decoration:none}
+.brief-lead a:hover{color:var(--accent)}
+.brief-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+.brief-list li{padding:8px 0; border-bottom:1px solid var(--line); font-size:.85rem; line-height:1.45}
+.brief-list a{
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.brief-list li:last-child{border-bottom:0}
+.brief-list a{text-decoration:none; color:var(--muted)}
+.brief-list a:hover{color:var(--accent)}
+.brief-more{
+  margin-top:auto; padding-top:10px; font-size:.78rem; color:var(--accent);
+  text-decoration:none; font-weight:600;
+}
+.brief{padding:0; margin:0}
+.details{margin-top:40px; padding-top:8px; border-top:2px solid var(--ink)}
+.details-label{font-size:.8rem; font-weight:700; letter-spacing:.12em; color:var(--muted); margin:14px 0 0}
+h2.cat{scroll-margin-top:66px}
+article{scroll-margin-top:66px}
+
+@media (max-width:520px){
+  .briefs{grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px;
+          width:calc(100vw - 32px)}
+  .brief-lead{font-size:.9rem}
+  .head{gap:12px}
+  .thumb{flex-basis:96px; width:96px}
+  .links li{flex-wrap:wrap}
+  .links .src{min-width:0}
+  .links time{margin-left:0}
+}
+
+/* ── 分頁選單（AI 新聞 / 社群熱門） ── */
+.sections{display:flex; gap:8px; margin:0 0 14px}
+.sections a{
+  text-decoration:none; font-size:.95rem; font-weight:700; letter-spacing:.01em;
+  padding:8px 2px; color:var(--muted); border-bottom:3px solid transparent;
+}
+.sections a:hover{color:var(--ink)}
+.sections a.on{color:var(--ink); border-bottom-color:var(--accent)}
+
+/* ── 社群熱門頁 ── */
+.briefs.compact{align-items:start}   /* 熱搜卡片依內容高度，不要被拉齊 */
+.trend-rank{
+  position:absolute; right:0; top:0; padding:4px 9px; font-size:.72rem; font-weight:700;
+  color:#fff; background:rgba(0,0,0,.55); backdrop-filter:blur(2px);
+}
+.trend-meta{font-size:.78rem; color:var(--muted); margin:0 0 8px}
+.pills{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px}
+.pill{
+  display:flex; align-items:baseline; gap:7px; text-decoration:none;
+  background:var(--card); border:1px solid var(--line); border-radius:99px;
+  padding:7px 14px; font-size:.86rem; box-shadow:var(--shadow);
+}
+.pill:hover{border-color:var(--accent)}
+.pill b{font-weight:700}
+.pill span{font-size:.76rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.pill.hot b{color:var(--accent)}
+.kol-list{margin:0 0 4px; padding-left:0; list-style:none; counter-reset:kol}
+.kol-list li{
+  counter-increment:kol; display:flex; gap:9px; align-items:baseline;
+  padding:8px 0; border-bottom:1px solid var(--line); font-size:.9rem;
+  overflow-wrap:anywhere;
+}
+.kol-list li:last-child{border-bottom:0}
+.kol-list li::before{
+  content:"No." counter(kol); flex:0 0 auto; font-size:.74rem; font-weight:700;
+  color:var(--accent); font-variant-numeric:tabular-nums;
+}
+.posts{list-style:none; margin:0; padding:0}
+.post{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:16px 18px; margin-bottom:12px; box-shadow:var(--shadow);
+  display:flex; gap:14px; align-items:flex-start;
+}
+.post-body{flex:1; min-width:0}
+.post-who{font-size:.8rem; color:var(--muted); margin-bottom:6px}
+.post-who a{color:var(--accent); font-weight:600; text-decoration:none}
+.post-text{margin:0 0 10px; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6}
+.post-stats{display:flex; gap:14px; font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.post-stats a{color:var(--accent); text-decoration:none; margin-left:auto; font-weight:600}
+.post-thumb{flex:0 0 96px; width:96px; border-radius:8px; overflow:hidden; background:var(--badge)}
+.post-thumb img{display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover}
+.note{
+  background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent);
+  border-radius:8px; padding:12px 16px; margin:0 0 18px; font-size:.83rem; color:var(--muted);
+}
+@media (max-width:520px){
+  .post{padding:14px}
+  .post-thumb{flex-basis:72px; width:72px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="sections" aria-label="分頁">
+  <a href="../index.html" class="on">AI 相關新聞</a>
+  <a href="../social/index.html">社群熱門</a>
+  <a href="../hamster.html">鼠鼠天地</a>
+</nav><header>
+  <h1><a href="../index.html">AI 每日新聞彙整</a></h1>
+  <div class="meta">
+    <span>2026-12-16</span>
+    <span>40 個主題 · 59 篇報導</span>
+    <span>收錄近 30 小時</span>
+    <span>更新於 12/16 08:10</span>
+    <a href="../archive/index.html">歷史存檔</a>
+  </div>
+</header>
+
+
+<nav class="tabs" aria-label="主題分類">
+  <a href="#cat0">其他<b>40</b></a>
+</nav>
+
+<section class="briefs">
+  <article class="brief">
+    <a class="brief-hero" href="#t0028">
+      <img src="../img/2026-12-16/227fbcaaff7bd2a1.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">其他</span>
+    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead"><a href="#t0028">Google’s answer to Meta Muse and OpenAI Dots is here – and it’s free</a></h3>
+      <ul class="brief-list">
+        <li><a href="#t0064">Claude 打造專屬小工具，支援 iPhone、iPad 及 Android 手機主畫面</a></li>
+        <li><a href="#t0075">ChatGPT 能用說的操控 Mac 了！OpenAI 推出 Skydive，速度達現有電腦操作功能 10 倍以上</a></li>
+        <li><a href="#t0018">既售卖芯片又提供资金，曝英伟达为甲骨文 AI 基建提供 157 亿美元融资</a></li>
+      </ul>
+      <a class="brief-more" href="#cat0">看這個分類的 40 則 →</a>
+    </div>
+  </article>
+</section>
+
+<div class="details">
+<p class="details-label">全部主題</p>
+
+<h2 class="cat" id="cat0">其他</h2>
+<article id="t0028" class="hot">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">4 家媒體報導</span><span class="badge">free</span><span class="badge">gemini</span><span class="badge">muse</span>      </div>
+      <h3>Google’s answer to Meta Muse and OpenAI Dots is here – and it’s free</h3>
+<p class="summary">The new Gemini AI agent can proactively write your emails, manage your calendar, and even call businesses for you. Here’s how.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/227fbcaaff7bd2a1.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">The Verge AI</span>
+      <a href="https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free" target="_blank" rel="noopener noreferrer">Gemini’s computer use is now free on Mac</a>
+      <time datetime="2026-12-15T13:45:14+00:00">12/15 21:45</time>
+    </li>
+    <li>
+      <span class="src">ZDNet AI</span>
+      <a href="https://www.zdnet.com/innovation/how-to-use-google-gemini-free-ai-agent-muse-dots-rival" target="_blank" rel="noopener noreferrer">Google’s answer to Meta Muse and OpenAI Dots is here – and it’s free</a>
+      <time datetime="2026-12-15T13:23:38+00:00">12/15 21:23</time>
+    </li>
+    <li>
+      <span class="src">TechOrange 科技報橘</span>
+      <a href="https://techorange.com/2026/12/15/google-gemini-agent-redesign-muse-dots" target="_blank" rel="noopener noreferrer">Google 七個月三度改版 Gemini 代理，以 Gmail 生態迎戰 Muse、Dots</a>
+      <time datetime="2026-12-14T21:40:43+00:00">12/15 05:40</time>
+    </li>
+    <li>
+      <span class="src">INSIDE</span>
+      <a href="https://www.inside.com.tw/article/43174-google-gemini-agent-tab-proactive-chat-free-us-canada-australia-south-korea" target="_blank" rel="noopener noreferrer">Muse 之後 Google 免費 AI 助理也來了！Gemini Agent 全年無休看信、購物一句話就交辦</a>
+      <time datetime="2026-12-14T19:37:00+00:00">12/15 03:37</time>
+    </li>
+  </ul>
+</article>
+<article id="t0064" class="hot">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">3 家媒體報導</span><span class="badge">claude</span><span class="badge">android</span><span class="badge">anthropic</span>      </div>
+      <h3>Claude 打造專屬小工具，支援 iPhone、iPad 及 Android 手機主畫面</h3>
+<p class="summary">想在手機上快速查看事物，個人化的小工具（widget）是很適合的功能。現在只要告訴 Claude 你想看到什麼 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/980220cf61655590.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">iThome</span>
+      <a href="https://www.ithome.com.tw/news/181321" target="_blank" rel="noopener noreferrer">Anthropic開放用戶以Claude自製手機主畫面小工具</a>
+      <time datetime="2026-12-15T04:12:48+00:00">12/15 12:12</time>
+    </li>
+    <li>
+      <span class="src">數位時代</span>
+      <a href="https://www.bnext.com.tw/article/93503/claude-custom-phone-widgets-ios-android" target="_blank" rel="noopener noreferrer">Claude自訂手機小工具功能上線！一句話生成iOS、Android桌面Widget，串接行事曆與試算表</a>
+      <time datetime="2026-12-15T03:30:00+00:00">12/15 11:30</time>
+    </li>
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://technews.tw/2026/12/15/make-your-own-home-screen-widgets-with-claude" target="_blank" rel="noopener noreferrer">Claude 打造專屬小工具，支援 iPhone、iPad 及 Android 手機主畫面</a>
+      <time datetime="2026-12-15T01:34:32+00:00">12/15 09:34</time>
+    </li>
+  </ul>
+</article>
+<article id="t0075" class="hot">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">3 家媒體報導</span><span class="badge">skydive</span><span class="badge">chatgpt</span><span class="badge">mac</span>      </div>
+      <h3>ChatGPT 能用說的操控 Mac 了！OpenAI 推出 Skydive，速度達現有電腦操作功能 10 倍以上</h3>
+<p class="summary">Mac 用戶現在開口就能讓 ChatGPT 點擊、打字、切換 App，OpenAI 新推出的 Skydive 首波開放 Pro 與 Business Premium 方案，官方喊出速度達 10 倍以上。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/5096280cd1736830.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">數位時代</span>
+      <a href="https://www.bnext.com.tw/article/93499/openai-chatgpt-skydive-computer-use" target="_blank" rel="noopener noreferrer">ChatGPT可以直接操作你的電腦了！Skydive新功能上線，動動嘴就能讓AI幫你做簡報、修圖</a>
+      <time datetime="2026-12-15T01:24:00+00:00">12/15 09:24</time>
+    </li>
+    <li>
+      <span class="src">INSIDE</span>
+      <a href="https://www.inside.com.tw/article/43177-openai-skydive-chatgpt-voice-control-mac" target="_blank" rel="noopener noreferrer">ChatGPT 能用說的操控 Mac 了！OpenAI 推出 Skydive，速度達現有電腦操作功能 10 倍以上</a>
+      <time datetime="2026-12-14T22:16:00+00:00">12/15 06:16</time>
+    </li>
+    <li>
+      <span class="src">TechOrange 科技報橘</span>
+      <a href="https://techorange.com/2026/12/15/openai-skydive-realtime-computer-use" target="_blank" rel="noopener noreferrer">OpenAI 推 Skydive 串流整個 Mac 桌面、邊聽指令邊操作，未提供個別視窗遮蔽</a>
+      <time datetime="2026-12-14T19:56:01+00:00">12/15 03:56</time>
+    </li>
+  </ul>
+</article>
+<article id="t0018">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">2 家媒體報導</span><span class="badge">datacenter</span><span class="badge">157</span><span class="badge">146</span>      </div>
+      <h3>既售卖芯片又提供资金，曝英伟达为甲骨文 AI 基建提供 157 亿美元融资</h3>
+<p class="summary">IT之家 12 月 16 日消息，当地时间 15 日，据 Semafor 报道，甲骨文本周披露的 157 亿美元 （IT之家注：现汇率约合 1,052.17 亿元人民币） 融资额度由英伟达提供。通过这笔交易，英伟达对 使用其芯片的 AI 基础设施建设项目的融资参与程度 将进一步加深。 当地时间 14 日，甲骨文在第二财季财报电话会议上披露了这笔抵押融资安排，供应商的名称则未公布。甲骨文 CFO 希拉里 · 马克森透露，借款采用 5.5% 的固定利率，还款期限为五年，以通过融资购置的设备作为抵押，甲骨文可自行决定是否动用这笔融资额度。 英伟达日益加大对芯片</p>    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/042/533.htm" target="_blank" rel="noopener noreferrer">既售卖芯片又提供资金，曝英伟达为甲骨文 AI 基建提供 157 亿美元融资</a>
+      <time datetime="2026-12-15T15:23:51+00:00">12/15 23:23</time>
+    </li>
+    <li>
+      <span class="src">TechOrange 科技報橘</span>
+      <a href="https://techorange.com/2026/12/16/oracle-cloud-revenue-siri-ai-traditional-chinese" target="_blank" rel="noopener noreferrer">【科技早餐】甲骨文雲基建營收暴增 146%！蘋果 Siri AI 正式支援繁體中文</a>
+      <time datetime="2026-12-15T13:30:00+00:00">12/15 21:30</time>
+    </li>
+  </ul>
+</article>
+<article id="t0025">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">2 家媒體報導</span><span class="badge">windows</span><span class="badge">muse</span><span class="badge">meta</span>      </div>
+      <h3>Muse AI now has a Windows app</h3>
+<p class="summary">Meta is now rolling out a Windows app for Muse, its buzzy AI agent, and you can download the app from the Microsoft Store. Meta initially promised in October that the Muse app for Windows was on the way, and the official launch comes months after Meta released a Muse app for Mac </p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/569eda263776ec81.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/042/526.htm" target="_blank" rel="noopener noreferrer">Meta 为 AI 智能体 Muse 推出 Windows 原生客户端，支持 x64 和 ARM64 架构设备</a>
+      <time datetime="2026-12-15T14:50:35+00:00">12/15 22:50</time>
+    </li>
+    <li>
+      <span class="src">The Verge AI</span>
+      <a href="https://www.theverge.com/games/1056824/meta-muse-windows-app" target="_blank" rel="noopener noreferrer">Muse AI now has a Windows app</a>
+      <time datetime="2026-12-15T10:46:25+00:00">12/15 18:46</time>
+    </li>
+  </ul>
+</article>
+<article id="t0029">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">2 家媒體報導</span><span class="badge">model</span><span class="badge">tabular</span><span class="badge">nvidia</span>      </div>
+      <h3>Nvidia is latest to challenge Jev with its first open weight decision model</h3>
+<p class="summary">While much of the world is still pondering the Nvidia CEO&#39;s fall from grace, its employees remain working away, shipping products, including its first decision model.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/b958117a39da0730.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model" target="_blank" rel="noopener noreferrer">Nvidia is latest to challenge Jev with its first open weight decision model</a>
+      <time datetime="2026-12-15T13:34:10+00:00">12/15 21:34</time>
+    </li>
+    <li>
+      <span class="src">Hugging Face</span>
+      <a href="https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model" target="_blank" rel="noopener noreferrer">NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs</a>
+      <time datetime="2026-12-15T10:00:53+00:00">12/15 18:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0031">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">2 家媒體報導</span><span class="badge">agents</span><span class="badge">getting</span><span class="badge">agent</span>      </div>
+      <h3>AI agents are running into a busywork problem</h3>
+<p class="summary">AI agent swarms have accomplished incredible things, but it can be hard to tell how much they’re actually getting done.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/301592ebb45338eb.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents" target="_blank" rel="noopener noreferrer">A new kind of cyberattack is targeting coding agents</a>
+      <time datetime="2026-12-15T12:49:47+00:00">12/15 20:49</time>
+    </li>
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem" target="_blank" rel="noopener noreferrer">AI agents are running into a busywork problem</a>
+      <time datetime="2026-12-15T11:48:51+00:00">12/15 19:48</time>
+    </li>
+    <li>
+      <span class="src">The Verge AI</span>
+      <a href="https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research" target="_blank" rel="noopener noreferrer">AI is getting smarter — and better at hiding what it’s up to</a>
+      <time datetime="2026-12-15T11:00:00+00:00">12/15 19:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0038">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">2 家媒體報導</span><span class="badge">music</span><span class="badge">lyria</span><span class="badge">evolving</span>      </div>
+      <h3>Google announces Lyria 4 music AI with more &#34;creative control&#34;</h3>
+<p class="summary">The DeepMind team believes Lyria 4 can be an element of your creative expression.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/e1e9606e799a84f2.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">Google DeepMind</span>
+      <a href="https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production" target="_blank" rel="noopener noreferrer">Lyria 4: Evolving music generation into co-production</a>
+      <time datetime="2026-12-15T10:01:30+00:00">12/15 18:01</time>
+    </li>
+    <li>
+      <span class="src">Ars Technica AI</span>
+      <a href="https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control" target="_blank" rel="noopener noreferrer">Google announces Lyria 4 music AI with more &#34;creative control&#34;</a>
+      <time datetime="2026-12-15T10:00:31+00:00">12/15 18:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0061">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">2 家媒體報導</span><span class="badge">robots</span><span class="badge">need</span><span class="badge">robot</span>      </div>
+      <h3>AI taught robots to think. Now they need to learn to move.</h3>
+<p class="summary">Today’s robots are great at planning, but they fail to execute these plans reliably or fast enough. No amount of semantic understanding, internet data, or videos of people doing tasks will solve that, and neither will watching a person. Each job has to be practiced on the robot’s</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/b6b621bc229e94ee.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IEEE Spectrum AI</span>
+      <a href="https://spectrum.ieee.org/tiny-ai-models-china-startup" target="_blank" rel="noopener noreferrer">Chinese Startup Builds AI Micro-Models for 2G Phones, Small Robots</a>
+      <time datetime="2026-12-15T05:00:01+00:00">12/15 13:00</time>
+    </li>
+    <li>
+      <span class="src">MIT Technology Review AI</span>
+      <a href="https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move" target="_blank" rel="noopener noreferrer">AI taught robots to think. Now they need to learn to move.</a>
+      <time datetime="2026-12-15T00:24:23+00:00">12/15 08:24</time>
+    </li>
+  </ul>
+</article>
+<article id="t0000">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">safety</span><span class="badge">nspm-19</span>      </div>
+      <h3>因應AI助長網路攻擊威脅，美國白宮要求聯邦文職機關30天內盤點對外IT及OT系統</h3>
+<p class="summary">因應AI助長的網路攻擊威脅，美國白宮12月11日發布第19號國家安全總統備忘錄（NSPM-19），要求聯邦文職機關加快資安防護工作，在30天內盤點所有對外資訊科技（IT）及營運技術（OT）系統，並於90天內完成全面風險評估。白宮也要求各機關在適當且有效的情況下，運用經授權的AI模型及工具強化資安防禦。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/6742670f034087fd.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">iThome</span>
+      <a href="https://www.ithome.com.tw/news/181343" target="_blank" rel="noopener noreferrer">因應AI助長網路攻擊威脅，美國白宮要求聯邦文職機關30天內盤點對外IT及OT系統</a>
+      <time datetime="2026-12-16T00:12:00+00:00">12/16 08:12</time>
+    </li>
+  </ul>
+</article>
+<article id="t0004">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">huawei</span><span class="badge">nvidia</span><span class="badge">chip</span>      </div>
+      <h3>評析：晶片禁令關不住　從華為手機反撲看NVIDIA地緣政治學</h3>
+<p class="summary">華為逐步跳脫美國對其祭出的晶片禁令，以及手機無法取得Google GMS使用的泥淖。伴隨自家處理器晶片、原生鴻蒙作業系統與行動生態服務拓展有成，華為手機業務除在中國市場積極反撲，成為2026年少數出貨維持正成長的品牌業者之一，手機銷售業務更重新推向國際，並於...</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/64e46cce2a52dffe.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&amp;cat=70&amp;id=0000778256_OKG13F246ZEHZ65MO3YCN&amp;wpidx=3" target="_blank" rel="noopener noreferrer">評析：晶片禁令關不住　從華為手機反撲看NVIDIA地緣政治學</a>
+      <time datetime="2026-12-15T16:00:00+00:00">12/16 00:00</time>
+    </li>
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000778243_E6H12EZR5AR6MU26YECFE&amp;wpidx=5" target="_blank" rel="noopener noreferrer">白宮未禁NVIDIA先煞車　中國AI訓練缺口華為百萬顆也難補上？</a>
+      <time datetime="2026-12-15T16:00:00+00:00">12/16 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0001">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">ktx</span>      </div>
+      <h3>南韓免費「全民 AI」上線！採用國產模型，打電話就能訂 KTX、申請福利</h3>
+<p class="summary">南韓政府支持的免費國產人工智慧（AI）服務「全民 AI」（AI for All，韓文簡稱「모두아이」）於 12 月 15 日上午 10 時（台灣時間上午 9 時）正式開放民眾使用。這項計畫由南韓科學技術資訊通信部（以下簡稱「科技部」）支援，並由 SK 電訊（SK Telecom）、KT 與 Kakao 3 大民間業者主導開發，採用至少 80% 南韓國內自主研發的 AI 模型。 南韓政府 14 日在首爾舉辦「全民 AI 上線活動」，提前展示服務細節。據《韓國中央日報》（Korea JoongAng Daily）報導，南韓總統李在明透過影片致詞表示，這項集結</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/1f07bfbf2005f10a.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechOrange 科技報橘</span>
+      <a href="https://techorange.com/2026/12/16/south-korea-launches-free-national-ai" target="_blank" rel="noopener noreferrer">南韓免費「全民 AI」上線！採用國產模型，打電話就能訂 KTX、申請福利</a>
+      <time datetime="2026-12-15T16:00:00+00:00">12/16 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0002">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">asic</span><span class="badge">gpu</span><span class="badge">2028</span>      </div>
+      <h3>ASIC出貨2027倍增、2028超越GPU　電力與融資成兩大巨石</h3>
+<p class="summary">各大產業研究機構近期普遍預估，特用晶片（ASIC）供給在2027年可望倍增，並有望在2028年和標準化的GPU黃金交叉，成為市場上規模最大的AI晶片類型。然而，實際上出貨能否如此熱絡？</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/92a47b717f5617ab.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&amp;cat=40&amp;id=0000778228_QGF3VSUU186ATQ9KRW4RG&amp;wpidx=3" target="_blank" rel="noopener noreferrer">ASIC出貨2027倍增、2028超越GPU　電力與融資成兩大巨石</a>
+      <time datetime="2026-12-15T16:00:00+00:00">12/16 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0003">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">2027</span>      </div>
+      <h3>雍智2027資本支出衝4億元　未來2年力拓歐美直接客戶</h3>
+<p class="summary">半導體測試介面廠雍智表示，受惠於AI晶片測試需求快速成長，2026年營收將較2025年增加約30%，隨著新產線陸續到位、擴大承接代工業務，預期2027年業績呈逐季成長態勢，並在2026年的基礎上再增加50%。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/0336d2e2bd61b9a2.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&amp;cat=40&amp;id=0000778183_67S0IMD39I2UF92R5HKTE&amp;wpidx=3" target="_blank" rel="noopener noreferrer">雍智2027資本支出衝4億元　未來2年力拓歐美直接客戶</a>
+      <time datetime="2026-12-15T16:00:00+00:00">12/16 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0005">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">compute</span>      </div>
+      <h3>駁斥AI泡沫論　吳誠文指台積電是最早受惠者</h3>
+<p class="summary">總統賴清德於12月11日赴台南沙崙主持「智慧創新算力中心」動土典禮，宣布推出「台灣智慧國家行動方案」。國科會主委吳誠文15日於媒體茶敘直言，「AI會泡沫化，是沒有知識的人才會講的。」整個市場尚未滿足，所以一定要繼續投資。AI的成長步調可能調整，但絕不會衰退。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/22186cb56b738411.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&amp;cat=110&amp;id=0000778215_8H43GH7W0OBBV26KOJWTY&amp;wpidx=3" target="_blank" rel="noopener noreferrer">駁斥AI泡沫論　吳誠文指台積電是最早受惠者</a>
+      <time datetime="2026-12-15T16:00:00+00:00">12/16 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0006">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">fortinet</span><span class="badge">safety</span><span class="badge">cybersecurity</span>      </div>
+      <h3>AI導入愈深、資安風險愈複雜　Fortinet點出台灣製造業三大風險</h3>
+<p class="summary">資安廠商Fortinet日前發布《2027全球資安威脅預測》（Cybersecurity Predictions for 2027），指出未來12~18個月，隨著企業加速導入AI代理（AI Agent），攻擊者將進一步鎖定AI代理的身分與存取權限，試圖利用其既有授權...</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/24a17a281dec2273.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000778217_PGT1F6192HVL0E60P6GBM&amp;wpidx=5" target="_blank" rel="noopener noreferrer">AI導入愈深、資安風險愈複雜　Fortinet點出台灣製造業三大風險</a>
+      <time datetime="2026-12-15T16:00:00+00:00">12/16 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0007">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">huawei</span><span class="badge">compute</span><span class="badge">nvidia</span>      </div>
+      <h3>華為AI「五層蛋糕」成形：晶片、超節點到電網　先進製程仍卡關</h3>
+<p class="summary">NVIDIA執行長黃仁勳曾於2026年提出AI「五層蛋糕」概念，將AI產業拆解為能源、晶片、基礎設施、模型及應用五個層次。任何一重要環節都足以影響整體算力的建置與應用。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/24ba893762fd09b7.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000778174_8PM0YUUM8WBR1C36RLCFL&amp;wpidx=5" target="_blank" rel="noopener noreferrer">華為AI「五層蛋糕」成形：晶片、超節點到電網　先進製程仍卡關</a>
+      <time datetime="2026-12-15T16:00:00+00:00">12/16 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0008">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">chatgpt</span><span class="badge">funding</span><span class="badge">openai</span>      </div>
+      <h3>【漫圖秒懂】ChatGPT廣告營收暴增至30億美元　計算方式藏玄機？</h3>
+    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/dec62afc07d3c465.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000777923_8AGLZEIT1WPI8R4ASMW0H&amp;wpidx=5" target="_blank" rel="noopener noreferrer">【漫圖秒懂】ChatGPT廣告營收暴增至30億美元　計算方式藏玄機？</a>
+      <time datetime="2026-12-15T16:00:00+00:00">12/16 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0009">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">compute</span><span class="badge">2027</span>      </div>
+      <h3>中科曙光、海光董事長歷軍：2027年將迎中國算力發展黃金期</h3>
+<p class="summary">中科曙光、海光資訊董事長歷軍15日表示，隨著大型語言模型快速發展，全球算力供應短缺，加上中國面對外部限制，預估未來3~5年中國可用算力將極度吃緊。不過他本人相當看好，2027年將成為中國本土算力產業發展的黃金時期。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/35642a59867c89ea.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000778193_6I92M0YE86MG3S41SLYRA&amp;wpidx=5" target="_blank" rel="noopener noreferrer">中科曙光、海光董事長歷軍：2027年將迎中國算力發展黃金期</a>
+      <time datetime="2026-12-15T16:00:00+00:00">12/16 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0010">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">samsung</span><span class="badge">mlcc</span><span class="badge">q27</span>      </div>
+      <h3>鎖定AI伺服器需求　三星電機2Q27推4端子MLCC</h3>
+<p class="summary">人工智慧（AI）晶片運算效能與功耗持續攀升，穩定供電的重要性日益提高。最新韓媒消息指出，三星電機（Semco）計劃於2027年第2季推出4端子積層陶瓷電容（MLCC），鎖定AI伺服器用高效能半導體，以更佳的電源雜訊抑制效能因應需求。&lt;br /...</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/aadcaf6d281faa10.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000778286_JID1U0RX9NIP3B53DXNXQ&amp;wpidx=5" target="_blank" rel="noopener noreferrer">鎖定AI伺服器需求　三星電機2Q27推4端子MLCC</a>
+      <time datetime="2026-12-15T16:00:00+00:00">12/16 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0011">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">allstate</span><span class="badge">finally</span><span class="badge">admits</span>      </div>
+      <h3>Allstate finally admits massive tech outage was caused by AI-driven cyberattacks</h3>
+<p class="summary">The insurance giant says it&#39;s still investigating the scope and impact of the incident but insists that it doesn&#39;t expect a material financial impact.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/634876a76fe5103f.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks" target="_blank" rel="noopener noreferrer">Allstate finally admits massive tech outage was caused by AI-driven cyberattacks</a>
+      <time datetime="2026-12-15T15:48:41+00:00">12/15 23:48</time>
+    </li>
+  </ul>
+</article>
+<article id="t0012">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">anthropic</span>      </div>
+      <h3>Anthropic 呼吁各国明年立法，强制先进 AI 模型接受独立机构驻场安全评估</h3>
+<p class="summary">IT之家 12 月 16 日消息，北京时间今天（16 日）凌晨，Anthropic 公布了七项原则，供各国政府立法强制先进 AI 模型接受独立安全评估时参考，并敦促政策制定者在 2027 年通过此类法律。 七项原则围绕 Anthropic 所称的“嵌入式评估”展开。按照这种做法，外部组织 以独立核查机构（IVO）的身份 进驻 AI 开发商，获得持续访问企业内部系统的权限，以评估 AI 模型带来的风险。 Anthropic 认为，整个（AI）行业都应 强制推行嵌入式评估 。据悉，AI 安全机构 METR 已有一支团队进驻 Anthropic。 根据 Ant</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/4e9e372a8737cfb2.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/042/539.htm" target="_blank" rel="noopener noreferrer">Anthropic 呼吁各国明年立法，强制先进 AI 模型接受独立机构驻场安全评估</a>
+      <time datetime="2026-12-15T15:45:37+00:00">12/15 23:45</time>
+    </li>
+  </ul>
+</article>
+<article id="t0013">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">anthropic</span><span class="badge">chatgpt</span><span class="badge">claude</span>      </div>
+      <h3>實測 Gemini、ChatGPT 與 Claude 單次耗電：文字提問很省電，推理與代理模型才是吃電關鍵</h3>
+<p class="summary">向 AI 提問一次究竟有多耗電？Google 在一份技術論文中提出目前最詳細的估算，指出 Gemini 每則中 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/bfb7460321b87778.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://technews.tw/2026/12/16/ai-model-power-consumption-truth" target="_blank" rel="noopener noreferrer">實測 Gemini、ChatGPT 與 Claude 單次耗電：文字提問很省電，推理與代理模型才是吃電關鍵</a>
+      <time datetime="2026-12-15T15:40:55+00:00">12/15 23:40</time>
+    </li>
+  </ul>
+</article>
+<article id="t0014">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">ai-hulud</span>      </div>
+      <h3>新型自复制病毒盯上 AI 编程助手，改个配置文件就能到处传染</h3>
+<p class="summary">IT之家 12 月 16 日消息，上周的一份报告中，Air Security 详细介绍了一种名为“AI-Hulud”的新型自复制计算机病毒。该病毒专门以编程智能体（coding agents）为攻击目标来进行传播。截至目前，该病毒的影响范围仅限于 50 个账户下的 385 个代码仓库（按网络安全标准来看，影响面较小），但其攻击手法十分新颖，这或许预示着未来网络攻击的新趋势。 据IT之家了解，该病毒通过篡改目标的配置文件来发挥作用 —— 通常是“ Agents.md ”或“ Claude.md ”等 Markdown 文件，AI 智能体在每次启动会话时都会</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/8f806eb7e819634e.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/042/538.htm" target="_blank" rel="noopener noreferrer">新型自复制病毒盯上 AI 编程助手，改个配置文件就能到处传染</a>
+      <time datetime="2026-12-15T15:37:01+00:00">12/15 23:37</time>
+    </li>
+  </ul>
+</article>
+<article id="t0015">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">goodfire</span><span class="badge">auditors</span><span class="badge">valuation</span>      </div>
+      <h3>Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation</h3>
+<p class="summary">Goodfire, launched in 2024, was one of a handful just hired by OpenAI to help it better understand (and control) the powerful models that it creates.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/e4ebd68d95e863ea.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation" target="_blank" rel="noopener noreferrer">Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation</a>
+      <time datetime="2026-12-15T15:35:00+00:00">12/15 23:35</time>
+    </li>
+  </ul>
+</article>
+<article id="t0016">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">code</span><span class="badge">claude</span>      </div>
+      <h3>能开口聊天了，Anthropic 为 Claude Code 推出语音对话功能</h3>
+<p class="summary">IT之家 12 月 16 日消息，Claude Code 现在可以“开口说话”与你交流了，Anthropic 已向其付费订阅用户开放了 AI 编程工具 Claude Code 的语音对话 Beta 测试。 目前，Pro、Max、Ultra 和 Team 计划的用户在桌面端和网页端均可使用该功能。对于那些多年来习惯了对着代码“碎碎念”的开发者来说，现在终于有一个能“回嘴”的助手了。 用户只需在会话中选择“与 Claude 对话（Talk to Claude）”即可开启语音会话。随后，Claude 会聆听用户的语音请求，进行处理并用语音回复。 在执行任务时，</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/27d290f90d7406f3.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/042/535.htm" target="_blank" rel="noopener noreferrer">能开口聊天了，Anthropic 为 Claude Code 推出语音对话功能</a>
+      <time datetime="2026-12-15T15:29:48+00:00">12/15 23:29</time>
+    </li>
+  </ul>
+</article>
+<article id="t0017">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">deepseek</span><span class="badge">su7</span><span class="badge">su9</span>      </div>
+      <h3>IT早报 1216：DeepSeek 用华为加速卡算子效率升至 3.57 倍；曝小米 SU7 加长版 SU9 现身北京通州；曝红果短剧试水付费免广告...</h3>
+<p class="summary">“IT早报”时间，大家好，现在是 2026 年 12 月 16 日星期三，今天的重要科技资讯有： 1. 国产 AI 算力新引擎：DeepSeek 携手华为开发评测集，昇腾效率暴涨 3.57 倍 在 12 月 14 日发布的公告中，深度求索（DeepSeek）公司首次明确在英伟达和华为加速卡上联合训练 DeepSeek-V4.1-Flash-1214 模型。&gt;&gt; 查看详情 2. 消息称小米 SU7 加长版（SU9）现身北京市通州区，支持后轮转向 博主 @尊川川 发文透露，小米 SU7 加长版（也就是俗称 SU9）现身北京市通州区。博主还在评论区透露，该车支</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/1e2ad69520fca957.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/042/534.htm" target="_blank" rel="noopener noreferrer">IT早报 1216：DeepSeek 用华为加速卡算子效率升至 3.57 倍；曝小米 SU7 加长版 SU9 现身北京通州；曝红果短剧试水付费免广告...</a>
+      <time datetime="2026-12-15T15:26:30+00:00">12/15 23:26</time>
+    </li>
+  </ul>
+</article>
+<article id="t0019">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">1.37</span>      </div>
+      <h3>帮植物更卖力地“吃掉”二氧化碳：谷歌 Gemini 4 改造细菌固碳酶，最快提速 1.37 倍</h3>
+<p class="summary">IT之家 12 月 16 日消息，谷歌 DeepMind 昨日（12 月 15 日）发布 Gemini 4 的科研应用成果。研究人员通过智能体平台 Google Antigravity 调用 Gemini 4，已在量子物理、蛋白质结构预测、酶设计和开源仿真软件等领域取得进展。 在量子物理方面，斯坦福大学教授 Patrick Hayden 借助 Gemini 完成证明，并用 Lean 4 做了形式化验证。结果首次表明，三维空间中的被动量子存储在数学上可行。该成果目前以预印本形式发布，尚未经过同行评审。 在蛋白质结构预测方面，Gemini 智能体集群对 15</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/653e0a13b406cf1f.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/042/517.htm" target="_blank" rel="noopener noreferrer">帮植物更卖力地“吃掉”二氧化碳：谷歌 Gemini 4 改造细菌固碳酶，最快提速 1.37 倍</a>
+      <time datetime="2026-12-15T15:22:04+00:00">12/15 23:22</time>
+    </li>
+  </ul>
+</article>
+<article id="t0020">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">jev</span><span class="badge">nemotron</span><span class="badge">3.5</span>      </div>
+      <h3>对标 Jev！英伟达推出其首款开源决策模型 Nemotron 3.5 Decision</h3>
+<p class="summary">IT之家 12 月 16 日消息，当地时间本周二，英伟达加入了发布“决策模型”的科技巨头行列，推出了 Nemotron 3.5 Decision，这是一款拥有 80 亿参数、权重开放且支持高度定制的模型。 据IT之家了解，决策模型专为简单、重复的任务（如评估决策概率）设计，能以高速、低成本替代传统大语言模型（LLM），通常与 AI 智能体（AI Agents）搭配使用。今年 9 月，由前 OpenAI 研究员创立的初创公司 TypeSafe AI 发布了 Jev 模型并定义了该品类，决策模型随之迅速走红。 截至 11 月，决策模型（其中绝大部分为 Jev</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/bbef105c296e1b33.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/042/532.htm" target="_blank" rel="noopener noreferrer">对标 Jev！英伟达推出其首款开源决策模型 Nemotron 3.5 Decision</a>
+      <time datetime="2026-12-15T15:20:38+00:00">12/15 23:20</time>
+    </li>
+  </ul>
+</article>
+<article id="t0021">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">code</span><span class="badge">anthropic</span><span class="badge">claude</span>      </div>
+      <h3>23 歲行銷工程師用 Claude Code 打造 AI 代理人團隊，坦言憂心勞動市場</h3>
+<p class="summary">在 AI 加速重塑職場之際，舊金山新創公司 Lindy 的 23 歲行銷工程師 Haneen Azhar，成了 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/f4e63421acf63952.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://technews.tw/2026/12/16/23yo-marketing-engineer-builds-ai-agent-team-claude-code-labor-market-concerns" target="_blank" rel="noopener noreferrer">23 歲行銷工程師用 Claude Code 打造 AI 代理人團隊，坦言憂心勞動市場</a>
+      <time datetime="2026-12-15T15:20:15+00:00">12/15 23:20</time>
+    </li>
+  </ul>
+</article>
+<article id="t0022">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">regulation</span>      </div>
+      <h3>OpenAI 提议设立联邦 AI 监管机构，呼吁 AI 发展不能超过人类掌控能力</h3>
+<p class="summary">IT之家 12 月 16 日消息，据美联社报道，当地时间 15 日，OpenAI CEO 萨姆 · 奥尔特曼和总裁格雷格 · 布罗克曼将赴华盛顿，阐述在美国成立新的政府机构、协助监管 AI 技术的构想。 OpenAI 政策沟通负责人莉兹 · 布尔乔亚披露，两人提议 设立一个联邦机构 ，在与新设立的同类国际机构开展合作的同时，确保美国继续引领 AI 技术发展。 奥尔特曼和布罗克曼预计将会见美国国会两党议员及政府官员。在介绍提案的备忘录中，OpenAI 写道：“我们的出发点是一个简单的原则：AI 的发展速度 不能超过人类掌控 AI 的能力 。” 据IT之家了</p>    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/042/531.htm" target="_blank" rel="noopener noreferrer">OpenAI 提议设立联邦 AI 监管机构，呼吁 AI 发展不能超过人类掌控能力</a>
+      <time datetime="2026-12-15T15:12:42+00:00">12/15 23:12</time>
+    </li>
+  </ul>
+</article>
+<article id="t0023">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">decision</span><span class="badge">api</span><span class="badge">token</span>      </div>
+      <h3>谷歌发布 Gemini Decision 2 前沿决策模型：时延更低，定价不变</h3>
+<p class="summary">IT之家 12 月 16 日消息，谷歌 DeepMind 于当地时间 12 月 15 日发布了 Gemini Decision 2，这是其前沿决策模型的最新升级版本。目前，该模型已通过 Google AI Studio 中的 Gemini Decisions API 提供，并在“Gemini for business”中开放公开预览。 在 Artificial Analysis Decision Index（人工智能分析决策指数）基准测试中，Gemini Decision 2 获得了 79 分。据该公司称，该成绩并列该基准测试的第一名。同时，该模型的端到</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/570d4193bfdb8247.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/042/530.htm" target="_blank" rel="noopener noreferrer">谷歌发布 Gemini Decision 2 前沿决策模型：时延更低，定价不变</a>
+      <time datetime="2026-12-15T15:10:30+00:00">12/15 23:10</time>
+    </li>
+  </ul>
+</article>
+<article id="t0024">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">gemini</span><span class="badge">live</span><span class="badge">macos</span>      </div>
+      <h3>谷歌 macOS 版 Gemini 应用向用户免费开放电脑操作功能</h3>
+<p class="summary">IT之家 12 月 16 日消息，当地时间周二，谷歌宣布 macOS 版的 Gemini 应用现在已经免费向用户开放“电脑操作（computer use）”功能，用户完全可以放心地把那些繁琐或重复的桌面任务交给它来处理。 该功能会在一个后台窗口中运行，用户可以在聊天界面中实时观看预览。它能帮用户做很多事情，比如“从 PDF 中提取规格参数来填写网页表单并比较运费报价、在照片编辑器中批量编辑人像，或者根据一个照片文件夹来查询价格并准备二手转售的草稿列表”。 这项功能最初在上个月面向 AI Plus、Pro 和 Ultra 订阅用户推出，但现在，美国、印度、</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/de7a1cdf9efc72d4.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/042/527.htm" target="_blank" rel="noopener noreferrer">谷歌 macOS 版 Gemini 应用向用户免费开放电脑操作功能</a>
+      <time datetime="2026-12-15T14:59:32+00:00">12/15 22:59</time>
+    </li>
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/042/492.htm" target="_blank" rel="noopener noreferrer">谷歌向全球免费用户开放 Gemini Live 高级 AI 智能体功能：支持多任务并行执行，结束对话后仍可后台工作</a>
+      <time datetime="2026-12-15T07:03:48+00:00">12/15 15:03</time>
+    </li>
+  </ul>
+</article>
+<article id="t0026">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">lyria</span>      </div>
+      <h3>谷歌发布 Lyria 4 音乐生成模型：可生成长达 5 分钟音频，支持定向编辑</h3>
+<p class="summary">IT之家 12 月 16 日消息，谷歌的 AI 模型发布热潮今天仍在继续，这次带来的是 Lyria 4—— 一款能够生成最长 5 分钟音频的音乐生成模型。坦白说，大众对 AI 音乐的反应并不怎么友好，但谷歌似乎正试图通过 Lyria 4 来扭转这一局面，让它真正获得认可。 DeepMind 团队将 Lyria 4 与近期发布的 Nano Banana 3 图像模型相提并论，和后者一样，Lyria 4 提供了更出色的指令遵循能力和迭代编辑功能，并且支持上传文件，以便与生成内容进行融合。据称，这款模型能够“理解”歌曲的结构，在生成第一个音符之前，就会预先规划</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/e8ba5c4dd482f73b.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/042/525.htm" target="_blank" rel="noopener noreferrer">谷歌发布 Lyria 4 音乐生成模型：可生成长达 5 分钟音频，支持定向编辑</a>
+      <time datetime="2026-12-15T14:48:00+00:00">12/15 22:48</time>
+    </li>
+  </ul>
+</article>
+<article id="t0027">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">dum-e</span><span class="badge">ntu</span><span class="badge">rll</span>      </div>
+      <h3>2026 台灣機器人挑戰賽決賽報告：13 組 Physical AI 作品走進真實任務</h3>
+<p class="summary">至少 330 次植體取放、整體成功率約九成——這是首獎牙科 Dum-E 隊在決賽交出的數字。機器人讀取醫師勾選的紙本備物單，從外觀幾乎一模一樣、只差標籤細節的植體盒中挑出正確尺寸，再逐一放進收納架；遇到不確定的藥盒或無法辨識的指令，它不會硬猜，而是停下來交回給人。 2026 台灣機器人挑戰賽共有52隊報名，共有 13 組進入實作決賽角色，其中 8 組獲獎，NTU RLL 與自強坤倫莒光號更是雙料得獎；其餘 5 組同樣在醫療、農業、逆物流與日常收桌等情境中，交出了可量測的驗證結果。參賽團隊把 SO-ARM101 等開源機械手臂，帶進這些過去被認為太雜、太細</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/b0ce21c1949a20f4.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechOrange 科技報橘</span>
+      <a href="https://techorange.com/2026/12/16/2026-taiwan-robotics-conference-challenge" target="_blank" rel="noopener noreferrer">2026 台灣機器人挑戰賽決賽報告：13 組 Physical AI 作品走進真實任務</a>
+      <time datetime="2026-12-15T14:00:00+00:00">12/15 22:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0030">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">licensing</span><span class="badge">york</span><span class="badge">times</span>      </div>
+      <h3>The New York Times reaches AI licensing deal with Google</h3>
+<p class="summary">The New York Times has struck an AI content licensing deal with Google, the publisher announced on Tuesday. Under the multiyear agreement, Google can train its AI models on the NYT&#39;s articles, as well as include summaries and excerpts of them across its AI products, according to </p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/2b3f788395d55729.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">The Verge AI</span>
+      <a href="https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal" target="_blank" rel="noopener noreferrer">The New York Times reaches AI licensing deal with Google</a>
+      <time datetime="2026-12-15T13:09:49+00:00">12/15 21:09</time>
+    </li>
+  </ul>
+</article>
+<article id="t0032">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">homes</span><span class="badge">faster</span><span class="badge">robot</span>      </div>
+      <h3>Will a cuter robot get physical AI into homes faster?</h3>
+<p class="summary">Tuesday Labs is betting that a cute and relatable robot will get into homes faster than something that looks like the Terminator.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/12e925793e0e9968.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster" target="_blank" rel="noopener noreferrer">Will a cuter robot get physical AI into homes faster?</a>
+      <time datetime="2026-12-15T12:28:45+00:00">12/15 20:28</time>
+    </li>
+  </ul>
+</article>
+<article id="t0033">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">woes</span><span class="badge">demand</span><span class="badge">triples</span>      </div>
+      <h3>Wikipedia’s AI woes: Hardware demand triples costs, while scraping strains servers</h3>
+<p class="summary">The Wikimedia Foundation must now pay more to operate 2,500 of its own servers.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/4159958570573481.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">Ars Technica AI</span>
+      <a href="https://arstechnica.com/gadgets/2026/12/wikipedia-publishers-hardware-costs-tripled-as-ai-data-centers-drive-up-prices" target="_blank" rel="noopener noreferrer">Wikipedia’s AI woes: Hardware demand triples costs, while scraping strains servers</a>
+      <time datetime="2026-12-15T10:49:20+00:00">12/15 18:49</time>
+    </li>
+  </ul>
+</article>
+<article id="t0044">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">url</span><span class="badge">https</span><span class="badge">comments</span>      </div>
+      <h3>Go Contributions in the LLM Era</h3>
+<p class="summary">Article URL: https://go.dev/blog/llm-era Comments URL: https://news.ycombinator.com/item?id=50905666 Points: 292 # Comments: 95</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/b77ba89a005a34af.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">Hacker News (100+)</span>
+      <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer">ChatGPT: Chat, Work and Codex now share usage limits</a>
+      <time datetime="2026-12-15T08:30:49+00:00">12/15 16:30</time>
+    </li>
+    <li>
+      <span class="src">Hacker News (100+)</span>
+      <a href="https://jo3-l.dev/posts/chonky-sdk" target="_blank" rel="noopener noreferrer">The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB</a>
+      <time datetime="2026-12-15T08:19:24+00:00">12/15 16:19</time>
+    </li>
+    <li>
+      <span class="src">Hacker News (100+)</span>
+      <a href="https://go.dev/blog/llm-era" target="_blank" rel="noopener noreferrer">Go Contributions in the LLM Era</a>
+      <time datetime="2026-12-15T06:53:47+00:00">12/15 14:53</time>
+    </li>
+  </ul>
+</article>
+<article id="t0056">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">fc-bga</span><span class="badge">monarch</span><span class="badge">quantinuum</span>      </div>
+      <h3>量子计算公司 Quantinuum 向 Monarch Quantum 投资 4000 万美元，加码美国光子技术供应链</h3>
+<p class="summary">IT之家 12 月 15 日消息，量子计算公司 Quantinuum 宣布向先进光子技术开发商及制造商 Monarch Quantum 战略投资 4,000 万美元 （IT之家注：现汇率约合 2.68 亿元人民币） 。此次投资采用优先有担保可转换票据的形式， 并可追加投资 2,000 万美元 （现汇率约合 1.34 亿元人民币） 。 IT之家了解到，此次深化合作建立在双方此前为 Apollo 开发激光光源引擎的基础之上。作为参考，Apollo 是 Quantinuum 计划于 2029 年推出的全容错量子计算机。双方将加快相关研发工作，并将合作范围扩展至</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-16/67d404efcc5c47ec.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/042/487.htm" target="_blank" rel="noopener noreferrer">LG Innotek 宣布向半导体基板领域投资 3 万亿韩元，提升 FC-BGA 基板产能</a>
+      <time datetime="2026-12-15T06:49:57+00:00">12/15 14:49</time>
+    </li>
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/042/465.htm" target="_blank" rel="noopener noreferrer">量子计算公司 Quantinuum 向 Monarch Quantum 投资 4000 万美元，加码美国光子技术供应链</a>
+      <time datetime="2026-12-15T05:29:50+00:00">12/15 13:29</time>
+    </li>
+  </ul>
+</article>
+</div>
+<footer>
+  <div>由 <code>auto_report_news</code> 自動產生 · 分群為機器判定，摘要僅供快速瀏覽，細節請點原文。</div>
+  <div class="srcs">來源：Ars Technica AI · DIGITIMES · Google DeepMind · Hacker News (100+) · Hugging Face · IEEE Spectrum AI · INSIDE · IT之家 · MIT Technology Review AI · TechCrunch AI · TechOrange 科技報橘 · The Verge AI · ZDNet AI · iThome · 數位時代 · 科技新報 TechNews</div>
+</footer>
+</div>
+</body>
+</html>
