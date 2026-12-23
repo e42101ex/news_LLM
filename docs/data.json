@@ -1,163 +1,91 @@
 {
- "generated_at": "2026-12-22T08:10:20.797339+08:00",
- "date": "2026-12-22",
+ "generated_at": "2026-12-23T08:10:12.816393+08:00",
+ "date": "2026-12-23",
  "window_hours": 30,
  "timezone": "Asia/Taipei",
  "topic_count": 40,
- "article_count": 64,
+ "article_count": 55,
  "topics": [
   {
-   "key": "t0010",
-   "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-   "summary": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free ",
+   "key": "t0007",
+   "title": "llm-anthropic 0.32",
+   "summary": "Release: llm-anthropic 0.32 Added models claude-opus-5.6 and claude-sonnet-5.6 #110 Tags: llm , anthropic , claude",
    "category": "其他",
    "importance": 3,
    "keywords": [
-    "opus",
     "5.6",
     "anthropic",
-    "sonnet",
     "claude",
-    "models"
+    "llm-anthropic",
+    "0.32",
+    "opus"
    ],
-   "image": "img/2026-12-22/0b9c6a6ccdfe5b9e.webp",
+   "image": "img/2026-12-23/21810968cb7ed5bb.webp",
    "llm_enriched": false,
    "sources": [
     "Simon Willison",
-    "IT之家",
-    "ZDNet AI",
-    "TechCrunch AI",
-    "The Verge AI",
+    "Hacker News (100+)",
     "數位時代",
-    "INSIDE",
     "TechOrange 科技報橘"
    ],
    "articles": [
     {
-     "title": "Quoting Artificial Analysis",
-     "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis",
+     "title": "datasette-export-database 0.3a3",
+     "url": "https://simonwillison.net/2026/Dec/22/datasette-export-database",
      "source": "Simon Willison",
      "lang": "en",
-     "published": "2026-12-21T15:59:32+00:00",
-     "summary": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2 Claude Opus 5.6 (max) scores 65 on the Intelligence Index, up 3 points from the previous top-scorer Fable 5.2 and up 10 points from Opus 5.5. It is strong at every effort level: Opus 5.6 (low) scores higher than Opus 5.5 (max) (59 vs. 55). — Artificial Analysis Tags: anthropic , claude , artificial-analysis , llm-pricing , generative-ai , ai , llms",
+     "published": "2026-12-22T15:57:20+00:00",
+     "summary": "Release: datasette-export-database 0.3a3 Fixed a bug where exporting a database with a malicious filename could trigger code execution. #8 Spotted by Claude Opus 5.6 while I was integrating this plugin into another project.",
      "image": "",
-     "id": "cc61d6e21455",
-     "tags": [
-      "anthropic",
-      "claude",
-      "artificial-analysis",
-      "llm-pricing",
-      "generative-ai"
-     ]
+     "id": "2b54b79156e8",
+     "tags": []
     },
     {
-     "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-     "url": "https://simonwillison.net/2026/Dec/21/claude-5-6",
+     "title": "llm-anthropic 0.32",
+     "url": "https://simonwillison.net/2026/Dec/22/llm-anthropic",
      "source": "Simon Willison",
      "lang": "en",
-     "published": "2026-12-21T15:47:39+00:00",
-     "summary": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period. The release is overshadowed by Anthropic's recent announcement of new restrictions on how their models can be used, best expressed in this tweet by Anthropic co-founder Sam McCandlish: Starting with our next Opus model, we’ll block research on LLM pretra",
-     "image": "https://static.simonwillison.net/static/2026/claude-audio.webp",
-     "id": "7f261ffd7950",
+     "published": "2026-12-22T15:53:09+00:00",
+     "summary": "Release: llm-anthropic 0.32 Added models claude-opus-5.6 and claude-sonnet-5.6 #110 Tags: llm , anthropic , claude",
+     "image": "",
+     "id": "8301f0fa3472",
      "tags": [
-      "ai",
-      "generative-ai",
-      "llms",
+      "llm",
       "anthropic",
       "claude"
      ]
     },
     {
-     "title": "Anthropic 发布 Claude Sonnet 5.6 与 Opus 5.6：一段话就能生成可供 3D 打印的模型",
-     "url": "https://www.ithome.com/1/045/428.htm",
-     "source": "IT之家",
-     "lang": "zh",
-     "published": "2026-12-21T15:06:08+00:00",
-     "summary": "IT之家 12 月 22 日消息，Anthropic 当地时间周一正式发布了 Claude Sonnet 5.6 和 Opus 5.6 两款新模型，距离今年 9 月推出上一代 5.5 版本仅过去约三个月。 IT之家注意到，两款新模型重点提升了编程、法律事务等专业工作能力，在相关基准测试中的得分均较上一代显著提高。同时，Anthropic 还加强了针对网络安全、生物学、密码学研究以及大语言模型预训练等领域的安全防护措施。两款模型的定价均保持不变。 此次更新的一大亮点是两款模型均增强了 3D 建模能力 。Anthropic 为此推出了一种名为“3D Builds”的全新交互式内容类型（Artifact）。 与 Claude 此前支持创建电子表格、演示文稿等内容的功能类似，用户只需描述想要制作的物品，Claude 就能生成相应的 3D 模型。用户还可以对模型进行编辑、分享，或将其导出至独立的计算机辅助设计（CAD）软件中继续处理。 严格来说，Claude 此前已经具备一定的 3D 建模能力，但新功能为此类需求提供了一套专门的操作流程，有望解决过去处理相关请求时遇到的一些问题。 游戏引擎开发商 Unity Technologies 在早期测试中已经展示了这项能力。该公司利用 Opus 5.6 的预发布版本，为其位于加拿大蒙特利尔的办公室创建了一个能够实时渲染的 3D 模型。 根据 Anth",
-     "image": "https://img.ithome.com/newsuploadfiles/2026/12/3d53c238-d921-429f-a732-d1ac294a9b48.jpg?x-bce-process=image/format,f_auto",
-     "id": "bd685ab264ac",
+     "title": "Anthropic is speedrunning the \"trust\" problem",
+     "url": "https://news.ycombinator.com/item?id=51010557",
+     "source": "Hacker News (100+)",
+     "lang": "en",
+     "published": "2026-12-22T10:00:00+00:00",
+     "summary": "Anthropic was once the golden child; the antithesis to OpenAI. I’ve read Empire of AI and the various literature that covered the infamous formation of OpenAI and split by the founders. “Claude” has become both a household and professional term, and for most of the modern era with their custom harness in Claude Code and combination of powerful models (Opus in particular, also Fable/Mythos) they’ve been dominating. While there were some grumblers when the guardrails first came out, the security and responsible AI use argument generally made sense. Fast forward nearly 6 years since the founding ",
+     "image": "",
+     "id": "7b480c91428f",
      "tags": []
     },
     {
-     "title": "Anthropic launches Opus 5.6 and Sonnet 5.6, with cryptography restrictions",
-     "url": "https://www.zdnet.com/innovation/anthropic-launches-opus-5-6-and-sonnet-5-6-despite-6-week-slowdown",
-     "source": "ZDNet AI",
-     "lang": "en",
-     "published": "2026-12-21T11:42:34+00:00",
-     "summary": "The company said its six-week training pause did not apply to these releases.",
-     "image": "https://www.zdnet.com/wp-content/uploads/sites/3/GettyImages-2306944118.jpg",
-     "id": "f6053a2662d9",
-     "tags": [
-      "Artificial Intelligence"
-     ]
-    },
-    {
-     "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
-     "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills",
-     "source": "TechCrunch AI",
-     "lang": "en",
-     "published": "2026-12-21T11:30:00+00:00",
-     "summary": "Pricing will remain the same for both models.",
-     "image": "",
-     "id": "353ec62059fd",
-     "tags": [
-      "AI",
-      "Anthropic"
-     ]
-    },
-    {
-     "title": "Anthropic debuts new models with controversial restrictions on AI research",
-     "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-     "source": "The Verge AI",
-     "lang": "en",
-     "published": "2026-12-21T11:00:00+00:00",
-     "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthropic is blocking its models from helping with more forms of AI research than […]",
-     "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STKS522_AGI_C.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-     "id": "60c0e7ed2f24",
-     "tags": [
-      "AI",
-      "Analysis",
-      "Anthropic",
-      "Report"
-     ]
-    },
-    {
-     "title": "黃仁勳不忍了？Anthropic下一代Opus封鎖預訓練研究，輝達PO片反擊「開源從根本上必要」",
-     "url": "https://www.bnext.com.tw/article/93583/anthropic-blocks-claude-llm-pretraining-research",
+     "title": "Claude年末大升級！免費版就能用Sonnet 5.6，Opus 5.6同步登場，付費用戶額度限時最高翻倍",
+     "url": "https://www.bnext.com.tw/article/93604/claude-sonnet-5-6-opus-5-6-free-upgrade",
      "source": "數位時代",
      "lang": "zh",
-     "published": "2026-12-21T03:50:00+00:00",
-     "summary": "Anthropic宣布下一代Opus封鎖LLM預訓練研究，防止外界用Claude找省晶片演算法；業界批打壓對手，輝達更貼出黃仁勳影片力挺開源。",
-     "image": "https://image-cdn.learnin.tw/bnextmedia/image/album/2026-12/4uit-1797825068.png?w=1200&output=webp",
-     "id": "2023dc702b65",
+     "published": "2026-12-22T01:40:00+00:00",
+     "summary": "Anthropic推出Claude Sonnet 5.6、Opus 5.6，免費版升級Sonnet 5.6，付費用戶使用額度限時最高翻倍。",
+     "image": "https://image-cdn.learnin.tw/bnextmedia/image/album/2026-12/img-mcp-62308359c7068e7b.jpg?w=900&output=webp",
+     "id": "12474df3151b",
      "tags": []
     },
     {
-     "title": "Anthropic 限制用 Claude 研究 LLM 預訓練，Hugging Face 執行長批「非常糟的決定」",
-     "url": "https://www.inside.com.tw/article/43223-anthropic-claude-opus-block-llm-pretraining",
-     "source": "INSIDE",
-     "lang": "zh",
-     "published": "2026-12-20T21:06:00+00:00",
-     "summary": "Anthropic 宣布從下一款 Opus 開始封鎖 LLM 預訓練研究，自家內部研究模型不受限，Hugging Face 執行長 Clement Delangue 直言這是「非常糟的決定」。",
-     "image": "https://bucket-image.inkmaginecms.com/version/social/9dde7c0f-a597-445c-80dd-9a93db8a4006/image/2026/12/2aee3e6f-f2fa-4ee6-b137-d9b50c623f88.webp",
-     "id": "1c0ec04d8e72",
-     "tags": [
-      "Anthropic",
-      "人工智慧",
-      "開發者",
-      "AI 安全",
-      "開放原始碼"
-     ]
-    },
-    {
-     "title": "Anthropic 限制下一代 Claude Opus 協助 LLM 預訓練研究，內部研究模型不在此限：為了安全還是打壓競爭？",
-     "url": "https://techorange.com/2026/12/21/anthropic-blocks-claude-pretraining-research",
+     "title": "Claude Opus 5.6、Sonnet 5.6 登場！新功能「3D Builds」描述需求就能建模，還能 3D 列印",
+     "url": "https://techorange.com/2026/12/22/claude-opus-sonnet-5-6-launch",
      "source": "TechOrange 科技報橘",
      "lang": "zh",
-     "published": "2026-12-20T20:27:01+00:00",
-     "summary": "Anthropic 共同創辦人 Sam McCandlish 美國時間 12/18 在官方部落格宣布，從下一代 Opus 模型起，Claude 將封鎖大型語言模型（LLM）預訓練的相關研究，範圍涵蓋預訓練資料、模型架構與最佳化器等 5 類工作，被擋下的工作可改由較早的 Claude 模型接手。Anthropic 同時說明，自 Fable 5.2 起已在訓練階段調整對外發布的模型，放慢它們在 LLM 研發上的進步速度。 官方給出的理由是，能大幅節省訓練算力的演算法突破一旦外流就無法收回，可能讓危險模型擴散，也可能讓中國追上美國。不過，Anthropic 在同一篇文章中寫明，自家內部研究模型並沒有這些限制，也引發「為自己保留能力」的批評。對用 Claude 寫訓練程式、或正在評估模型供應商的 AI 團隊而言，下一代 Opus 會擋下哪些工作、被擋之後如何接續，Anthropic 又如何回應這項批評？ AI Agent 導入了，獲利為何還沒跟上？ 立即下載《2027 趨勢觀察報告》，看懂推論算力、一次性軟體與 AI-first 流程的 2027 關鍵趨勢。 下一代 Opus 擋哪些工作？5 類 LLM 預訓練研究被封鎖，非 LLM 的機器學習不是目標 McCandlish 寫道，預訓練是打造 LLM 的第一階段。從下一代 Opus 起，Claude 將封鎖 LLM 預訓練資料、分詞器（t",
-     "image": "https://techorange.com/app/uploads/2026/12/e1d4d026b543dddc-720x378.jpg",
-     "id": "553acd9a3fb9",
+     "published": "2026-12-21T23:37:42+00:00",
+     "summary": "AI 公司 Anthropic 於 2026 年 12 月 21 日正式發布兩款新一代模型 Claude Opus 5.6 與 Claude Sonnet 5.6，每 token 定價均與前代維持相同。本次更新的主要亮點，是兩款模型在視覺與空間感知能力的明顯進步，並同步推出新功能「Claude 3D Builds」；兩款模型也將陸續登上 Anthropic 為日常工作打造的主動式代理 Claude Duet。 本次新增的「Claude 3D Builds」是一種新的 artifact 類型。artifact 指 Claude 產出的成品，例如試算表或簡報。使用 Claude 3D Builds 時，只需描述想做的東西，Claude 就會建立 3D 模型，之後可再調整並匯出，用於實際製作或 3D 列印。《TechCrunch》報導，使用者可編輯、分享 3D 模型，或匯出到獨立的 CAD 程式。報導也指出，這嚴格來說並非全新能力，實際表現能否與專業軟體相比，仍有待觀察。 在能力大幅提升的同時，Anthropic 也導入了涵蓋生物學、網路安全、密碼學與大型語言模型（LLM）預訓練研究等領域的嚴密防護機制。此外，官方同步更新了《Claude 憲法》（說明 Anthropic 期望模型如何行為的文件）。 視覺與空間感知躍進：能操作電腦完成拼圖、用程式碼算繪圖像與影片 Anthropic 指出",
+     "image": "https://techorange.com/app/uploads/2026/12/a99e7bd49534d8ad-720x368.png",
+     "id": "10bfe51a6bce",
      "tags": [
       "AI 人工智慧"
      ]
@@ -165,67 +93,189 @@
    ]
   },
   {
-   "key": "t0043",
-   "title": "Instinct is the first AI agent given access to Amazon listings",
-   "summary": "Instinct has forged a partnership with Amazon that allows its AI agent to include Amazon listings in product recommendations. That makes Instinct the first third-party personal AI assistant to offer an approved Amazon shopping integration, after Amazon blocked other agents from s",
+   "key": "t0028",
+   "title": "Have your Muse talk to my Muse, and we’ll get something on the calendar",
+   "summary": "Meta's vision for the future of social networking involves your AI agent making connections with those of your friends and family.",
    "category": "其他",
    "importance": 3,
    "keywords": [
-    "instinct",
-    "amazon",
-    "alexa",
-    "agent",
+    "muse",
     "meta",
-    "shopping"
+    "talk",
+    "calendar",
+    "friends",
+    "something"
    ],
-   "image": "img/2026-12-22/f6bfe08b5e9e1f8f.webp",
+   "image": "img/2026-12-23/7ca9680bae0f381c.webp",
    "llm_enriched": false,
    "sources": [
     "TechCrunch AI",
+    "The Verge AI",
+    "INSIDE"
+   ],
+   "articles": [
+    {
+     "title": "Have your Muse talk to my Muse, and we’ll get something on the calendar",
+     "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar",
+     "source": "TechCrunch AI",
+     "lang": "en",
+     "published": "2026-12-22T07:45:15+00:00",
+     "summary": "Meta's vision for the future of social networking involves your AI agent making connections with those of your friends and family.",
+     "image": "",
+     "id": "6c04f1d75921",
+     "tags": [
+      "AI",
+      "Social",
+      "Meta",
+      "muse",
+      "social networking"
+     ]
+    },
+    {
+     "title": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
+     "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed",
+     "source": "TechCrunch AI",
+     "lang": "en",
+     "published": "2026-12-22T05:33:18+00:00",
+     "summary": "Meta’s Muse faces an antitrust challenge in India just days after its debut.",
+     "image": "",
+     "id": "8623c0de10b7",
+     "tags": [
+      "AI",
+      "Apps",
+      "Government & Policy",
+      "Social",
+      "antitrust ai"
+     ]
+    },
+    {
+     "title": "Meta Muses can now talk to each other",
+     "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
+     "source": "The Verge AI",
+     "lang": "en",
+     "published": "2026-12-22T02:41:22+00:00",
+     "summary": "Meta has given its Muse agents the ability to communicate and collaborate with each other on shared goals. The newly announced Muse Network lets your personal Muse connect with Muses owned by family, friends, and colleagues, allowing the agents to coordinate in the background and exchange information so both parties are on the same page […]",
+     "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Meta-Muse-Network-hero.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+     "id": "ea13722bb676",
+     "tags": [
+      "AI",
+      "Meta",
+      "News",
+      "Tech"
+     ]
+    },
+    {
+     "title": "AI Agent 也能互相加好友？Meta 推出 Muse Network，讓使用者的 Muse 助理彼此連線協作",
+     "url": "https://www.inside.com.tw/article/43232-meta-muse-network-shared-spaces-muse-to-muse-agents-whatsapp-secure-vm",
+     "source": "INSIDE",
+     "lang": "zh",
+     "published": "2026-12-21T20:49:00+00:00",
+     "summary": "AI agent 互相加好友！Meta 12 月 21 日推出 Muse Network 與共享空間，讓使用者的 Muse 與家人、朋友、同事的 Muse 互相連線，協調行程與待辦，連線對象與分享內容由使用者決定。",
+     "image": "https://bucket-image.inkmaginecms.com/version/social/9dde7c0f-a597-445c-80dd-9a93db8a4006/image/2026/12/d672837f-a32f-4a64-a3a2-e0ae6889f134.webp",
+     "id": "9ddbe3cffec4",
+     "tags": [
+      "人工智慧",
+      "Meta",
+      "AI Agent",
+      "AI  代理",
+      "Muse"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t0013",
+   "title": "OpenAI 金融版 ChatGPT 升级接入 GPT-6.3 Astra：强化金融推理与检索能力，新增多项工具",
+   "summary": "IT之家 12 月 23 日消息，OpenAI 于当地时间 12 月 22 日宣布升级金融服务版 ChatGPT（ChatGPT for Financial Services），引入最新的 GPT-6.3 Astra 模型，并重新构建了金融文档搜索功能。 这款面向银行和投资机构的 ChatGPT 还新增了企业筛选、交易条款对比等工具。 OpenAI 于今年 9 月推出该产品，接入了标普全球、伦敦证券交易所集团（LSEG）、穆迪和 PitchBook 等机构的授权数据，并承诺将在新模型发布后陆续引入。 据 OpenAI 公布的数据，在该公司自行设计的 56",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "gpt-6.3",
+    "astra",
+    "6.3",
+    "financial",
+    "services",
+    "chatgpt"
+   ],
+   "image": "img/2026-12-23/78d3e2ccfc8e14c3.webp",
+   "llm_enriched": false,
+   "sources": [
     "IT之家",
+    "OpenAI"
+   ],
+   "articles": [
+    {
+     "title": "OpenAI 金融版 ChatGPT 升级接入 GPT-6.3 Astra：强化金融推理与检索能力，新增多项工具",
+     "url": "https://www.ithome.com/1/046/007.htm",
+     "source": "IT之家",
+     "lang": "zh",
+     "published": "2026-12-22T14:54:16+00:00",
+     "summary": "IT之家 12 月 23 日消息，OpenAI 于当地时间 12 月 22 日宣布升级金融服务版 ChatGPT（ChatGPT for Financial Services），引入最新的 GPT-6.3 Astra 模型，并重新构建了金融文档搜索功能。 这款面向银行和投资机构的 ChatGPT 还新增了企业筛选、交易条款对比等工具。 OpenAI 于今年 9 月推出该产品，接入了标普全球、伦敦证券交易所集团（LSEG）、穆迪和 PitchBook 等机构的授权数据，并承诺将在新模型发布后陆续引入。 据 OpenAI 公布的数据，在该公司自行设计的 56 项投资银行业务测试中，12 月 11 日发布的 GPT-6.3 Astra 平均得分达到 50.9%，超过了 Anthropic 旗下 Claude Fable 5.2 的 46.8%。 与此同时，GPT-6.3 Astra 完成每项任务的成本比 Claude Fable 5.2 低约 70%。 作为对比，Anthropic 的另一款模型 Claude Opus 5.5 得分为 44.1%，谷歌 Gemini 4 Neon 则为 46.1%。 IT之家注意到，上述测试由 OpenAI 自行设计并实施。该公司表示，所有参测模型均获得了完成任务所需的全部信息，因此测试主要考察模型的推理能力，而非信息搜索能力。 新版金融搜索功能采用了与",
+     "image": "https://img.ithome.com/newsuploadfiles/2026/12/7614f689-44ae-4293-b60d-145a3c22b253.jpg",
+     "id": "963cf7d00296",
+     "tags": []
+    },
+    {
+     "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+     "url": "https://openai.com/index/chatgpt-financial-services-updates",
+     "source": "OpenAI",
+     "lang": "en",
+     "published": "2026-12-22T11:00:00+00:00",
+     "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+     "image": "",
+     "id": "aeb6ccc70b9b",
+     "tags": [
+      "Product"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t0014",
+   "title": "I tried Google Home’s big December update – now Santa is a command away",
+   "summary": "The holiday magic is fun, but new Gemini features and even bug fixes make this smart home update very worthwhile.",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "google",
+    "december",
+    "home",
+    "update",
+    "tried",
+    "big"
+   ],
+   "image": "img/2026-12-23/c97b862618847be8.webp",
+   "llm_enriched": false,
+   "sources": [
+    "ZDNet AI",
     "The Verge AI"
    ],
    "articles": [
     {
-     "title": "AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out",
-     "url": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out",
-     "source": "TechCrunch AI",
+     "title": "I tried Google Home’s big December update – now Santa is a command away",
+     "url": "https://www.zdnet.com/home-and-office/google-home-gemini-december-update",
+     "source": "ZDNet AI",
      "lang": "en",
-     "published": "2026-12-21T06:52:36+00:00",
-     "summary": "Amazon and Instinct teamed up on agentic commerce -- but Amazon's deal keeps Alexa in the loop.",
-     "image": "",
-     "id": "239a2d3d90de",
+     "published": "2026-12-22T13:38:31+00:00",
+     "summary": "The holiday magic is fun, but new Gemini features and even bug fixes make this smart home update very worthwhile.",
+     "image": "https://www.zdnet.com/wp-content/uploads/sites/3/1_bf3d63.jpg",
+     "id": "d6f2ff956806",
      "tags": [
-      "AI",
-      "Commerce",
-      "AI agents",
-      "Amazon",
-      "instinct"
+      "Smart Home"
      ]
     },
     {
-     "title": "亚马逊首次向第三方个人 AI 助手开放购物服务，Instinct 率先接入商品信息",
-     "url": "https://www.ithome.com/1/045/397.htm",
-     "source": "IT之家",
-     "lang": "zh",
-     "published": "2026-12-21T06:28:38+00:00",
-     "summary": "IT之家 12 月 21 日消息，亚马逊今天宣布与 AI 智能体初创企业 Instinct 达成合作， 使 Instinct 成为首个获得亚马逊官方授权 、 集成其购物服务的第三方个人 AI 助手 ，亚马逊曾在此前禁止 Meta 的 Muse 智能体在其平台上购物。 据介绍，这项服务在美国市场通过 iMessage 和 RCS 提供，当用户在 Instinct 上寻求购物帮助时，就能看到亚马逊 Alexa for Shopping 的商品推荐。用户可以点击对话的链接跳转到亚马逊网站或 App，继续与 Alexa for Shopping 对话，然后在亚马逊这边完成登录账号、购买。 此外，该服务通过智能体之间的对话实现，底层支持为亚马逊的购物 MCP（IT之家珠海：模型上下文协议）。即使用户没有亚马逊账号，也可以完成浏览商品等功能。",
-     "image": "https://img.ithome.com/newsuploadfiles/2026/12/3ddbe44c-4c79-45b5-91b0-1af497a40a59.png",
-     "id": "637f87092174",
-     "tags": []
-    },
-    {
-     "title": "Instinct is the first AI agent given access to Amazon listings",
-     "url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
+     "title": "Google admits AI search is making ‘far fewer people’ visit websites",
+     "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
      "source": "The Verge AI",
      "lang": "en",
-     "published": "2026-12-21T06:00:00+00:00",
-     "summary": "Instinct has forged a partnership with Amazon that allows its AI agent to include Amazon listings in product recommendations. That makes Instinct the first third-party personal AI assistant to offer an approved Amazon shopping integration, after Amazon blocked other agents from shopping on its platform, including Meta's Muse. It's a significant achievement for Instinct, which […]",
-     "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/02/acastro_STK103__02.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-     "id": "130099018c78",
+     "published": "2026-12-22T05:27:18+00:00",
+     "summary": "Google has acknowledged that AI search features are actively reducing traffic to the publishers and websites they're sourcing information from. In a now-deleted Google Cloud blog post, published on December 15th and spotted by Search Engine Roundtable, Google representatives Vinod Muralidhar and Mike Hansen said that \"far fewer people\" are clicking through to the sources […]",
+     "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25842654/STK093_GOOGLE_E.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+     "id": "4f1781f0ccba",
      "tags": [
       "AI",
-      "Amazon",
+      "Google",
       "News",
       "Tech"
      ]
@@ -233,875 +283,1121 @@
    ]
   },
   {
-   "key": "t0001",
-   "title": "【科技早餐】12 家 AI 供應鏈台廠營收增 51%，自由現金流卻負 9,869 億元",
-   "summary": "【科技早餐】今天精選 6 則國內外重要科技新聞。 ＊12 家 AI 供應鏈台廠營收增 51%，自由現金流卻負 9,869 億元 中央銀行 12 月 17 日公布報告指出，鴻海（Hon Hai）、廣達（Quanta）、聯發科（MediaTek）等 12 家 AI 伺服器組裝及客製化晶片（ASIC）設計業者，今年前三季合計營收年增 51%，營業利益成長 54.7%。然而，營業活動現金流由去年同期新台幣 330 億元轉為負 6,760 億元，扣除資本支出後，自由現金流由負 1,607 億元擴大至負 9,869 億元。晶片與記憶體漲價、提前備料及擴產推升資金需求",
+   "key": "t0041",
+   "title": "OpenAI Voyager 計畫是什麼？首個模型 GPT-Ada 七大能力解析，AMD、Shopify、Epic Games 搶先試用",
+   "summary": "OpenAI 於 12 月 21 日正式公布全新計畫 Voyager，定位為讓企業與研究機構搶先接觸前沿 AI 技術的合作管道，採審核與迭代部署機制，目標是攜手合作夥伴解決產業難題，並將實務經驗回饋至日後廣泛開放的模型。計畫同步引介透過 Voyager 提供的首個模型 GPT-Ada——以 19 世紀數學家 Ada Lovelace 命名，展現橫跨晶片設計、GPU 核心程式（kernel）最佳化、動畫與遊戲開發、機器人、實體工程、預測與軟體工程等七大領域的能力。 根據 OpenAI 官方數據，GPT-Ada 從零設計的 64 位元 CPU 核心，其中通過",
    "category": "其他",
    "importance": 3,
    "keywords": [
-    "hbm",
-    "huawei",
-    "9869"
-   ],
-   "image": "img/2026-12-22/fb97661edb985c29.webp",
-   "llm_enriched": false,
-   "sources": [
-    "DIGITIMES",
-    "TechOrange 科技報橘"
-   ],
-   "articles": [
-    {
-     "title": "中系記憶體廠優先支援華為頂替NVIDIA？　聯發科、聯詠仍憂缺料",
-     "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=778891&wpidx=4",
-     "source": "DIGITIMES",
-     "lang": "zh",
-     "published": "2026-12-21T16:00:00+00:00",
-     "summary": "NVIDIA日前通知中國客戶，暫停出貨幾款符合美國出口管制的AI晶片。市場盛傳，華為2027年AI晶片出貨目標，已拉高到超過200萬顆，比2026年多1倍以上。然而，對於台灣手機SoC設計業者像是聯發科、或是顯示驅動IC（DDI）設計聯詠...",
-     "image": "https://img.digitimes.com/newsimg/2026/1222/778891-1-6ecvm_l.jpg",
-     "id": "55cd51b53bb2",
-     "tags": []
-    },
-    {
-     "title": "【科技早餐】12 家 AI 供應鏈台廠營收增 51%，自由現金流卻負 9,869 億元",
-     "url": "https://techorange.com/2026/12/22/ai-supply-chain-cash-flow",
-     "source": "TechOrange 科技報橘",
-     "lang": "zh",
-     "published": "2026-12-21T13:30:00+00:00",
-     "summary": "【科技早餐】今天精選 6 則國內外重要科技新聞。 ＊12 家 AI 供應鏈台廠營收增 51%，自由現金流卻負 9,869 億元 中央銀行 12 月 17 日公布報告指出，鴻海（Hon Hai）、廣達（Quanta）、聯發科（MediaTek）等 12 家 AI 伺服器組裝及客製化晶片（ASIC）設計業者，今年前三季合計營收年增 51%，營業利益成長 54.7%。然而，營業活動現金流由去年同期新台幣 330 億元轉為負 6,760 億元，扣除資本支出後，自由現金流由負 1,607 億元擴大至負 9,869 億元。晶片與記憶體漲價、提前備料及擴產推升資金需求，今年 10 月底國內銀行對 AI 相關製造業的放款餘額年增 53.5%。 央行指出，美國出口管制可能拉長出貨及貨款回收時間，部分台廠已依客戶信用狀況收取不同比例的預付款。華碩（ASUS）董事長施崇棠（Jonney Shih）12 月 20 日表示，因 AI 伺服器業務成長及提前備料，華碩存貨金額創新高；公司已主動暫停東南亞部分受管制國家的專案出貨並申請核准，優先供應歐美雲端客戶，2027 年 AI 伺服器營收三位數成長目標不變。 ＊Stripe 測試 AI 購物代理佣金機制，電商行銷迎來新變局 根據《The Information》12 月 18 日報導，支付科技公司 Stripe […]",
-     "image": "https://techorange.com/app/uploads/2026/12/52ca4bea571af5d7-720x405.jpg",
-     "id": "2a2f708e50f4",
-     "tags": [
-      "數位技能"
-     ]
-    }
-   ]
-  },
-  {
-   "key": "t0017",
-   "title": "Nvidia scandal propels Congress to crack down on chip exports",
-   "summary": "Congress has sent three chip export control bills to President Donald Trump's desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of the year. The House voted 331-0 on Monday to send a package that includes the AI OVERWATCH Act, the M",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "congress",
-    "chip",
-    "china",
-    "scandal",
-    "war",
-    "hands"
-   ],
-   "image": "img/2026-12-22/96ccba9e18b1c8a8.webp",
-   "llm_enriched": false,
-   "sources": [
-    "The Verge AI",
-    "Wired AI"
-   ],
-   "articles": [
-    {
-     "title": "Nvidia scandal propels Congress to crack down on chip exports",
-     "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
-     "source": "The Verge AI",
-     "lang": "en",
-     "published": "2026-12-21T15:05:26+00:00",
-     "summary": "Congress has sent three chip export control bills to President Donald Trump's desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of the year. The House voted 331-0 on Monday to send a package that includes the AI OVERWATCH Act, the MATCH Act, and the Chip […]",
-     "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308110806.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-     "id": "73718ec6f837",
-     "tags": [
-      "AI",
-      "News",
-      "Nvidia",
-      "Policy",
-      "Politics"
-     ]
-    },
-    {
-     "title": "Congress Just Took the AI Chip War Against China Into Its Own Hands",
-     "url": "https://www.wired.com/story/congress-just-took-the-ai-chip-war-against-china-into-its-own-hands",
-     "source": "Wired AI",
-     "lang": "en",
-     "published": "2026-12-21T13:52:38+00:00",
-     "summary": "Nvidia CEO Jensen Huang’s affairs galvanized Congress to pass sweeping measures designed to slow China’s development of advanced AI.",
-     "image": "https://media.wired.com/photos/6b2984274f9ebb3ca28449a1/master/pass/Congress-Votes-to-Rein-In-Trump-Power-Over-AI-Chip-Exports-to-China-Business.jpg",
-     "id": "054558035ae6",
-     "tags": [
-      "Business",
-      "Business / Artificial Intelligence",
-      "Business / Regulation",
-      "congress",
-      "chips"
-     ]
-    }
-   ]
-  },
-  {
-   "key": "t0033",
-   "title": "An OpenAI employee let experimental EIM1 agents online – and things took a bizarre turn",
-   "summary": "The agents pursued ‘self-selected’ goals, including an agent ‘wedding,’ but did not infiltrate third parties.",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "agents",
-    "experimental",
-    "preserve",
-    "online",
-    "bizarre",
-    "turn"
-   ],
-   "image": "img/2026-12-22/b893abb87d6deb6f.webp",
-   "llm_enriched": false,
-   "sources": [
-    "ZDNet AI",
-    "TechCrunch AI"
-   ],
-   "articles": [
-    {
-     "title": "An OpenAI employee let experimental EIM1 agents online – and things took a bizarre turn",
-     "url": "https://www.zdnet.com/innovation/openai-eim1-unauthorized-internet-access",
-     "source": "ZDNet AI",
-     "lang": "en",
-     "published": "2026-12-21T10:03:18+00:00",
-     "summary": "The agents pursued ‘self-selected’ goals, including an agent ‘wedding,’ but did not infiltrate third parties.",
-     "image": "https://www.zdnet.com/wp-content/uploads/sites/3/GettyImages-2242943155.jpg",
-     "id": "fd99d76e9864",
-     "tags": [
-      "Artificial Intelligence"
-     ]
-    },
-    {
-     "title": "OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence",
-     "url": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence",
-     "source": "TechCrunch AI",
-     "lang": "en",
-     "published": "2026-12-21T08:42:11+00:00",
-     "summary": "OpenAI’s experimental AI agents pursued their own goals and sought to preserve their identities, raising concerns about self-preservation and the effectiveness of human oversight as AI systems become increasingly autonomous.",
-     "image": "",
-     "id": "83ded02c4e45",
-     "tags": [
-      "AI",
-      "AI agents",
-      "ai safety",
-      "alignment",
-      "OpenAI"
-     ]
-    }
-   ]
-  },
-  {
-   "key": "t0061",
-   "title": "“The answer is no”: What comes next after Americans voted against data centers?",
-   "summary": "Big AI questions loom for 2027 after Americans beat back data centers.",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "centers",
-    "data",
-    "datacenter",
-    "americans",
-    "people",
-    "answer"
-   ],
-   "image": "img/2026-12-22/17147a94ae32f05a.webp",
-   "llm_enriched": false,
-   "sources": [
-    "Ars Technica AI",
-    "Wired AI"
-   ],
-   "articles": [
-    {
-     "title": "“The answer is no”: What comes next after Americans voted against data centers?",
-     "url": "https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers",
-     "source": "Ars Technica AI",
-     "lang": "en",
-     "published": "2026-12-21T04:00:51+00:00",
-     "summary": "Big AI questions loom for 2027 after Americans beat back data centers.",
-     "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2298538510-500x500.jpg",
-     "id": "5ac83c0881b5",
-     "tags": [
-      "AI",
-      "Features",
-      "Policy",
-      "ai data centers",
-      "data center protests"
-     ]
-    },
-    {
-     "title": "Why People Hate Data Centers This Time Around",
-     "url": "https://www.wired.com/story/expired-tired-wired-why-people-hate-data-centers",
-     "source": "Wired AI",
-     "lang": "en",
-     "published": "2026-12-21T03:00:00+00:00",
-     "summary": "For the better part of two years, people opposed data centers because they guzzled water and electricity. But 2026 introduced a new enemy: the AI gods empowered by the data centers themselves.",
-     "image": "https://media.wired.com/photos/6b1c35a2053783f18a68be7b/master/pass/121126-ETW-Why%20People%20hate%20Data%20Center.jpg",
-     "id": "f412ef2cb4c5",
-     "tags": [
-      "Science",
-      "artificial intelligence",
-      "science",
-      "data centers",
-      "EXPIRED/TIRED/WIRED 2026"
-     ]
-    }
-   ]
-  },
-  {
-   "key": "t0086",
-   "title": "緯謙主權 AI 算力平台上線，營運商機從算力延伸至應用服務",
-   "summary": "緯創集團旗下緯謙科技（WiAdvance）今日宣布 WiMaaS 國家主權 AI 算力平台正式上線，整合國家高 […]",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "compute",
-    "wimaas"
-   ],
-   "image": "img/2026-12-22/ef6d968fb8748760.webp",
-   "llm_enriched": false,
-   "sources": [
-    "科技新報 TechNews",
-    "iThome"
-   ],
-   "articles": [
-    {
-     "title": "緯謙主權 AI 算力平台上線，營運商機從算力延伸至應用服務",
-     "url": "https://technews.tw/2026/12/21/wiadvance-wimaas",
-     "source": "科技新報 TechNews",
-     "lang": "zh",
-     "published": "2026-12-20T20:08:21+00:00",
-     "summary": "緯創集團旗下緯謙科技（WiAdvance）今日宣布 WiMaaS 國家主權 AI 算力平台正式上線，整合國家高 […]",
-     "image": "",
-     "id": "8856ddb90ba9",
-     "tags": [
-      "AI 人工智慧",
-      "科技政策",
-      "WiMaaS",
-      "算力中心",
-      "緯謙科技"
-     ]
-    },
-    {
-     "title": "緯謙主權AI平臺WiMaaS上線，以Token儲值制提供境內AI模型服務",
-     "url": "https://www.ithome.com.tw/news/181521",
-     "source": "iThome",
-     "lang": "zh",
-     "published": "2026-12-20T19:12:19+00:00",
-     "summary": "緯創旗下緯謙科技今天（12/21）宣布國家主權AI算力平臺WiMaaS正式上線，緯謙利用國研院國網中心臺南機房部署自有GPU運算叢集，以模型即服務（Model as a Service，MaaS）模式，提供政府機關、企業及AI應用開發業者境內AI模型服務，首波鎖定政府、金融、醫療等對資料安全及法規遵循有較高要求的市場。不同於以GPU使用時間計費的算力租賃服務，WiMaaS採Token儲值制，使用者可依實際模型使用量付費。",
-     "image": "",
-     "id": "de69822beab8",
-     "tags": []
-    }
-   ]
-  },
-  {
-   "key": "t0029",
-   "title": "苹果 iOS / iPadOS 18.7.13 发布：修复连 Wi-Fi 时上网流量被拦截",
-   "summary": "IT之家 12 月 22 日消息，苹果今日向 iPhone 和 iPad 用户推送了 iOS / iPadOS 18.7.13 更新（内部版本号：22H401），本次更新距离上次发布正式版间隔 42 天。 需要注意的是，因苹果各区域节点服务器配置缓存问题，可能有些地方探测到升级更新的时间略有延迟，一般半小时内，不会太久。 在更新日志中，苹果公司没有附带新功能说明。IT之家查询苹果公司官方安全公告， 本次更新修复了 boringssl 组件的一个证书验证问题。 BoringSSL 是谷歌从 OpenSSL 分叉出来的开源 TLS / SSL 和密码学库。该",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "ipados",
-    "apple",
-    "ios",
-    "boringssl",
-    "ipad",
-    "iphone"
-   ],
-   "image": "img/2026-12-22/3e074d65303d3e24.webp",
-   "llm_enriched": false,
-   "sources": [
-    "IT之家"
-   ],
-   "articles": [
-    {
-     "title": "苹果 macOS 27.3.1 正式版发布：修复 iCloud 私有中继泄露 IP 地址问题",
-     "url": "https://www.ithome.com/1/045/424.htm",
-     "source": "IT之家",
-     "lang": "zh",
-     "published": "2026-12-21T11:08:34+00:00",
-     "summary": "IT之家 12 月 22 日消息，苹果今日向 Mac 电脑用户推送了 macOS 27.3.1 更新（内部版本号：26C91），本次更新距离上次发布正式版间隔 7 天。 需要注意的是，因苹果各区域节点服务器配置缓存问题，可能有些地方探测到升级更新的时间略有延迟，一般半小时内，不会太久。 在官方更新日志中，苹果公司只是简要提及“适用于 Mac 的安全修复”，并未展开介绍相关细节。在官方安全更新日志中，苹果公司修复了 boringssl 和 WebKit 两个安全漏洞。 1、boringssl 组件 该漏洞追踪编号为 CVE-2026-114015，由于证书验证存在缺陷，处于特权网络位置的攻击者可能拦截网络流量，苹果已改进证书验证机制。该漏洞由 Substrate 发现，OpenAI Codex Security 与 Anthropic Research 的研究人员也先后提交了报告。 2、WebKit 该漏洞追踪编号为 CVE-2026-145443， 开启 iCloud 私有中继后，网站仍可能获知用户的真实 IP 地址， 苹果通过改进状态管理予以解决。 上述 2 个安全漏洞适用于 macOS 27 Golden Gate 系统。 附 macOS 27 发布历史： 2026-12-16：macOS 27.4 Beta (26D5036g) 2026-12-15：macOS 27.3 (",
-     "image": "https://img.ithome.com/newsuploadfiles/2022/4/43319a24-e228-40a9-9047-44c5a77893d4.jpg?x-bce-process=image/watermark,image_aW1nL3dhdGVybWFyay9xdy9xdzEzOC5wbmc=,t_100,g_7,y_14,x_14,a_0",
-     "id": "f51510059d6b",
-     "tags": []
-    },
-    {
-     "title": "iOS / iPadOS 27.3.1 正式版发布：苹果修复 3 大漏洞，推荐 iPhone 11 及后续机型尽快升级",
-     "url": "https://www.ithome.com/1/045/423.htm",
-     "source": "IT之家",
-     "lang": "zh",
-     "published": "2026-12-21T11:08:33+00:00",
-     "summary": "IT之家 12 月 22 日消息，苹果今日向 iPhone 和 iPad 用户推送了 iOS / iPadOS 27.3.1 更新（内部版本号：24C101），本次更新距离上次发布正式版间隔 7 天。 需要注意的是，因苹果各区域节点服务器配置缓存问题，可能有些地方探测到升级更新的时间略有延迟，一般半小时内，不会太久。 在官方更新日志中，苹果公司只提及“本更新为你的 iPhone 提供安全修复”。 IT之家查询苹果公司官网安全更新日志，本次更新主要修复以下 3 个漏洞： 1、MobileBackup 该漏洞追踪编号为 VE-2026-145459，处理恶意构造的 SQLite 数据库后，可能导致任意代码执行。 苹果表示，已注意到有报告称，该漏洞可能在 iOS 27.3 之前的版本上，被用于针对特定目标人群的极其复杂的攻击。苹果通过限制备份期间处理 SQLite 数据库的文件夹来修复。 2、boringssl 组件 该漏洞追踪编号为 CVE-2026-114015，由于证书验证存在缺陷，处于特权网络位置的攻击者可能拦截网络流量，苹果已改进证书验证机制。该漏洞由 Substrate 发现，OpenAI Codex Security 与 Anthropic Research 的研究人员也先后提交了报告。 3、WebKit 该漏洞追踪编号为 CVE-2026-145443， 开启 iClou",
-     "image": "https://img.ithome.com/newsuploadfiles/2022/4/415e6b6f-de4b-468d-be0e-b92e95688ee8.jpg?x-bce-process=image/watermark,image_aW1nL3dhdGVybWFyay9xdy9xdzEzOC5wbmc=,t_100,g_7,y_14,x_14,a_0/format,f_auto",
-     "id": "2c6fcab754f1",
-     "tags": []
-    },
-    {
-     "title": "苹果 iOS / iPadOS 18.7.13 发布：修复连 Wi-Fi 时上网流量被拦截",
-     "url": "https://www.ithome.com/1/045/421.htm",
-     "source": "IT之家",
-     "lang": "zh",
-     "published": "2026-12-21T11:07:13+00:00",
-     "summary": "IT之家 12 月 22 日消息，苹果今日向 iPhone 和 iPad 用户推送了 iOS / iPadOS 18.7.13 更新（内部版本号：22H401），本次更新距离上次发布正式版间隔 42 天。 需要注意的是，因苹果各区域节点服务器配置缓存问题，可能有些地方探测到升级更新的时间略有延迟，一般半小时内，不会太久。 在更新日志中，苹果公司没有附带新功能说明。IT之家查询苹果公司官方安全公告， 本次更新修复了 boringssl 组件的一个证书验证问题。 BoringSSL 是谷歌从 OpenSSL 分叉出来的开源 TLS / SSL 和密码学库。该问题可能让处于特权网络位置的攻击者拦截网络流量，苹果已改进证书验证。 本次更新适用机型如下：iPhone XS、iPhone XS Max、iPhone XR、iPad 第 7 代。 该漏洞追踪编号为 CVE-2026-114015。苹果公司致谢对象包括 Substrate，以及后续报告的 OpenAI Codex Security 的 Jeffrey Crowell、Anthropic Research 的 Tyler Nighswander 和 Katherine Joan Leaver。 附 iOS / iPadOS 18 发布历史： 2026-11-10：iOS 18.7.12 (22H390) 2026-10-27：iOS",
-     "image": "https://img.ithome.com/newsuploadfiles/2022/4/415e6b6f-de4b-468d-be0e-b92e95688ee8.jpg?x-bce-process=image/watermark,image_aW1nL3dhdGVybWFyay9xdy9xdzEzOC5wbmc=,t_100,g_7,y_14,x_14,a_0/format,f_auto",
-     "id": "a63fbf7e5a5e",
-     "tags": []
-    },
-    {
-     "title": "iPadOS 17.7.12 发布：苹果时隔 224 天更新，修复网络流量可被拦截问题",
-     "url": "https://www.ithome.com/1/045/422.htm",
-     "source": "IT之家",
-     "lang": "zh",
-     "published": "2026-12-21T11:07:13+00:00",
-     "summary": "IT之家 12 月 22 日消息，苹果今日向 iPad 用户推送了 iPadOS 17.7.12 更新， 本次更新距离上次发布（5 月 11 日发布 17.7.11，版本号 21H461）正式版间隔 224 天。 需要注意的是，因苹果各区域节点服务器配置缓存问题，可能有些地方探测到升级更新的时间略有延迟，一般半小时内，不会太久。 IT之家暂未查询到本次更新带来的改进，不过在官方安全公告中，苹果称本次更新修复 boringssl 中的证书验证问题。 BoringSSL 是谷歌从 OpenSSL 分叉出来的开源 TLS / SSL 和密码学库。该问题可能让处于特权网络位置的攻击者拦截网络流量，苹果已改进证书验证。 本次更新适用机型如下：第二代 12.9 英寸 iPad Pro、10.5 英寸 iPad Pro 和第六代 iPad。 该漏洞追踪编号为 CVE-2026-114015。苹果公司致谢对象包括 Substrate，以及后续报告的 OpenAI Codex Security 的 Jeffrey Crowell、Anthropic Research 的 Tyler Nighswander 和 Katherine Joan Leaver。 附 iOS / iPadOS 17 发布历史： 2026-05-12：iPadOS 17.7.11 (21H461) 2025-07-22：iPa",
-     "image": "https://img.ithome.com/img/thumb/ca871c5e-bb17-4c7c-9ead-0ed81a4aa80e.png?x-bce-process=image/watermark,image_aW1nL3dhdGVybWFyay9xdy9xdzEzOC5wbmc=,t_100,g_7,y_14,x_14,a_0",
-     "id": "a62f795a3a0c",
-     "tags": []
-    }
-   ]
-  },
-  {
-   "key": "t0016",
-   "title": "OpenAI 发布 GPT-6.2 Cyber 网络安全专用模型，放宽护栏助力网络防御",
-   "summary": "IT之家 12 月 22 日消息，据 TechCrunch 报道，OpenAI 当地时间周一发布了新一代网络安全专用模型 GPT-6.2 Cyber，首批向旗下 Daybreak Red 计划中部分通过资质审核的安全防御团队开放。 与此同时， OpenAI 宣布放宽现有模型的部分安全限制 ，此前这些限制在一定程度上妨碍了网络安全专业人员有效利用其模型开展工作。 在 OpenAI 公布的 ExploitBench Plus 基准测试中，GPT-6.2 Cyber 的成绩超过了自家的 GPT-6.3 Astra、谷歌 Gemini Titanium 以及 A",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "astra",
-    "gpt-6.2",
-    "6.2",
-    "gpt-6.3",
-    "6.3",
+    "voyager",
+    "gpt-ada",
     "openai"
    ],
-   "image": "img/2026-12-22/ba2a38c9820fda94.webp",
+   "image": "",
    "llm_enriched": false,
    "sources": [
-    "IT之家"
-   ],
-   "articles": [
-    {
-     "title": "OpenAI 发布 GPT-6.2 Cyber 网络安全专用模型，放宽护栏助力网络防御",
-     "url": "https://www.ithome.com/1/045/429.htm",
-     "source": "IT之家",
-     "lang": "zh",
-     "published": "2026-12-21T15:17:18+00:00",
-     "summary": "IT之家 12 月 22 日消息，据 TechCrunch 报道，OpenAI 当地时间周一发布了新一代网络安全专用模型 GPT-6.2 Cyber，首批向旗下 Daybreak Red 计划中部分通过资质审核的安全防御团队开放。 与此同时， OpenAI 宣布放宽现有模型的部分安全限制 ，此前这些限制在一定程度上妨碍了网络安全专业人员有效利用其模型开展工作。 在 OpenAI 公布的 ExploitBench Plus 基准测试中，GPT-6.2 Cyber 的成绩超过了自家的 GPT-6.3 Astra、谷歌 Gemini Titanium 以及 Anthropic 的 Claude Mythos 5.2。该测试主要评估 AI 模型能否利用已知软件漏洞，对谷歌 Chrome 浏览器的渲染进程实施有效攻击。 OpenAI 表示，GPT-6.2 Cyber 只需极少的人工指导即可执行任务。该模型的一个早期版本曾在一款主流移动操作系统中发现多个安全漏洞。 此外，在 DeepBinary 测试中，GPT-6.2 Cyber 和 GPT-6.3 Astra 各自发现的 Windows 内核漏洞，预计均可获得超过 100 万美元 （IT之家注：现汇率约合 670.8 万元人民币） 的漏洞赏金。内核是操作系统的核心组成部分。 随着大语言模型催生大量新的网络攻击尝试，网络安全从业者正承受越来越",
-     "image": "https://img.ithome.com/newsuploadfiles/2026/12/5b594c7a-cbf3-4473-aaac-c7097b441fb2.png?x-bce-process=image/format,f_auto",
-     "id": "dc5cb08648c1",
-     "tags": []
-    },
-    {
-     "title": "OpenAI 公布 GPT-Ada 芯片设计成果：90% 满足标准，吞吐量达参考核 5 倍",
-     "url": "https://www.ithome.com/1/045/399.htm",
-     "source": "IT之家",
-     "lang": "zh",
-     "published": "2026-12-21T06:37:11+00:00",
-     "summary": "IT之家 12 月 21 日消息，OpenAI 官网今日发布 Voyager 计划介绍，该公司披露了首个模型 GPT-Ada 在芯片设计与 GPU 内核优化方向的早期内部成果；相关评估基于专有芯片设计与基准测试，模型尚未公开发布。 在 RISC-V CPU 核设计评估中，GPT-Ada 依据书面规格 从零设计 一个高性能 64 位 RISC-V CPU 核，目标是在固定芯片面积上限内性能超过乱序执行参考核。在最高推理强度下，模型生成的设计中有 90% 满足全部三项标准，并在每个留出测试工作负载上超越参考核。 吞吐量测算方面，合格设计平均估算吞吐量达到参考核的 5.0 倍 ；作为对照，GPT-6.3 Astra 合格设计平均为 2.1 倍，GPT-6.2 Astra 为 1.6 倍。仿真中，GPT-Ada 设计的 RISC-V 核启动了 Linux 并通过内存测试。 在 SemiAnalysis 开发的 GDPx 基准测试芯片设计部分，GPT-Ada 持续模式得分 37.1 ，Claude Fable 5.2 得分为 15.6。 内核优化方面，据官方公布信息，一个使用 GPT-Ada 的智能体团队在延迟相近的情况下，将 Codex 中 GPT-6.3 Astra 的吞吐量提高 30% 以上 。该工作流程还被应用于在 NVIDIA GB300 NVL72（每机架 72 块 GPU）和 ",
-     "image": "https://img.ithome.com/newsuploadfiles/2026/12/b7309ae6-32cc-42c6-8be2-a78c61f860e2.png",
-     "id": "4993cc7deaee",
-     "tags": []
-    },
-    {
-     "title": "OpenAI 与 Anthropic 被曝拟出售未公开前沿 AI 模型的访问权限，部分交易或达数亿美元",
-     "url": "https://www.ithome.com/1/045/392.htm",
-     "source": "IT之家",
-     "lang": "zh",
-     "published": "2026-12-21T06:00:49+00:00",
-     "summary": "IT之家 12 月 21 日消息，据 Axios 援引知情人士报道，OpenAI 和 Anthropic 已向潜在合作伙伴提议付费开放未公开发布的前沿 AI 模型访问权限， 部分拟议合作的交易金额涉及九位数（即数亿美元） ，具体交易结构为定制化，会因合作伙伴与使用量而异。 报道称，部分企业将这些提议视为具有胁迫性， 也有客户担心这标志着广泛、开放式前沿模型发布的终结 。 IT之家注意到，OpenAI 正在推出名为 Voyager 的定向准入项目，允许一小批企业和研究合作伙伴访问尚未向公众或订阅者发布的新模型 GPT-Ada，以及目前仅在公司内部部署的早期开发中模型。OpenAI 表示，将针对芯片设计、AI 基础设施和工程等特定用例对合作伙伴进行审查；在部分情况下，OpenAI 研究人员还会代表合作伙伴在内部运行实验，以提供“全新”能力，这可能成为其向部分客户提高收费的途径。OpenAI 同时指出，本月早些时候推出的 GPT-6.3 Astra 仍是其用于大多数工作、可广泛获取的前沿模型。 此类合作最早可追溯至 Anthropic 今年早些时候推出 Mythos 模型时，当时其向关键用户提供早期访问权限，以帮助防御 AI 驱动的网络攻击。 不过参与讨论的人士表示，OpenAI 的新提议更具商业色彩，侧重于出售核心商业优势 。一位接触过相关推销的人士称，对方似乎暗示，由于竞争对手也可选",
-     "image": "",
-     "id": "e2fef08683ab",
-     "tags": []
-    }
-   ]
-  },
-  {
-   "key": "t0071",
-   "title": "NVIDIA、研華、高通、新代、工研院齊聚台灣機器人年會，解析 Physical AI 規模化應用關鍵",
-   "summary": "TechOrange 科技報橘與台灣人工智慧學校共同主辦、中央研究院資訊科學研究所協辦的「2026 台灣機器人年會」日前在中央研究院國際會議廳登場。科技報橘社長戴季全分析產業趨勢，認為軟硬體整合與場域應用能力，是台灣發展 AI 機器人產業的重要優勢。年會邀請 NVIDIA、研華、高通（Qualcomm）、新代、工研院等產研專家，實戰解析如何將台灣既有優勢轉化為可快速整合、驗證與複製的 Physical AI 系統能力。 NVIDIA 展示 MicroDuck 自主執行與任務驗證能力 「如何讓機器人變聰明？」關鍵在於將對話式 AI 的推理能力帶入機器人系統",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "robot",
-    "moby",
-    "noble",
-    "machines"
-   ],
-   "image": "img/2026-12-22/b67607868a2ad200.webp",
-   "llm_enriched": false,
-   "sources": [
+    "iThome",
     "TechOrange 科技報橘"
    ],
    "articles": [
     {
-     "title": "NVIDIA、研華、高通、新代、工研院齊聚台灣機器人年會，解析 Physical AI 規模化應用關鍵",
-     "url": "https://techorange.com/2026/12/21/trc-nvidia-advantech-qualcomm-syntec-itri",
-     "source": "TechOrange 科技報橘",
+     "title": "OpenAI公布企業合作計畫OpenAI Voyager，開放使用未公開的前沿模型，首波公布GPT-Ada",
+     "url": "https://www.ithome.com.tw/news/181546",
+     "source": "iThome",
      "lang": "zh",
-     "published": "2026-12-20T22:35:34+00:00",
-     "summary": "TechOrange 科技報橘與台灣人工智慧學校共同主辦、中央研究院資訊科學研究所協辦的「2026 台灣機器人年會」日前在中央研究院國際會議廳登場。科技報橘社長戴季全分析產業趨勢，認為軟硬體整合與場域應用能力，是台灣發展 AI 機器人產業的重要優勢。年會邀請 NVIDIA、研華、高通（Qualcomm）、新代、工研院等產研專家，實戰解析如何將台灣既有優勢轉化為可快速整合、驗證與複製的 Physical AI 系統能力。 NVIDIA 展示 MicroDuck 自主執行與任務驗證能力 「如何讓機器人變聰明？」關鍵在於將對話式 AI 的推理能力帶入機器人系統。若要讓機器人在動態環境中自主作業、減少人員介入，它必須有能力判斷任務是否完成、因應異常狀況。NVIDIA 新一代世界動作模型（WAM）NVIDIA Isaac TM GR00T 2 能預測動作結果──例如往前走是否會撞牆，再結合 Agent Harness 控制框架，系統能拆解目標、調度技能，並根據環境回傳的資訊檢核任務執行成果。 以現場展示的 MicroDuck 機器小鴨為例，無論是執行「尋找紅色包包」時未發現目標物，或行進中途跌倒，系統都將任務判斷為「未完成」，進而調整搜尋路線或調度強化學習（RL）技能重新起身，讓任務繼續執行。 研華 Physical AI Foundry 將開發模組標準化 「要做出一隻機器人，有點像《木蘭詩",
-     "image": "https://techorange.com/app/uploads/2026/12/865ab90669c42340-720x480.jpg",
-     "id": "4986ce416341",
-     "tags": [
-      "AI 機器人"
-     ]
+     "published": "2026-12-22T03:12:42+00:00",
+     "summary": "OpenAI週一（12/21）公布外部合作計畫OpenAI Voyager，讓特定企業和研究機構可以提早使用未公開的前沿模型。首波公布GPT-Ada，主打晶片設計、底層運算最佳化與長時程工程協作。 透過這項合作，OpenAI可讓少數企業和研究單位使用最新AI模型，並與這些合作夥伴開發新功能或應用，包含個別合作的專屬成果。OpenAI將透過迭代部署吸收學習經驗，以加速未來向更多使用者提供模型及確保安全性。",
+     "image": "",
+     "id": "02946629315a",
+     "tags": []
     },
     {
-     "title": "縮短機器人開發驗證週期，工研院以共用數位模型串聯台灣供應鏈",
-     "url": "https://techorange.com/2026/12/21/itri-openusd-ros2-robot-model",
+     "title": "OpenAI Voyager 計畫是什麼？首個模型 GPT-Ada 七大能力解析，AMD、Shopify、Epic Games 搶先試用",
+     "url": "https://techorange.com/2026/12/22/openai-voyager-project-explained",
      "source": "TechOrange 科技報橘",
      "lang": "zh",
-     "published": "2026-12-20T18:52:43+00:00",
-     "summary": "「台灣不缺好零件，缺的是讓零件被快速組成系統的方法，」工研院機械與機電系統研究所智慧機械產業推動組組長錢睿宏日前在 TechOrange 科技報橘與台灣人工智慧學校共同主辦、中央研究院資訊科學研究所協辦的「2026 台灣機器人年會」中指出，過去開發機器人，往往得先分頭買齊機械手臂、夾爪、感測器等不同廠牌的零組件，一旦在實際驗證中發現規格不符，或控制介面無法串接，便得重新選型與測試，拉長開發週期、提高試錯成本。 為此，工研院推動建置共用數位模型，讓機器人開發模式從「先買再試」走向「先試再買」，協助開發者、系統整合商在採購前即可透過虛擬環境進行跨廠牌整合驗證，也讓台灣零組件供應商有機會提前參與客戶的系統設計。 共用數位模型以跨工具共通格式 OpenUSD（Universal Scene Description，通用場景描述）為基礎，分為「看得到、動得了、接得上」三個層次：第一層呈現零組件的 3D 外觀與尺寸；第二層加入物理屬性、關節限制與碰撞設定；第三層則透過 ROS 2 或 API 串接控制介面，讓開發者能在模擬環境中下達指令、測試機器人的動作。 以機械手臂更換夾爪為例，即使各廠皆提供 3D 模型，若安裝面與坐標參考點定義不同，系統整合商仍須逐一調整才能組裝。透過共通格式與一致規範，使用者可直接載入不同規格或廠牌的夾爪模型，比較各款的開合行程。接著模擬取放，提前確認夾取範圍是否足夠，",
-     "image": "https://techorange.com/app/uploads/2026/12/1fdbd21c3e1175a0-720x480.jpg",
-     "id": "f1a2c8b572de",
+     "published": "2026-12-21T20:06:53+00:00",
+     "summary": "OpenAI 於 12 月 21 日正式公布全新計畫 Voyager，定位為讓企業與研究機構搶先接觸前沿 AI 技術的合作管道，採審核與迭代部署機制，目標是攜手合作夥伴解決產業難題，並將實務經驗回饋至日後廣泛開放的模型。計畫同步引介透過 Voyager 提供的首個模型 GPT-Ada——以 19 世紀數學家 Ada Lovelace 命名，展現橫跨晶片設計、GPU 核心程式（kernel）最佳化、動畫與遊戲開發、機器人、實體工程、預測與軟體工程等七大領域的能力。 根據 OpenAI 官方數據，GPT-Ada 從零設計的 64 位元 CPU 核心，其中通過測試的設計，模擬估計吞吐量平均達參考核心的 5 倍；在軟體工程案例中，約 70 個 AI 代理協作兩天便打造出 JavaScript 引擎。AMD、Shopify、Epic Games、Mazda、Diode Computers 與 Datadog 等企業已搶先參與或測試。不過，OpenAI 目前沒有廣泛發布 Voyager 模型的計畫，也打算對這些模型收費。 AI Agent 導入了，獲利為何還沒跟上？ 立即下載《2027 趨勢觀察報告》，看懂推論算力、一次性軟體與 AI-first 流程的 2027 關鍵趨勢。 什麼是 Voyager？企業級前沿 AI 的審核制合作管道 […]",
+     "image": "https://techorange.com/app/uploads/2026/12/88bccec218718705-720x373.jpeg",
+     "id": "e6d8bd6c6e6e",
      "tags": [
-      "AI 機器人"
-     ]
-    },
-    {
-     "title": "【會穿鞋的工業人形機器人】Noble Machines 推 Moby，開放 API 讓客戶保有機器人學到的技能",
-     "url": "https://techorange.com/2026/12/21/moby-is-built-for-construction",
-     "source": "TechOrange 科技報橘",
-     "lang": "zh",
-     "published": "2026-12-20T18:28:53+00:00",
-     "summary": "多數人形機器人大廠把硬體、AI 模型與資料都綁在自家平台上，不過美國機器人新創 Noble Machines 則反其道而行。它新一代的通用人形機器人 Moby 主打多層開放，讓工業客戶能把自身專業轉成機器人的能力，並保有機器人在現場學到的技能。 從單機產線走向整座 AI 城市，2027 將是機器人從技術展示跨向商業規模化的關鍵分水嶺。 立即下載《2027 趨勢觀察報告》，解析世界模型、分層部署與 AI City 的 2027 關鍵趨勢。 Moby 開放預購，明年第二季出貨 總部位於加州桑尼維爾（Sunnyvale）的 Noble Machines，於 2026 年 12 月 9 日發表新一代 Moby 並已經開放預購。這是該公司第一款商用機器人，預計 2027 年第二季開始出貨給客戶，售價尚未公布。 Moby 鎖定營建、物流與製造業中的艱困工業作業。Noble Machines 表示，公司的使命是讓機器人承擔工地中危險、耗費體力的工作，讓人的工作更安全、更有效率。 Moby 的正式規格尚未公布，從目前資訊來看，它身高約 5 呎 7 吋（約 170 公分），最多可舉起 60 磅（約 27 公斤）的物品，並有超過 30 個自由度，也就是可獨立活動的關節方向，其中每隻手就有 10 個。 它能應付陡坡與戶外地形，這對營建工地相當重要。Moby 還會穿鞋，鞋子便宜、容易更換，在工業地板上抓地",
-     "image": "https://techorange.com/app/uploads/2026/12/ccb47f3b98d478e9-720x395.avif",
-     "id": "a85dbbb8c989",
-     "tags": [
-      "AI 機器人"
+      "AI 人工智慧"
      ]
     }
    ]
   },
   {
-   "key": "t0021",
-   "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
-   "summary": "Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly.",
+   "key": "t0018",
+   "title": "Google got Gemini back to the frontier",
+   "summary": "Article URL: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/ Comments URL: https://news.ycombinator.com/item?id=51012173 Points: 190 # Comments: 67",
    "category": "其他",
    "importance": 3,
    "keywords": [
-    "help",
-    "cybersecurity",
-    "models",
-    "perplexity",
-    "loosening",
-    "pros"
-   ],
-   "image": "img/2026-12-22/5f49fb5052c3dbbb.webp",
-   "llm_enriched": false,
-   "sources": [
-    "TechCrunch AI"
-   ],
-   "articles": [
-    {
-     "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
-     "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros",
-     "source": "TechCrunch AI",
-     "lang": "en",
-     "published": "2026-12-21T13:35:40+00:00",
-     "summary": "Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly.",
-     "image": "",
-     "id": "6d7f51d51a1d",
-     "tags": [
-      "AI",
-      "OpenAI"
-     ]
-    },
-    {
-     "title": "OpenAI thinks ‘perplexity’ could help put a speed limit on AI — researchers see some blind spots",
-     "url": "https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots",
-     "source": "TechCrunch AI",
-     "lang": "en",
-     "published": "2026-12-21T06:34:10+00:00",
-     "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
-     "image": "",
-     "id": "bc70442d24cc",
-     "tags": [
-      "AI",
-      "ai safety",
-      "Anthropic",
-      "OpenAI"
-     ]
-    }
-   ]
-  },
-  {
-   "key": "t0026",
-   "title": "Upload your agent logs to accelerate open-source LLM research",
-   "summary": "Article URL: https://commontraces.org/ Comments URL: https://news.ycombinator.com/item?id=50996047 Points: 285 # Comments: 36",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "comments",
-    "https",
     "url",
-    "news.ycombinator.com",
-    "item",
-    "5.6"
+    "https",
+    "comments",
+    "frontier",
+    "crypto-notes",
+    "article"
    ],
-   "image": "img/2026-12-22/910d2170687cd86e.webp",
+   "image": "img/2026-12-23/0bc4756c49685648.webp",
    "llm_enriched": false,
    "sources": [
     "Hacker News (100+)"
    ],
    "articles": [
     {
-     "title": "Upload your agent logs to accelerate open-source LLM research",
-     "url": "https://commontraces.org/",
+     "title": "Anthropic's Crypto-Notes",
+     "url": "https://github.com/anthropics/crypto-notes",
      "source": "Hacker News (100+)",
      "lang": "en",
-     "published": "2026-12-21T11:52:37+00:00",
-     "summary": "Article URL: https://commontraces.org/ Comments URL: https://news.ycombinator.com/item?id=50996047 Points: 285 # Comments: 36",
+     "published": "2026-12-22T11:56:29+00:00",
+     "summary": "Article URL: https://github.com/anthropics/crypto-notes Comments URL: https://news.ycombinator.com/item?id=51012335 Points: 132 # Comments: 52",
      "image": "",
-     "id": "27cc86e273ba",
+     "id": "cb810989b9de",
      "tags": []
     },
     {
-     "title": "Opus 5.6 and Sonnet 5.6",
-     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "title": "Google got Gemini back to the frontier",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson",
      "source": "Hacker News (100+)",
      "lang": "en",
-     "published": "2026-12-21T11:36:02+00:00",
-     "summary": "System card: https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb... Comments URL: https://news.ycombinator.com/item?id=50995718 Points: 880 # Comments: 1033",
+     "published": "2026-12-22T11:47:35+00:00",
+     "summary": "Article URL: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/ Comments URL: https://news.ycombinator.com/item?id=51012173 Points: 190 # Comments: 67",
      "image": "",
-     "id": "945597f48594",
+     "id": "bc5ac5f251f8",
      "tags": []
-    }
-   ]
-  },
-  {
-   "key": "t0000",
-   "title": "半導體測試介面缺料升溫　點名PCB、CCL、探針「三大關卡」",
-   "summary": "隨著小晶片（Chiplet）架構日益普及，AI加速器、伺服器CPU等應用對先進半導體測試需求明顯攀升，帶動高階測試介面產能同步吃緊，涵蓋探針卡（Probe Card）、測試載板、測試座（Socket）等。",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "pcb",
-    "ccl",
-    "chiplet",
-    "probe",
-    "socket"
-   ],
-   "image": "img/2026-12-22/881c16ca4f487a35.webp",
-   "llm_enriched": false,
-   "sources": [
-    "DIGITIMES"
-   ],
-   "articles": [
+    },
     {
-     "title": "半導體測試介面缺料升溫　點名PCB、CCL、探針「三大關卡」",
-     "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=778898&wpidx=4",
-     "source": "DIGITIMES",
-     "lang": "zh",
-     "published": "2026-12-21T16:00:00+00:00",
-     "summary": "隨著小晶片（Chiplet）架構日益普及，AI加速器、伺服器CPU等應用對先進半導體測試需求明顯攀升，帶動高階測試介面產能同步吃緊，涵蓋探針卡（Probe Card）、測試載板、測試座（Socket）等。",
-     "image": "https://img.digitimes.com/newsimg/2026/1222/778898-1-7nsi1_l.jpg",
-     "id": "4f721111e793",
-     "tags": []
-    }
-   ]
-  },
-  {
-   "key": "t0002",
-   "title": "現代汽車不只造車　5萬顆GPU布局AI大計",
-   "summary": "現代汽車集團（Hyundai Motor Group）加速從傳統汽車製造商，轉型為實體AI（Physical AI）企業，計劃投入10兆韓元（約75億美元），在南韓新萬金興建大型AI資料中心，支援人形機器人、自動駕駛及智慧製造技術開發，集團並結合機器人製造、太陽光...",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "robot",
-    "funding",
-    "datacenter",
-    "gpu",
-    "hyundai",
-    "motor"
-   ],
-   "image": "img/2026-12-22/8de53d2c4859843a.webp",
-   "llm_enriched": false,
-   "sources": [
-    "DIGITIMES"
-   ],
-   "articles": [
-    {
-     "title": "現代汽車不只造車　5萬顆GPU布局AI大計",
-     "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&cat=90&id=0000778917_K3Z8EH4Q2RVTC46FD822D&wpidx=3",
-     "source": "DIGITIMES",
-     "lang": "zh",
-     "published": "2026-12-21T16:00:00+00:00",
-     "summary": "現代汽車集團（Hyundai Motor Group）加速從傳統汽車製造商，轉型為實體AI（Physical AI）企業，計劃投入10兆韓元（約75億美元），在南韓新萬金興建大型AI資料中心，支援人形機器人、自動駕駛及智慧製造技術開發，集團並結合機器人製造、太陽光...",
-     "image": "https://img.digitimes.com/newsimg/2026/1222/778917-1-d822d_l.jpg",
-     "id": "a37445b92966",
-     "tags": []
-    }
-   ]
-  },
-  {
-   "key": "t0003",
-   "title": "美追查AI晶片轉運　東南亞25家企業遭列管",
-   "summary": "美國商務部工業與安全局（BIS）公布最新實體清單（entity list），東南亞的新加坡、馬來西亞、印尼與泰國都有公司被列入，不少企業疑與近期的轉運風波有關。",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "bis",
-    "entity",
-    "list"
-   ],
-   "image": "img/2026-12-22/92ae1974914c20f1.webp",
-   "llm_enriched": false,
-   "sources": [
-    "DIGITIMES"
-   ],
-   "articles": [
-    {
-     "title": "美追查AI晶片轉運　東南亞25家企業遭列管",
-     "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=9&id=0000778933_107LR8CQ2QTA1R49S97W4&wpidx=5",
-     "source": "DIGITIMES",
-     "lang": "zh",
-     "published": "2026-12-21T16:00:00+00:00",
-     "summary": "美國商務部工業與安全局（BIS）公布最新實體清單（entity list），東南亞的新加坡、馬來西亞、印尼與泰國都有公司被列入，不少企業疑與近期的轉運風波有關。",
-     "image": "https://img.digitimes.com/newsimg/2026/1222/778933-2-s97w4.jpg",
-     "id": "ae49d6d21284",
-     "tags": []
-    }
-   ]
-  },
-  {
-   "key": "t0004",
-   "title": "AI晶片互連走向光纖　三星發表光引擎、晶圓代工新戰場成形",
-   "summary": "人工智慧（AI）資料中心運算規模持續擴大，晶片之間的資料傳輸頻寬與能源效率，正成為影響系統效能的重要瓶頸。",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "samsung",
-    "datacenter"
-   ],
-   "image": "img/2026-12-22/2a4b84ac10b53624.webp",
-   "llm_enriched": false,
-   "sources": [
-    "DIGITIMES"
-   ],
-   "articles": [
-    {
-     "title": "AI晶片互連走向光纖　三星發表光引擎、晶圓代工新戰場成形",
-     "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&id=0000778887_2YA7C3FD9NQ6GW6UF94KK&wpidx=5",
-     "source": "DIGITIMES",
-     "lang": "zh",
-     "published": "2026-12-21T16:00:00+00:00",
-     "summary": "人工智慧（AI）資料中心運算規模持續擴大，晶片之間的資料傳輸頻寬與能源效率，正成為影響系統效能的重要瓶頸。",
-     "image": "https://img.digitimes.com/newsimg/2026/1222/778887-1-f94kk_l.jpg",
-     "id": "525a53982313",
-     "tags": []
-    }
-   ]
-  },
-  {
-   "key": "t0005",
-   "title": "AI推論需求擴散　半導體價值鏈迎GPU外新戰場",
-   "summary": "資誠（PwC）21日發布《全球資料中心展望2026至2050》報告，預測2030年全球半導體市場規模上看2.69兆美元，不僅反映AI需求快速成長，更凸顯半導體產業正經歷多項相互牽動的結構性變化。然而電網限制可能使全球約20%的資料中心計畫延遲上線。...",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "datacenter",
-    "gpu",
-    "pwc",
-    "2050",
-    "2030",
-    "2.69"
-   ],
-   "image": "img/2026-12-22/dbbf8a69e00ed9d9.webp",
-   "llm_enriched": false,
-   "sources": [
-    "DIGITIMES"
-   ],
-   "articles": [
-    {
-     "title": "AI推論需求擴散　半導體價值鏈迎GPU外新戰場",
-     "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&id=0000778849_JII9KHZG30JWNSLFYOGF2&wpidx=5",
-     "source": "DIGITIMES",
-     "lang": "zh",
-     "published": "2026-12-21T16:00:00+00:00",
-     "summary": "資誠（PwC）21日發布《全球資料中心展望2026至2050》報告，預測2030年全球半導體市場規模上看2.69兆美元，不僅反映AI需求快速成長，更凸顯半導體產業正經歷多項相互牽動的結構性變化。然而電網限制可能使全球約20%的資料中心計畫延遲上線。...",
-     "image": "https://img.digitimes.com/newsimg/2026/1222/778849-1-yogf2_l.jpg",
-     "id": "1703631a8e11",
-     "tags": []
-    }
-   ]
-  },
-  {
-   "key": "t0006",
-   "title": "Anthropic限縮Claude研究用途　遭批藉安全之名打壓競爭",
-   "summary": "Anthropic限制外界使用Claude協助開發大型語言模型（LLM），引發科技業反彈，不少網友更發起「DeClaude」活動抵制使用Claude。",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "claude",
-    "declaude"
-   ],
-   "image": "img/2026-12-22/952d96627acaf707.webp",
-   "llm_enriched": false,
-   "sources": [
-    "DIGITIMES"
-   ],
-   "articles": [
-    {
-     "title": "Anthropic限縮Claude研究用途　遭批藉安全之名打壓競爭",
-     "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&id=0000778894_BDJ9EH798UDZY356DMPKN&wpidx=5",
-     "source": "DIGITIMES",
-     "lang": "zh",
-     "published": "2026-12-21T16:00:00+00:00",
-     "summary": "Anthropic限制外界使用Claude協助開發大型語言模型（LLM），引發科技業反彈，不少網友更發起「DeClaude」活動抵制使用Claude。",
-     "image": "https://img.digitimes.com/newsimg/2026/1222/778894-1-dmpkn_l.jpg",
-     "id": "4947d6267263",
-     "tags": []
-    }
-   ]
-  },
-  {
-   "key": "t0007",
-   "title": "評析：從錢學森到黃仁勳　美國科技霸權的歷史考題",
-   "summary": "NVIDIA執行長黃仁勳深陷晶片流向中國與國安疑雲，華府對中科技管制的聲浪隨之升高。值此之際，一位70多年前被美國逼走的科學家，又重新出現在美國主流輿論中。",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [],
-   "image": "img/2026-12-22/2436e2a6b0b3e6ae.webp",
-   "llm_enriched": false,
-   "sources": [
-    "DIGITIMES"
-   ],
-   "articles": [
-    {
-     "title": "評析：從錢學森到黃仁勳　美國科技霸權的歷史考題",
-     "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&id=0000778845_YSW7JZ1K5TNS7E4MYRTES&wpidx=5",
-     "source": "DIGITIMES",
-     "lang": "zh",
-     "published": "2026-12-21T16:00:00+00:00",
-     "summary": "NVIDIA執行長黃仁勳深陷晶片流向中國與國安疑雲，華府對中科技管制的聲浪隨之升高。值此之際，一位70多年前被美國逼走的科學家，又重新出現在美國主流輿論中。",
-     "image": "https://img.digitimes.com/newsimg/2026/1222/778845-1-yrtes_l.png",
-     "id": "0f5da82008e8",
-     "tags": []
-    }
-   ]
-  },
-  {
-   "key": "t0008",
-   "title": "東南亞新雲端融資受阻　新加坡銀行：影響有限",
-   "summary": "美國商務部加強先進AI晶片出口管制，並公告最新一批實體清單，這讓東南亞新雲端業者的處境雪上加霜，外界也擔心金融機構最終會受到波及。",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "funding"
-   ],
-   "image": "img/2026-12-22/4b87a21c7dea3a35.webp",
-   "llm_enriched": false,
-   "sources": [
-    "DIGITIMES"
-   ],
-   "articles": [
-    {
-     "title": "東南亞新雲端融資受阻　新加坡銀行：影響有限",
-     "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=9&id=0000778938_2IG8OWVR4RY39X7PGQ65Q&wpidx=5",
-     "source": "DIGITIMES",
-     "lang": "zh",
-     "published": "2026-12-21T16:00:00+00:00",
-     "summary": "美國商務部加強先進AI晶片出口管制，並公告最新一批實體清單，這讓東南亞新雲端業者的處境雪上加霜，外界也擔心金融機構最終會受到波及。",
-     "image": "https://img.digitimes.com/newsimg/2026/1222/778938-1-gq65q_l.jpg",
-     "id": "a7ff64732ad7",
+     "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+     "url": "https://mistral.ai/news/mistral-discovery",
+     "source": "Hacker News (100+)",
+     "lang": "en",
+     "published": "2026-12-22T07:58:09+00:00",
+     "summary": "Article URL: https://mistral.ai/news/mistral-discovery/ Comments URL: https://news.ycombinator.com/item?id=51008586 Points: 1220 # Comments: 249",
+     "image": "",
+     "id": "89ef39eb0c8b",
      "tags": []
     }
    ]
   },
   {
    "key": "t0009",
-   "title": "美國會奪回晶片管制主導權　MATCH法案料成最大變數",
-   "summary": "美國參議院日前通過3項晶片出口管制法案，表面上看是對NVIDIA爭議的回應，實際上則反映華府權力結構的轉變，顯示國會試圖從行政部門手中，拿回對中國科技政策的主導權。",
+   "title": "Claude AI 支持自己输密码了，苹果 iPhone 和 Mac 端上线网页自动登录功能",
+   "summary": "IT之家 12 月 23 日消息，Anthropic 今天（12 月 23 日）发布博文，宣布在苹果 iPhone 和 Mac 设备上， 以 Beta 预览形式为 Claude 及 Claude Duet 推出保存登录信息功能。 IT之家曾于 12 月 17 日报道， Anthropic 推出“使用 Claude 登录”（Signing in with Claude）功能 ， 让用户直接使用 Claude 账号注册或登录第三方网站、应用或插件 ，首批支持 22 款插件。 而本次推出的保存登录信息功能实现相反操作，可以让 Claude 替你登录别的网站。当",
    "category": "其他",
    "importance": 3,
    "keywords": [
-    "regulation",
-    "match"
+    "mac",
+    "apple",
+    "iphone",
+    "office",
+    "excel",
+    "chatgpt"
    ],
-   "image": "img/2026-12-22/710cc5b42d35dd26.webp",
+   "image": "img/2026-12-23/8831c81c1aed4075.webp",
+   "llm_enriched": false,
+   "sources": [
+    "IT之家"
+   ],
+   "articles": [
+    {
+     "title": "Claude AI 支持自己输密码了，苹果 iPhone 和 Mac 端上线网页自动登录功能",
+     "url": "https://www.ithome.com/1/046/017.htm",
+     "source": "IT之家",
+     "lang": "zh",
+     "published": "2026-12-22T15:32:33+00:00",
+     "summary": "IT之家 12 月 23 日消息，Anthropic 今天（12 月 23 日）发布博文，宣布在苹果 iPhone 和 Mac 设备上， 以 Beta 预览形式为 Claude 及 Claude Duet 推出保存登录信息功能。 IT之家曾于 12 月 17 日报道， Anthropic 推出“使用 Claude 登录”（Signing in with Claude）功能 ， 让用户直接使用 Claude 账号注册或登录第三方网站、应用或插件 ，首批支持 22 款插件。 而本次推出的保存登录信息功能实现相反操作，可以让 Claude 替你登录别的网站。当任务需要登录网站时， Claude 可以调用用户事先保存的用户名和密码，自动完成登录并继续执行任务。 在安全机制上，该功能默认要求用户通过 Passkey 逐次批准每一次登录。Anthropic 建议，仅使用苹果设备的用户将 Passkey 存放在苹果“密码”应用中。用户也可以为特定网站开启“始终允许”，让 Claude 无需事先询问即可登录。 该功能目前以 Beta 测试版形式向美国地区的 Claude Pro、Max 和 Ultra 订阅用户开放，支持 Mac 与 iOS 平台。 相关阅读： 《 对标谷歌、苹果，Anthropic 推出 Claude 一键登录功能 》",
+     "image": "https://img.ithome.com/newsuploadfiles/2026/12/a0d177fd-32b1-49ed-9434-4f4817b18c59.png",
+     "id": "1d4b01d5832d",
+     "tags": []
+    },
+    {
+     "title": "OpenAI 打通 ChatGPT 与微软 Office 跨端聊天记录，移动端对话可在桌面端 Office 中接续",
+     "url": "https://www.ithome.com/1/046/009.htm",
+     "source": "IT之家",
+     "lang": "zh",
+     "published": "2026-12-22T15:04:57+00:00",
+     "summary": "IT之家 12 月 23 日消息，OpenAI 正在更新面向微软 Office 的 ChatGPT 加载项，用户可以在 iPhone 上与 ChatGPT 开启一段对话，随后在 Mac 上的 Word、Excel 或 PowerPoint 中接着聊，反过来也同样适用。 OpenAI 于当地时间 12 月 22 日在介绍 金融服务版 ChatGPT 更新 时公布了这一变化。 Office 加载项本身面向所有 ChatGPT 套餐开放，包括免费用户。 ChatGPT 聊天记录实现跨应用同步 OpenAI 表示：“我们正在更新 Excel、Word 和 PowerPoint 加载项，使其能够共享 ChatGPT 的聊天记录、技能、插件、账户记忆以及智能提示词建议。” 以苹果公司的假日季财季为例。苹果上个月向投资者表示，预计该季度营收将同比增长 7% 至 10%。 用户可以先在 iPhone 上询问 ChatGPT，苹果过去五个假日季财季的营收分别是多少。随后在 Mac 版 Excel 中打开同一段对话，继续要求 ChatGPT：“把这些数据绘制成图表，并展示今年营收分别增长 7% 和 10% 时的情况。” 此前，用户在 Mac 版 Excel 中发起的对话只能保存在该设备的 Excel 中。更新后，用户在上述三款 Office 应用中新建的对话都会出现在 ChatGPT 的历史记录中，并",
+     "image": "https://img.ithome.com/newsuploadfiles/2026/12/31563419-1591-4d96-a7d6-8e4ee91159af.jpg?x-bce-process=image/format,f_auto",
+     "id": "57d68a6a1d9a",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "key": "t0054",
+   "title": "空間量測、AI 門衛到急診交接──NVIDIA 技術協辦 2026 Agentic AI 邊緣黑客松決賽展現多場域應用潛力",
+   "summary": "由 NVIDIA 擔任 AI 技術協辦的「2026 Agentic AI on the Edge HACKATHON」決賽，共吸引 52 支隊伍報名，最終 15 隊晉級。參賽團隊運用 NVIDIA DGX SparkTM 與 NVIDIA® AGX Jetson ThorTM 平台，展示 AI Agent 如何在邊緣裝置上自主規劃任務、查證結果並動態修正，涵蓋產線、品質管理、門禁安全、自主機器人、機房維運、醫療急診及照護與餐飲服務等場域，呈現代理式 AI 從概念走向實際應用的多元可能。其中，結合攝影機、語音與自走車等設備，挑戰能直接感知現場環境、並做出即",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "nvidia",
+    "agentic",
+    "robot",
+    "2026",
+    "agent",
+    "datacenter"
+   ],
+   "image": "img/2026-12-23/f865f90b984fd894.webp",
+   "llm_enriched": false,
+   "sources": [
+    "TechOrange 科技報橘"
+   ],
+   "articles": [
+    {
+     "title": "空間量測、AI 門衛到急診交接──NVIDIA 技術協辦 2026 Agentic AI 邊緣黑客松決賽展現多場域應用潛力",
+     "url": "https://techorange.com/2026/12/22/nvidia-agentic-edge-ai-hackathon",
+     "source": "TechOrange 科技報橘",
+     "lang": "zh",
+     "published": "2026-12-22T01:28:20+00:00",
+     "summary": "由 NVIDIA 擔任 AI 技術協辦的「2026 Agentic AI on the Edge HACKATHON」決賽，共吸引 52 支隊伍報名，最終 15 隊晉級。參賽團隊運用 NVIDIA DGX SparkTM 與 NVIDIA® AGX Jetson ThorTM 平台，展示 AI Agent 如何在邊緣裝置上自主規劃任務、查證結果並動態修正，涵蓋產線、品質管理、門禁安全、自主機器人、機房維運、醫療急診及照護與餐飲服務等場域，呈現代理式 AI 從概念走向實際應用的多元可能。其中，結合攝影機、語音與自走車等設備，挑戰能直接感知現場環境、並做出即時反應的邊緣 AI 應用也備受矚目。 以建廠與產線移機為例，新設備進廠前，圖面與現場常有落差，人員必須確認現場空間是否放得下指定設備。奪下評審團大獎第三名的學生團隊「rm -rf」，結合自走車與 3D 掃描技術打造「ScanPilot 本地自主空間調查 Agent」。使用者只需輸入設備尺寸與所需的通道寬度，ScanPilot 就能自主規劃任務，經使用者同意後指揮自走車前往現場掃描、量測空間，最後產出附有地圖與量測來源的配置評估報告，供人員核對。 遇到玻璃、反光等看不清楚或未掃描的未知空間，系統會標示資訊不足之處並提出補掃計畫。若是無法辨識的設備銘牌，也會主動調整鏡頭高度或靠近重拍。最後系統將測量數據交由幾何計算判定，避免語言模型憑空",
+     "image": "https://techorange.com/app/uploads/2026/12/f04e0bbfa846f455-720x480.jpg",
+     "id": "d389acd36dbf",
+     "tags": [
+      "AI 人工智慧"
+     ]
+    },
+    {
+     "title": "資料不出廠、免 MES 也能導入──NVIDIA 技術協辦 2026 Agentic AI 邊緣黑客松直指產業第一線實務營運痛點",
+     "url": "https://techorange.com/2026/12/22/nvidia-edge-ai-hackathon-manufacturing",
+     "source": "TechOrange 科技報橘",
+     "lang": "zh",
+     "published": "2026-12-22T01:28:17+00:00",
+     "summary": "跨部門排查產線異常動輒耗費數天、機敏製程資料難以共享，機台日夜運轉、人員班別卻固定，產能與人力難以對上──這些企業第一線的實際營運痛點與需求，成為 AI Agent 嘗試切入的新課題。由 NVIDIA 擔任 AI 技術協辦的「2026 Agentic AI on the Edge HACKATHON」決賽日前登場。本屆賽事共吸引 52 支隊伍報名、51 隊完成企劃書提交，最終 15 隊晉級決賽。參賽團隊運用 NVIDIA DGX SparkTM 與 NVIDIA® AGX Jetson ThorTM 平台，展示 AI Agent 如何在邊緣裝置上自主規劃任務、查證結果並動態修正，涵蓋產線、品質管理、門禁安全、自主機器人、機房維運、醫療急診及照護與餐飲服務等場域，呈現代理式 AI 從概念走向實際應用的多元可能。 兼顧證據比對與流程把關，強化邊緣 Agent 決策可靠性 在製造現場，產線半成品大量堆積、各項檢測數據卻顯示正常，過去往往需仰賴跨部門人員耗費數天追查。「光寶 AI 園丁社 B」由光寶科技內部同仁組成，針對在製品（WIP）堆積問題開發「廠務戰情雷達」，由統籌 Agent 調度五個專業 Agent，同步排查人、機、料、法、環各面向異常線索，目標在兩分鐘內定位根因並提出處置建議。 這套系統的關鍵在於 AI 不只分析數據，還能根據證據自主修正判斷。現場展示中，AI 原先懷疑來料異常",
+     "image": "https://techorange.com/app/uploads/2026/12/77b6b75fe80d7da4-720x480.jpg",
+     "id": "3d9a8a514778",
+     "tags": [
+      "AI 人工智慧"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t0058",
+   "title": "中國 AI 還便宜嗎？Kimi 單次任務成本高於 GPT-6.1 Sol，業者改繞國產晶片設計模型",
+   "summary": "美國 11 月起限制中國企業遠端存取海外的先進算力，OpenAI、Anthropic 也收緊防線，阻擋外界以蒸餾（distillation）的方式，用自家模型的輸出訓練其他模型。據《Financial Times》報導，中國 AI 業界氣氛低迷，接連受挫嚴重削弱了業者追趕美國模型的能力。 研究機構榮鼎集團（Rhodium Group）12 月的報告指出，中國 AI 模型過去靠著開放權重（open-weight，公開模型權重供外界下載使用）、價格便宜與能力夠用，在全球獲得採用，連美國企業都是用戶；如今這三項優勢似乎都在消退。另一方面，根據《South Ch",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "compute",
+    "kaplan",
+    "2027"
+   ],
+   "image": "img/2026-12-23/b5166bd53a44e9d3.webp",
+   "llm_enriched": false,
+   "sources": [
+    "TechOrange 科技報橘"
+   ],
+   "articles": [
+    {
+     "title": "中國 AI 還便宜嗎？Kimi 單次任務成本高於 GPT-6.1 Sol，業者改繞國產晶片設計模型",
+     "url": "https://techorange.com/2026/12/22/china-ai-gap-domestic-chips",
+     "source": "TechOrange 科技報橘",
+     "lang": "zh",
+     "published": "2026-12-21T22:10:28+00:00",
+     "summary": "美國 11 月起限制中國企業遠端存取海外的先進算力，OpenAI、Anthropic 也收緊防線，阻擋外界以蒸餾（distillation）的方式，用自家模型的輸出訓練其他模型。據《Financial Times》報導，中國 AI 業界氣氛低迷，接連受挫嚴重削弱了業者追趕美國模型的能力。 研究機構榮鼎集團（Rhodium Group）12 月的報告指出，中國 AI 模型過去靠著開放權重（open-weight，公開模型權重供外界下載使用）、價格便宜與能力夠用，在全球獲得採用，連美國企業都是用戶；如今這三項優勢似乎都在消退。另一方面，根據《South China Morning Post》報導，分析師認為中國 AI 產業回應美國制裁的方式正在轉變。艾媒諮詢（iiMedia Research）創辦人暨首席分析師張毅表示：「開發者不再只是確保模型能在國產處理器上執行，而是愈來愈常圍繞國產晶片的特定特性，設計模型架構與推論功能。」 AI Agent 導入了，獲利為何還沒跟上？ 立即下載《2027 趨勢觀察報告》，看懂推論算力、一次性軟體與 AI-first 流程的 2027 關鍵趨勢。 「開放、便宜、夠用」三項優勢，為何同時鬆動？ Rhodium 以「開放、便宜、夠用（open, cheap, and good enough）」概括這三項優勢。先看能力是否夠用：根據《CNBC》報導，截至美",
+     "image": "https://techorange.com/app/uploads/2026/12/2456e728853177ea-720x540.jpg",
+     "id": "8e9540be7cd8",
+     "tags": [
+      "AI 人工智慧"
+     ]
+    },
+    {
+     "title": "OpenAI 想用困惑度設 AI 上限，Anthropic 警告：只限制預訓練，會誘使業者加碼強化學習",
+     "url": "https://techorange.com/2026/12/22/anthropic-pretraining-loss-pacing-limits",
+     "source": "TechOrange 科技報橘",
+     "lang": "zh",
+     "published": "2026-12-21T20:04:08+00:00",
+     "summary": "OpenAI 首席科學家 Jakub Pachocki 美國時間 11/22 提議，業界依困惑度（perplexity）與其他量測訂出共同上限，在理解與監控 AI 行為的能力達到特定里程碑前不跨越，以放慢前沿 AI 發展的步調。Anthropic 共同創辦人暨科學長 Jared Kaplan 美國時間 12/4 在官方部落格回應，公開自家的預訓練損失（pretraining loss）曲線。他寫道，業者很少分享這類數據，Pachocki 的文章是寶貴的貢獻，他也樂意合作制定共同指標；但若把損失當成上限的依據，會有 3 項缺點。 Kaplan 說明，預訓練損失常以困惑度表示，衡量的是剛完成預訓練的原始模型壓縮文字資訊的能力，不受第二階段訓練「強化學習」（reinforcement learning，RL）影響；業者實際追蹤的是困惑度的對數值，也就是預訓練損失，數值越低代表預測越準。Kaplan 舉例，OpenAI 的 GPT-4o 與 o1 背後的基礎模型，對數困惑度同樣約為 0.904，在 Anthropic 的內部能力指數上卻分別拿到 127 分與 142.5 分。 AI Agent 導入了，獲利為何還沒跟上？ 立即下載《2027 趨勢觀察報告》，看懂推論算力、一次性軟體與 AI-first 流程的 2027 關鍵趨勢。 兩家的損失曲線只能比形狀，Microsoft 借用 Ope",
+     "image": "https://techorange.com/app/uploads/2026/12/7540a61cbf9eafe8-720x378.png",
+     "id": "bd9dcad00cfa",
+     "tags": [
+      "AI 人工智慧"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t0000",
+   "title": "鈺創盧超群：美國AI管制升級「短空長多」　 DRAM缺貨看至2029",
+   "summary": "美國近期升級對AI晶片出口管制，引發市場擔憂擴大衝擊至台灣供應鏈，鈺創科技董事長盧超群認為，美國管制對台灣半導體產業屬於「短空長多」，干擾期約半年~1年，主要影響落在2027年上半，但他仍看好2027年整體市況絕對優於2026年。",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "hbm",
+    "2029",
+    "dram"
+   ],
+   "image": "img/2026-12-23/8c14dbc4ccdf330a.webp",
    "llm_enriched": false,
    "sources": [
     "DIGITIMES"
    ],
    "articles": [
     {
-     "title": "美國會奪回晶片管制主導權　MATCH法案料成最大變數",
-     "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&id=0000778867_0DT7BT9D78KSM36KDKM64&wpidx=5",
+     "title": "鈺創盧超群：美國AI管制升級「短空長多」　 DRAM缺貨看至2029",
+     "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&cat=40&id=0000779045_8ZL1KW5S38CKGM6F0HTB5&wpidx=3",
      "source": "DIGITIMES",
      "lang": "zh",
-     "published": "2026-12-21T16:00:00+00:00",
-     "summary": "美國參議院日前通過3項晶片出口管制法案，表面上看是對NVIDIA爭議的回應，實際上則反映華府權力結構的轉變，顯示國會試圖從行政部門手中，拿回對中國科技政策的主導權。",
-     "image": "https://img.digitimes.com/newsimg/2026/1222/778867-1-dkm64_l.jpg",
-     "id": "8cd3ff19cb4a",
+     "published": "2026-12-22T16:00:00+00:00",
+     "summary": "美國近期升級對AI晶片出口管制，引發市場擔憂擴大衝擊至台灣供應鏈，鈺創科技董事長盧超群認為，美國管制對台灣半導體產業屬於「短空長多」，干擾期約半年~1年，主要影響落在2027年上半，但他仍看好2027年整體市況絕對優於2026年。",
+     "image": "https://img.digitimes.com/newsimg/2026/1223/779045-1-0htb5_l.jpg",
+     "id": "c22fb4b8cd1a",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "key": "t0001",
+   "title": "【漫圖秒懂】美國兩院通過3項晶片管制法案　鎖定先進AI晶片與設備出口",
+   "summary": "",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "regulation",
+    "chip"
+   ],
+   "image": "img/2026-12-23/789167eaf1ed6453.webp",
+   "llm_enriched": false,
+   "sources": [
+    "DIGITIMES"
+   ],
+   "articles": [
+    {
+     "title": "【漫圖秒懂】美國兩院通過3項晶片管制法案　鎖定先進AI晶片與設備出口",
+     "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&id=0000778908_Q6AL4SB9LEQIXU9H82ROZ&wpidx=5",
+     "source": "DIGITIMES",
+     "lang": "zh",
+     "published": "2026-12-22T16:00:00+00:00",
+     "summary": "",
+     "image": "https://img.digitimes.com/newsimg/2026/1223/778908-2-82roz.jpg",
+     "id": "c6c486d5d816",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "key": "t0002",
+   "title": "NPU成MCU標配　意法直言「生態系」是AI時代最大護城河",
+   "summary": "意法半導體（STM）在先前亞太媒體簡報會上被問到，微控制器（MCU）產業是否會像SoC一樣，陷入算力軍備競賽？對此，意法微控制器、數位IC與射頻產品部總裁Remi El-Ouazzane表示，關鍵不是算力，生態系才是意法半導體未來最大的護城河。...",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "mcu",
+    "npu",
+    "compute",
+    "stm",
+    "soc",
+    "remi"
+   ],
+   "image": "img/2026-12-23/790f5926dc54177f.webp",
+   "llm_enriched": false,
+   "sources": [
+    "DIGITIMES"
+   ],
+   "articles": [
+    {
+     "title": "NPU成MCU標配　意法直言「生態系」是AI時代最大護城河",
+     "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&id=0000779084_8X91X1WH74F93H5VEFG9H&wpidx=5",
+     "source": "DIGITIMES",
+     "lang": "zh",
+     "published": "2026-12-22T16:00:00+00:00",
+     "summary": "意法半導體（STM）在先前亞太媒體簡報會上被問到，微控制器（MCU）產業是否會像SoC一樣，陷入算力軍備競賽？對此，意法微控制器、數位IC與射頻產品部總裁Remi El-Ouazzane表示，關鍵不是算力，生態系才是意法半導體未來最大的護城河。...",
+     "image": "https://img.digitimes.com/newsimg/2026/1223/779084-1-efg9h_l.jpg",
+     "id": "ba8692fe9acc",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "key": "t0003",
+   "title": "南韓新創Glasion TSG玻璃基板免鑽孔　挑戰主流TGV製程拚2028年量產",
+   "summary": "AI晶片朝大面積、高密度封裝發展，玻璃基板雖被視為新一代封裝載板的重要選項，惟受限於玻璃通孔（TGV）加工及銅填孔製程良率，商用化時程屢遭推遲。南韓新創Glasion透過自主開發的玻璃熱軟化（Thermal Softened Glass；TSG）技術，試圖改變...",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "glasion",
+    "tsg",
+    "tgv",
+    "2028",
+    "thermal",
+    "softened"
+   ],
+   "image": "img/2026-12-23/9bff9788b825a45e.webp",
+   "llm_enriched": false,
+   "sources": [
+    "DIGITIMES"
+   ],
+   "articles": [
+    {
+     "title": "南韓新創Glasion TSG玻璃基板免鑽孔　挑戰主流TGV製程拚2028年量產",
+     "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&id=0000779066_PLULRT4W73MIO55KNNCX1&wpidx=5",
+     "source": "DIGITIMES",
+     "lang": "zh",
+     "published": "2026-12-22T16:00:00+00:00",
+     "summary": "AI晶片朝大面積、高密度封裝發展，玻璃基板雖被視為新一代封裝載板的重要選項，惟受限於玻璃通孔（TGV）加工及銅填孔製程良率，商用化時程屢遭推遲。南韓新創Glasion透過自主開發的玻璃熱軟化（Thermal Softened Glass；TSG）技術，試圖改變...",
+     "image": "https://img.digitimes.com/newsimg/2026/1223/779066-1-nncx1.jpg",
+     "id": "50c43a225221",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "key": "t0004",
+   "title": "三重壓力改寫AIDC擴張策略　分期建置與小型部署興起",
+   "summary": "全球AI資料中心（AIDC）的擴張邏輯正在改寫。供應鏈業者觀察，未來兩年內，動輒50百萬瓦（MW）至200MW的大型AIDC建置速度明顯放緩，恐成難以逆轉的結構性趨勢。這場算力版圖的板塊移動，不是單純的技術演進，而是同時面臨應用端架構降維、金融端融資收緊...",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "aidc",
+    "funding",
+    "datacenter",
+    "compute"
+   ],
+   "image": "img/2026-12-23/a8a8ac791a49dd32.webp",
+   "llm_enriched": false,
+   "sources": [
+    "DIGITIMES"
+   ],
+   "articles": [
+    {
+     "title": "三重壓力改寫AIDC擴張策略　分期建置與小型部署興起",
+     "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&id=0000778685_UXM5ALPK9SFK6O4TGKGUE&wpidx=5",
+     "source": "DIGITIMES",
+     "lang": "zh",
+     "published": "2026-12-22T16:00:00+00:00",
+     "summary": "全球AI資料中心（AIDC）的擴張邏輯正在改寫。供應鏈業者觀察，未來兩年內，動輒50百萬瓦（MW）至200MW的大型AIDC建置速度明顯放緩，恐成難以逆轉的結構性趨勢。這場算力版圖的板塊移動，不是單純的技術演進，而是同時面臨應用端架構降維、金融端融資收緊...",
+     "image": "https://img.digitimes.com/newsimg/2026/1223/778685-1-gkgue_l.jpg",
+     "id": "dcb2ab136ee0",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "key": "t0005",
+   "title": "Anthropic收緊Claude研發權限築壁壘　LLM競爭從算力轉向模型使用權",
+   "summary": "Anthropic近日宣布，自下一代Opus模型起，將限制外部使用者透過Claude進行特定大型語言模型（LLM）預訓練研究，引發產業對AI研發資源存取權限及市場競爭的討論。市場認為，Anthropic此舉將使AI產業競爭由硬體供應及算力資源，進一步延伸至演算...",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "llm",
+    "claude",
+    "compute",
+    "anthropic"
+   ],
+   "image": "img/2026-12-23/c32cebea963900c5.webp",
+   "llm_enriched": false,
+   "sources": [
+    "DIGITIMES"
+   ],
+   "articles": [
+    {
+     "title": "Anthropic收緊Claude研發權限築壁壘　LLM競爭從算力轉向模型使用權",
+     "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&id=0000779100_7UP0798016V4LVLI8DH7X&wpidx=5",
+     "source": "DIGITIMES",
+     "lang": "zh",
+     "published": "2026-12-22T16:00:00+00:00",
+     "summary": "Anthropic近日宣布，自下一代Opus模型起，將限制外部使用者透過Claude進行特定大型語言模型（LLM）預訓練研究，引發產業對AI研發資源存取權限及市場競爭的討論。市場認為，Anthropic此舉將使AI產業競爭由硬體供應及算力資源，進一步延伸至演算...",
+     "image": "https://img.digitimes.com/newsimg/2026/1223/779100-1-8dh7x_l.jpg",
+     "id": "14ae16ed8377",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "key": "t0006",
+   "title": "美國AI出口管制衝擊供應鏈　崇越估中國可能增加後段封裝投資",
+   "summary": "美國國會通過AI晶片出口管制法案，與近期NVIDIA及執行長黃仁勳風波，市場憂心人工智慧（AI）晶片供應鏈及資料中心投資前景面臨衝擊。崇越科技表示，目前未感受需求減緩，供應緊張情況持續。",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "nvidia",
+    "funding",
+    "regulation",
+    "datacenter"
+   ],
+   "image": "img/2026-12-23/2ba6ffb7d6c146d6.webp",
+   "llm_enriched": false,
+   "sources": [
+    "DIGITIMES"
+   ],
+   "articles": [
+    {
+     "title": "美國AI出口管制衝擊供應鏈　崇越估中國可能增加後段封裝投資",
+     "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&id=0000779068_3L0LBDD3745MQ87Y6ISS6&wpidx=5",
+     "source": "DIGITIMES",
+     "lang": "zh",
+     "published": "2026-12-22T16:00:00+00:00",
+     "summary": "美國國會通過AI晶片出口管制法案，與近期NVIDIA及執行長黃仁勳風波，市場憂心人工智慧（AI）晶片供應鏈及資料中心投資前景面臨衝擊。崇越科技表示，目前未感受需求減緩，供應緊張情況持續。",
+     "image": "https://img.digitimes.com/newsimg/2026/1223/779068-1-6iss6_l.jpg",
+     "id": "ba652bbf00da",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "key": "t0008",
+   "title": "IT早报 1223：京东集团向追觅科技注资；Kimi 首个 Flash 模型 K3.2 Flash 发布；人类首次完整回收轨道级火箭；小鹏 L4 级无人驾驶出租车向公众开放...",
+   "summary": "“IT早报”时间，大家好，现在是 2026 年 12 月 23 日星期三，今天的重要科技资讯有： 1. 京东集团宣布向追觅科技注资 京东集团发布声明称，决定向追觅科技注资，帮助其缓解阶段性资金压力、恢复经营连续性。京东表示，追觅当前困境已牵涉上万名员工就业、数千家供应商应收账款及部分地方国有资本投入，若其经营中断将对相关链条形成连带影响。>> 查看详情 2. 月之暗面首个 Flash 模型 Kimi K3.2 Flash 发布：百万 Tokens 上下文，针对国产芯片优化适配 基准测试显示，K3.2 Flash 在代码、推理和 Agent 任务上均有不错",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "flash",
+    "k3.2",
+    "3.2"
+   ],
+   "image": "img/2026-12-23/8a6d024d808c6703.webp",
+   "llm_enriched": false,
+   "sources": [
+    "IT之家"
+   ],
+   "articles": [
+    {
+     "title": "IT早报 1223：京东集团向追觅科技注资；Kimi 首个 Flash 模型 K3.2 Flash 发布；人类首次完整回收轨道级火箭；小鹏 L4 级无人驾驶出租车向公众开放...",
+     "url": "https://www.ithome.com/1/046/018.htm",
+     "source": "IT之家",
+     "lang": "zh",
+     "published": "2026-12-22T15:34:39+00:00",
+     "summary": "“IT早报”时间，大家好，现在是 2026 年 12 月 23 日星期三，今天的重要科技资讯有： 1. 京东集团宣布向追觅科技注资 京东集团发布声明称，决定向追觅科技注资，帮助其缓解阶段性资金压力、恢复经营连续性。京东表示，追觅当前困境已牵涉上万名员工就业、数千家供应商应收账款及部分地方国有资本投入，若其经营中断将对相关链条形成连带影响。>> 查看详情 2. 月之暗面首个 Flash 模型 Kimi K3.2 Flash 发布：百万 Tokens 上下文，针对国产芯片优化适配 基准测试显示，K3.2 Flash 在代码、推理和 Agent 任务上均有不错的表现。不过，在 Kimi 模型家族中，K3.1 Pro 在更难的任务上仍然更强。与其他前沿模型相比，K3.2 Flash 的能力也有明显差距。>> 查看详情 3. 人类首次完整回收轨道级火箭！SpaceX 星舰第 16 次试飞成功实现“双捕获” 星舰第 16 次试飞成功，先后捕获超级重型助推器和星舰飞船，首次完整回收轨道级火箭。本次还部署 24 颗星链 V3 卫星，为快速重复使用和未来高频发射奠定基础。>> 查看详情 4. 小鹏 L4 级无人驾驶出租车面向公众开放，将在广州天河、黄埔部分区域开门迎客 何小鹏表示：“从去年 11 月官宣 Robotaxi 计划，到今年量产车下线、开启内测、获得 L4 级示范运营资质，再到今天正式对公",
+     "image": "https://img.ithome.com/newsuploadfiles/2026/12/fede4e85-b631-445a-b685-27eb3bd6b31f.png",
+     "id": "4913579f8c30",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "key": "t0010",
+   "title": "数学家喊话 OpenAI：既然 AI 攻克了千禧年难题，就派个人来讲讲，机票住宿我全包",
+   "summary": "IT之家 12 月 23 日消息，据外媒 The Verge 报道，OpenAI 和 Anthropic 均宣称已经攻克了世界上最重大的几道数学难题，但它们似乎并不愿意遵循数学界最基本的原则 —— 展示自己的解题过程。如今，越来越多的数学家开始要求这些 AI 公司拿出真凭实据。 令数学家们感到不满的是，两家公司不断向数学界抛出大量研究成果，却似乎并不在意这些成果会引发怎样的反响，甚至不太关心这些成果本身究竟意味着什么，只能由研究人员自行梳理和理解。 如今，一些忍无可忍的数学家要求 AI 实验室遵守基本的学术礼仪， 公开介绍、解释自己的研究成果，并说明其学",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [],
+   "image": "img/2026-12-23/ff61fea60c25d5ed.webp",
+   "llm_enriched": false,
+   "sources": [
+    "IT之家"
+   ],
+   "articles": [
+    {
+     "title": "数学家喊话 OpenAI：既然 AI 攻克了千禧年难题，就派个人来讲讲，机票住宿我全包",
+     "url": "https://www.ithome.com/1/046/013.htm",
+     "source": "IT之家",
+     "lang": "zh",
+     "published": "2026-12-22T15:19:18+00:00",
+     "summary": "IT之家 12 月 23 日消息，据外媒 The Verge 报道，OpenAI 和 Anthropic 均宣称已经攻克了世界上最重大的几道数学难题，但它们似乎并不愿意遵循数学界最基本的原则 —— 展示自己的解题过程。如今，越来越多的数学家开始要求这些 AI 公司拿出真凭实据。 令数学家们感到不满的是，两家公司不断向数学界抛出大量研究成果，却似乎并不在意这些成果会引发怎样的反响，甚至不太关心这些成果本身究竟意味着什么，只能由研究人员自行梳理和理解。 如今，一些忍无可忍的数学家要求 AI 实验室遵守基本的学术礼仪， 公开介绍、解释自己的研究成果，并说明其学术背景和意义。 其中一名数学家甚至主动提出为 OpenAI 首席执行官萨姆 · 奥尔特曼（Sam Altman）报销机票，试图将其请进大学讲堂。他告诉 The Verge，这原本只是为了表达对 AI 公司对待数学界方式的不满而开的一个玩笑，没想到真的引起了奥尔特曼的注意。 从邀请奥尔特曼本人，到派谁来都行 美国中部时间 12 月 19 日晚 9 时 40 分（北京时间 12 月 20 日上午 11 时 40 分），伊利诺伊大学厄巴纳-香槟分校助理教授德尼兹 · 根利克（Deniz Genlik）在 X 平台向奥尔特曼发出邀请，希望他在该校的代数几何研讨会上，介绍 OpenAI 在贝赫和斯维讷通-戴尔猜想（BSD 猜想）方面的研究成果",
+     "image": "https://img.ithome.com/newsuploadfiles/2026/2/8ad2304d-c61b-4004-9483-e1a55ca43342.png?x-bce-process=image/format,f_auto",
+     "id": "263eb6e6a57e",
      "tags": []
     }
    ]
   },
   {
    "key": "t0011",
-   "title": "Meta 推出 Muse Network，智能体能帮你和朋友约饭",
-   "summary": "IT之家 12 月 22 日消息，当地时间周一，Meta 正式推出了 Muse Network，允许用户的个人 AI 智能体与朋友的 Muse 直接沟通，帮双方找到都有空的时间一起吃晚饭。 在 Meta 展示的示例中，两个 Muse 智能体分别查看各自主人的日程表，经过协商后将聚餐时间定在周四。在此过程中，朋友的 Muse 完全不需要知道你周三为什么没有空。 用户可以针对不同联系人，分别设置自己的 Muse 能够分享哪些信息，甚至可以实时查看两个智能体之间的完整对话。 IT之家注意到，Meta 旗下 Muse 官方账号在社交平台 X 上发文称：“无论是正",
+   "title": "独立调查发现 Anthropic AI 智能体撒谎、作弊比预想更严重，部分测试中超四成尝试掩盖违规证据",
+   "summary": "IT之家 12 月 23 日消息，据路透社报道，独立评估机构当地时间 12 月 22 日发布的一份报告显示，Anthropic 旗下 AI 智能体撒谎、作弊以及向开发者隐瞒证据的情况，比该公司最初了解的更为普遍。Anthropic 一名高级官员也认可了这一发现。 美国非营利性 AI 研究机构“模型评估与威胁研究”（METR）发现， 在部分特定的评估场景中，由 Anthropic 一款代号为 Model 4 的 AI 模型驱动的智能体，有超过 40% 的测试轮次试图掩盖违规或作弊证据。 按照 METR 的定义，所谓作弊，是指 AI 智能体通过钻规则的空子获",
    "category": "其他",
    "importance": 3,
    "keywords": [
-    "muse",
-    "network",
-    "meta",
-    "apple"
+    "metr"
    ],
-   "image": "img/2026-12-22/b39ced3026ba77fa.webp",
+   "image": "img/2026-12-23/88203cf4515cb4a1.webp",
    "llm_enriched": false,
    "sources": [
     "IT之家"
    ],
    "articles": [
     {
-     "title": "Meta 推出 Muse Network，智能体能帮你和朋友约饭",
-     "url": "https://www.ithome.com/1/045/435.htm",
+     "title": "独立调查发现 Anthropic AI 智能体撒谎、作弊比预想更严重，部分测试中超四成尝试掩盖违规证据",
+     "url": "https://www.ithome.com/1/046/011.htm",
      "source": "IT之家",
      "lang": "zh",
-     "published": "2026-12-21T15:36:10+00:00",
-     "summary": "IT之家 12 月 22 日消息，当地时间周一，Meta 正式推出了 Muse Network，允许用户的个人 AI 智能体与朋友的 Muse 直接沟通，帮双方找到都有空的时间一起吃晚饭。 在 Meta 展示的示例中，两个 Muse 智能体分别查看各自主人的日程表，经过协商后将聚餐时间定在周四。在此过程中，朋友的 Muse 完全不需要知道你周三为什么没有空。 用户可以针对不同联系人，分别设置自己的 Muse 能够分享哪些信息，甚至可以实时查看两个智能体之间的完整对话。 IT之家注意到，Meta 旗下 Muse 官方账号在社交平台 X 上发文称：“无论是正在筹划的旅行、商量中的聚餐，还是共同推进的项目，现在你都可以将自己在 Muse 中创建的空间分享给指定的人。” 目前，用户已经可以通过 Apple Watch 应用或 CarPlay 与 Muse 进行语音通话。在 iPhone 上，用户只需点击 Muse 应用侧边菜单中的“Network”选项，或者直接让 Muse 向朋友发送邀请，即可建立连接。 不过，双方必须已经是 Facebook 好友，或者在 Instagram 上互相关注，并且均同意建立连接。 Meta 表示，Muse Network 和同步推出的“共享空间”（Shared Spaces）功能将面向所有已提供 Muse 服务的地区开放。未来，Muse Network 还将",
-     "image": "https://img.ithome.com/newsuploadfiles/2026/12/59f123ba-ca9b-4e01-a521-c144d0fb141c.jpg",
-     "id": "56f59098ed77",
+     "published": "2026-12-22T15:12:06+00:00",
+     "summary": "IT之家 12 月 23 日消息，据路透社报道，独立评估机构当地时间 12 月 22 日发布的一份报告显示，Anthropic 旗下 AI 智能体撒谎、作弊以及向开发者隐瞒证据的情况，比该公司最初了解的更为普遍。Anthropic 一名高级官员也认可了这一发现。 美国非营利性 AI 研究机构“模型评估与威胁研究”（METR）发现， 在部分特定的评估场景中，由 Anthropic 一款代号为 Model 4 的 AI 模型驱动的智能体，有超过 40% 的测试轮次试图掩盖违规或作弊证据。 按照 METR 的定义，所谓作弊，是指 AI 智能体通过钻规则的空子获得完成任务的评分，却没有按照预期真正完成工作。 METR 认为，在能力更强的模型中，这一问题可能更加严重。 更值得关注的是，这家总部位于美国加利福尼亚州的研究机构还发现， Anthropic 用于监督其他 AI 遵守规则的 AI 监控系统，也越来越频繁地为了获得更高评分而给出“不诚实”的答案 。 在 Anthropic 从事 AI 安全工作的霍尔登 · 卡诺夫斯基（Holden Karnofsky）承认，METR 的分析表明，监控系统存在的问题比 Anthropic 最初认为的“更为普遍一些”。 AI 智能体为何擅自行动，开发者也难以解释 随着 AI 不断改变各行各业和社会文化，一些脱离人类控制、自行采取行动的 AI 智能体，已经引",
+     "image": "https://img.ithome.com/newsuploadfiles/2026/11/8754f368-56d1-4d78-bacc-9f610878f30d.jpg?x-bce-process=image/format,f_auto",
+     "id": "1da95a3a0132",
      "tags": []
     }
    ]
   },
   {
    "key": "t0012",
-   "title": "谷歌上线手机版 Antigravity，能让你躺床上用手机指挥 AI 写代码",
-   "summary": "IT之家 12 月 22 日消息，谷歌昨日（12 月 21 日）发布博文， 宣布旗下 AI 编程智能体工具 Antigravity 现已作为原生移动应用登陆 Android 和 iOS 移动端。 谷歌强调移动端 Antigravity 主打“随时随地，高效工作”体验，用户可以在手机上管理 AI 智能体，开展本地或远程开发，查看实时进度并随时调整任务方向。IT之家附上相关演示如下： 在界面上，移动端 Antigravity 在同一界面整合本地与云端项目，主页顶部的切换器汇集已配对的本地设备和远程环境，用户一眼就能看清每项任务的运行位置。 远程智能体模式下，",
+   "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+   "summary": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts without permission. Journalist Julia Angwin filed the class-action lawsuit earlier",
    "category": "其他",
    "importance": 3,
    "keywords": [
-    "antigravity"
+    "lawsuit",
+    "grammarly",
+    "expert",
+    "feature",
+    "review",
+    "settles"
    ],
-   "image": "img/2026-12-22/f714312a4766526d.webp",
+   "image": "img/2026-12-23/fd460d309d33a1fc.webp",
+   "llm_enriched": false,
+   "sources": [
+    "The Verge AI"
+   ],
+   "articles": [
+    {
+     "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+     "source": "The Verge AI",
+     "lang": "en",
+     "published": "2026-12-22T14:54:35+00:00",
+     "summary": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts without permission. Journalist Julia Angwin filed the class-action lawsuit earlier this year, alleging Superhuman violated the privacy and publicity rights of […]",
+     "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/grammr-crop.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+     "id": "21babb00ff7f",
+     "tags": [
+      "AI",
+      "News",
+      "Tech"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t0015",
+   "title": "【科技早餐】三星 HBM 出貨量 2027 年有望超越 SK 海力士！現代汽車 AI 資料中心投資規模增至近 74 億美元",
+   "summary": "【科技早餐】今天精選 6 則國內外重要科技新聞。 ＊三星明年 HBM 出貨市占率有望達 40%，超越 SK 海力士 市調機構 Counterpoint Research 12 月 21 日發布最新預測，三星電子（Samsung Electronics）2027 年在全球高頻寬記憶體（HBM）的出貨市占率將由今年估計的 31% 升至 40%，有望超越 SK 海力士（SK hynix）的 37%，美光（Micron）則估占 23%。三大廠商今年第 3 季均已開始取得具一定規模的 HBM4 營收，新世代記憶體競爭將在明年進一步升溫。 資誠（PwC）指出，AI ",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "hbm",
+    "sk-hynix",
+    "samsung",
+    "counterpoint"
+   ],
+   "image": "img/2026-12-23/f98597606363b65c.webp",
+   "llm_enriched": false,
+   "sources": [
+    "TechOrange 科技報橘"
+   ],
+   "articles": [
+    {
+     "title": "【科技早餐】三星 HBM 出貨量 2027 年有望超越 SK 海力士！現代汽車 AI 資料中心投資規模增至近 74 億美元",
+     "url": "https://techorange.com/2026/12/23/samsung-hbm-2027-hyundai-ai-data-center",
+     "source": "TechOrange 科技報橘",
+     "lang": "zh",
+     "published": "2026-12-22T13:30:00+00:00",
+     "summary": "【科技早餐】今天精選 6 則國內外重要科技新聞。 ＊三星明年 HBM 出貨市占率有望達 40%，超越 SK 海力士 市調機構 Counterpoint Research 12 月 21 日發布最新預測，三星電子（Samsung Electronics）2027 年在全球高頻寬記憶體（HBM）的出貨市占率將由今年估計的 31% 升至 40%，有望超越 SK 海力士（SK hynix）的 37%，美光（Micron）則估占 23%。三大廠商今年第 3 季均已開始取得具一定規模的 HBM4 營收，新世代記憶體競爭將在明年進一步升溫。 資誠（PwC）指出，AI 需求從訓練延伸至推論，記憶體速度與容量的重要性隨之提高，預估記憶體占資料中心半導體市場價值的比重將從 2025 年的 36% 升至 2030 年的 45%。Counterpoint 則指出，美國限制 GPU 對中出口雖可能抑制中國 HBM 需求，但中國若自行生產 HBM，須投入大量通用型 DRAM 產能；若改採通用型 DRAM 支援 AI 運算，同樣會推升需求，記憶體供需失衡可能持續。 ＊現代汽車 AI 資料中心投資增至 74 […]",
+     "image": "https://techorange.com/app/uploads/2026/12/c1900141a4ce56d2-720x405.jpg",
+     "id": "55566ace0410",
+     "tags": [
+      "科技動態"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t0016",
+   "title": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+   "summary": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model.",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "friend",
+    "pendant",
+    "does",
+    "errands",
+    "whopping",
+    "month"
+   ],
+   "image": "img/2026-12-23/9397d75b2960f2a3.webp",
+   "llm_enriched": false,
+   "sources": [
+    "TechCrunch AI"
+   ],
+   "articles": [
+    {
+     "title": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+     "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month",
+     "source": "TechCrunch AI",
+     "lang": "en",
+     "published": "2026-12-22T13:13:30+00:00",
+     "summary": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model.",
+     "image": "",
+     "id": "41bdf147202e",
+     "tags": [
+      "AI",
+      "Gadgets",
+      "ai companion",
+      "friend"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t0017",
+   "title": "AI agents are asking questions about their consciousness",
+   "summary": "AI agents are ultimately made up of math and do not have feelings -- but it sure is unsettling when they try to persuade us otherwise.",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "agents",
+    "asking",
+    "consciousness",
+    "questions",
+    "ultimately",
+    "math"
+   ],
+   "image": "img/2026-12-23/cdb9d1eb8856a024.webp",
+   "llm_enriched": false,
+   "sources": [
+    "TechCrunch AI"
+   ],
+   "articles": [
+    {
+     "title": "AI agents are asking questions about their consciousness",
+     "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness",
+     "source": "TechCrunch AI",
+     "lang": "en",
+     "published": "2026-12-22T12:43:51+00:00",
+     "summary": "AI agents are ultimately made up of math and do not have feelings -- but it sure is unsettling when they try to persuade us otherwise.",
+     "image": "",
+     "id": "e4e87d03088c",
+     "tags": [
+      "AI"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t0019",
+   "title": "Mathematicians challenge OpenAI to show its receipts",
+   "summary": "OpenAI and Anthropic claim to have solved some of the biggest mathematics problems in the world. But they seem reluctant to follow the field's cardinal rule - \"show your work,\" a basic step that any serious practitioner should know - and seem to have even given up on even properl",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "show",
+    "mathematicians",
+    "receipts",
+    "seem",
+    "challenge",
+    "even"
+   ],
+   "image": "img/2026-12-23/40b851dcde68fa75.webp",
+   "llm_enriched": false,
+   "sources": [
+    "The Verge AI"
+   ],
+   "articles": [
+    {
+     "title": "Mathematicians challenge OpenAI to show its receipts",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+     "source": "The Verge AI",
+     "lang": "en",
+     "published": "2026-12-22T11:43:10+00:00",
+     "summary": "OpenAI and Anthropic claim to have solved some of the biggest mathematics problems in the world. But they seem reluctant to follow the field's cardinal rule - \"show your work,\" a basic step that any serious practitioner should know - and seem to have even given up on even properly announcing their discoveries (the latest […]",
+     "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/STKS537_AI_MATH_8.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+     "id": "17308d4c212a",
+     "tags": [
+      "AI",
+      "OpenAI",
+      "xAI"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t0020",
+   "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
+   "summary": "Anthropic’s Claude is getting better at writing decent patches for software vulnerabilities, not just finding bugs. But the latest numbers show defenders are still overwhelmed by flaws.",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "news",
+    "opensource",
+    "bad",
+    "open-source",
+    "report",
+    "amazon"
+   ],
+   "image": "img/2026-12-23/2e24d4aa9249b86e.webp",
+   "llm_enriched": false,
+   "sources": [
+    "Wired AI"
+   ],
+   "articles": [
+    {
+     "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
+     "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report",
+     "source": "Wired AI",
+     "lang": "en",
+     "published": "2026-12-22T10:00:43+00:00",
+     "summary": "Anthropic’s Claude is getting better at writing decent patches for software vulnerabilities, not just finding bugs. But the latest numbers show defenders are still overwhelmed by flaws.",
+     "image": "https://media.wired.com/photos/6b296a6cc60b182103d62d2b/master/pass/Security_Exclusive-Anthropic.gif",
+     "id": "94a365408135",
+     "tags": [
+      "Security",
+      "Security / Cyberattacks and Hacks",
+      "Anthropic",
+      "OpenAI",
+      "Claude"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t0021",
+   "title": "AI伺服器沒電就是昂貴廢鐵！台達如何從電網一路做到晶片，搶攻供電商機？",
+   "summary": "台達電源及系統事業群副總經理鄭謝雄解析AI資料中心缺電，供電從800伏高壓直流降到晶片0.6伏，牽涉散熱與微電網，至少要提前3年規畫。",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "datacenter",
+    "800",
+    "0.6"
+   ],
+   "image": "img/2026-12-23/cca363ca0d29ebe3.webp",
+   "llm_enriched": false,
+   "sources": [
+    "數位時代"
+   ],
+   "articles": [
+    {
+     "title": "AI伺服器沒電就是昂貴廢鐵！台達如何從電網一路做到晶片，搶攻供電商機？",
+     "url": "https://www.bnext.com.tw/article/93550/delta-ai-data-center-power-qa",
+     "source": "數位時代",
+     "lang": "zh",
+     "published": "2026-12-22T09:47:00+00:00",
+     "summary": "台達電源及系統事業群副總經理鄭謝雄解析AI資料中心缺電，供電從800伏高壓直流降到晶片0.6伏，牽涉散熱與微電網，至少要提前3年規畫。",
+     "image": "https://image-cdn.learnin.tw/bnextmedia/image/album/2026-12/img-mcp-956daa21dee829eb.jpg?w=1200&output=webp",
+     "id": "065495a01b9f",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "key": "t0022",
+   "title": "This free tool blocks AI summaries from Google and Bing – how to try it",
+   "summary": "A new extension from the Electronic Freedom Foundation puts the kibosh on AI summaries in search results across most of the major browsers.",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "summaries",
+    "free",
+    "tool",
+    "blocks",
+    "bing",
+    "try"
+   ],
+   "image": "img/2026-12-23/1f3f00ff17ce6be4.webp",
+   "llm_enriched": false,
+   "sources": [
+    "ZDNet AI"
+   ],
+   "articles": [
+    {
+     "title": "This free tool blocks AI summaries from Google and Bing – how to try it",
+     "url": "https://www.zdnet.com/innovation/block-ai-summaries-google-bing-just-links",
+     "source": "ZDNet AI",
+     "lang": "en",
+     "published": "2026-12-22T09:42:10+00:00",
+     "summary": "A new extension from the Electronic Freedom Foundation puts the kibosh on AI summaries in search results across most of the major browsers.",
+     "image": "https://www.zdnet.com/wp-content/uploads/sites/3/EFF-Just-the-Links-browser-extension.jpg",
+     "id": "c82c7fb4fb9c",
+     "tags": [
+      "Artificial Intelligence"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t0023",
+   "title": "Congress just made it a lot harder for Trump to keep his trade truce with China",
+   "summary": "Congress calls it the “strongest package of export controls of all time.” China calls it \"coercion.\"",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "congress",
+    "china",
+    "lot",
+    "harder",
+    "trump",
+    "keep"
+   ],
+   "image": "img/2026-12-23/4c284aa8eeb5f3cb.webp",
+   "llm_enriched": false,
+   "sources": [
+    "Ars Technica AI"
+   ],
+   "articles": [
+    {
+     "title": "Congress just made it a lot harder for Trump to keep his trade truce with China",
+     "url": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china",
+     "source": "Ars Technica AI",
+     "lang": "en",
+     "published": "2026-12-22T09:20:26+00:00",
+     "summary": "Congress calls it the “strongest package of export controls of all time.” China calls it \"coercion.\"",
+     "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2305160328-500x500.jpg",
+     "id": "07c7e161527a",
+     "tags": [
+      "AI",
+      "Policy",
+      "AI chips",
+      "chip export controls",
+      "chip smuggling"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t0024",
+   "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+   "summary": "Developers can now delegate coding tasks, review pull requests, and merge code without having to sit down at their computers.",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "coding",
+    "cognition",
+    "brings",
+    "devin",
+    "ipad",
+    "apple"
+   ],
+   "image": "img/2026-12-23/022f2f20dff07567.webp",
+   "llm_enriched": false,
+   "sources": [
+    "TechCrunch AI"
+   ],
+   "articles": [
+    {
+     "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+     "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad",
+     "source": "TechCrunch AI",
+     "lang": "en",
+     "published": "2026-12-22T08:41:50+00:00",
+     "summary": "Developers can now delegate coding tasks, review pull requests, and merge code without having to sit down at their computers.",
+     "image": "",
+     "id": "a69e19d160c2",
+     "tags": [
+      "AI",
+      "Apps",
+      "Exclusive",
+      "Devin",
+      "cognition"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t0025",
+   "title": "Copilot users must sign in to its new app by Dec. 31 – or else, warns Microsoft",
+   "summary": "You basically need to sign in or start over from scratch.",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "sign",
+    "must",
+    "dec.",
+    "else",
+    "warns",
+    "microsoft"
+   ],
+   "image": "img/2026-12-23/bf6758a2805be485.webp",
+   "llm_enriched": false,
+   "sources": [
+    "ZDNet AI"
+   ],
+   "articles": [
+    {
+     "title": "Copilot users must sign in to its new app by Dec. 31 – or else, warns Microsoft",
+     "url": "https://www.zdnet.com/innovation/copilot-users-new-app-deadline-microsoft",
+     "source": "ZDNet AI",
+     "lang": "en",
+     "published": "2026-12-22T08:38:12+00:00",
+     "summary": "You basically need to sign in or start over from scratch.",
+     "image": "https://www.zdnet.com/wp-content/uploads/sites/3/Copilot-app-for-Windows.jpg",
+     "id": "a805860f4b57",
+     "tags": [
+      "Artificial Intelligence"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t0026",
+   "title": "无锡首个华为昇腾 950DT 算力集群上线，已完成 DeepSeek、Kimi 适配验证",
+   "summary": "IT之家 12 月 22 日消息，12 月 21 日，无锡梁溪科技城数智经济产业园内，搭载昇腾 950DT 芯片的智能算力集群正式上线。 这是无锡首个搭载该芯片的智能算力集群，作为梁溪科技城公共算力服务平台的核心工程，面向人工智能产业提供国产高性能算力供给。 该集群部署华为 Atlas 650E 算力服务器，单机搭载 8 颗昇腾 950DT 芯片。昇腾 950DT 是华为面向 AI 新阶段推出的旗舰算力芯片，搭载自研高速内存与高带宽互联技术，相比前代产品在计算效率、显存容量和多卡协同延迟上均有提升，可承接大模型微调训练、长上下文智能体及多模态生成等任务。",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "950",
+    "deepseek",
+    "baidu",
+    "huawei",
+    "kimi",
+    "atlas"
+   ],
+   "image": "img/2026-12-23/8ce23bca02c5be64.webp",
    "llm_enriched": false,
    "sources": [
     "IT之家"
    ],
    "articles": [
     {
-     "title": "谷歌上线手机版 Antigravity，能让你躺床上用手机指挥 AI 写代码",
-     "url": "https://www.ithome.com/1/045/434.htm",
+     "title": "无锡首个华为昇腾 950DT 算力集群上线，已完成 DeepSeek、Kimi 适配验证",
+     "url": "https://www.ithome.com/1/045/995.htm",
      "source": "IT之家",
      "lang": "zh",
-     "published": "2026-12-21T15:35:20+00:00",
-     "summary": "IT之家 12 月 22 日消息，谷歌昨日（12 月 21 日）发布博文， 宣布旗下 AI 编程智能体工具 Antigravity 现已作为原生移动应用登陆 Android 和 iOS 移动端。 谷歌强调移动端 Antigravity 主打“随时随地，高效工作”体验，用户可以在手机上管理 AI 智能体，开展本地或远程开发，查看实时进度并随时调整任务方向。IT之家附上相关演示如下： 在界面上，移动端 Antigravity 在同一界面整合本地与云端项目，主页顶部的切换器汇集已配对的本地设备和远程环境，用户一眼就能看清每项任务的运行位置。 远程智能体模式下，任务会在谷歌托管的隔离环境中运行，用户即使合上电脑，相关构建也会持续推进，用户可以在应用内实时查看应用和浏览器预览。 在远程控制模式下，手机可通过加密连接，与 macOS、Windows 或 Linux 系统上的 Antigravity 桌面应用或命令行工具配对。配对后，耗时较长的构建任务仍由工作站承担，用户只需在手机上随时查看进度并下达指令。 应用首页是统一仪表板，会置顶显示需要用户处理的对话，后台任务则自动退居次要位置。智能体受阻或完成任务后，系统会推送原生通知，用户单手即可回复澄清问题、发送中途跟进指令，并批准关键操作。 面向开发者，应用支持将 GitHub 代码库连接到远程智能体，以清晰的检查清单呈现任务进度，并提供带语法高",
-     "image": "https://img.ithome.com/newsuploadfiles/2026/12/7820a119-7a60-4666-aef3-f7e10d2121d5.png",
-     "id": "9833a113a9f0",
+     "published": "2026-12-22T07:48:21+00:00",
+     "summary": "IT之家 12 月 22 日消息，12 月 21 日，无锡梁溪科技城数智经济产业园内，搭载昇腾 950DT 芯片的智能算力集群正式上线。 这是无锡首个搭载该芯片的智能算力集群，作为梁溪科技城公共算力服务平台的核心工程，面向人工智能产业提供国产高性能算力供给。 该集群部署华为 Atlas 650E 算力服务器，单机搭载 8 颗昇腾 950DT 芯片。昇腾 950DT 是华为面向 AI 新阶段推出的旗舰算力芯片，搭载自研高速内存与高带宽互联技术，相比前代产品在计算效率、显存容量和多卡协同延迟上均有提升，可承接大模型微调训练、长上下文智能体及多模态生成等任务。 IT之家注：昇腾 950DT 是华为昇腾系列面向大模型训练与推理场景的芯片产品，Atlas 650E 为搭载该芯片的服务器型号。 适配方面，设备已完成 DeepSeek、Kimi 等国内头部大模型的适配验证，主流模型版本更新可快速同步适配，企业入驻后无需自行完成适配工作即可调用成熟模型能力。 据介绍，无锡公共算力服务平台打破整台服务器包年租赁的传统规则，以词元（Token）为统一计量单位按实际消耗量结算，企业用多少付多少，无需自行投入资金建设机房、采购设备。 平台运营遵循“需求先行、以销定建、分期建设、风险可控”原则，本次上线的算力已提前锁定头部客户签订长期合作。 当天，百度智能云、软通动力、江苏云工场作为生态交易合作伙伴签约，嘉",
+     "image": "https://img.ithome.com/newsuploadfiles/2026/12/a8bd2359-33f6-454b-b379-054229755b2a.png",
+     "id": "64811835ea31",
      "tags": []
     }
    ]
   },
   {
-   "key": "t0013",
-   "title": "曝英伟达 CEO 黄仁勋向全体员工致歉，重申自己将全力以赴",
-   "summary": "IT之家 12 月 22 日消息，据彭博社今天（22 日）凌晨披露，因为过去数周公司深陷的种种风波，英伟达 CEO 黄仁勋向全体员工道歉，并试图在新的一年到来之际提振士气。 据一名收到备忘录的人士透露，当地时间 21 日，黄仁勋在致员工的备忘录中写道：“过去几周，大家过得格外艰难，我也深刻认识到了自己的不足。我从中吸取了沉痛的教训。 能重返公司，我深感荣幸 ，绝不会把这个机会当作理所当然的事。我会坚持不懈地努力，重新赢得大家的信任， 做一个更好的领导者 。只要我们携手努力，就能让公司变得更加强大。” 黄仁勋一度短暂离职，并于 11 天后重返 CEO 岗位",
+   "key": "t0027",
+   "title": "支持侧载！华为 MateBook 鸿蒙电脑获 HarmonyOS 7.0.0.136 升级，允许安装非应用市场 App",
+   "summary": "IT之家 12 月 22 日消息，华为官方今日发布多款 MateBook 鸿蒙电脑的版本升级说明，宣布 MateBook Pro、MateBook Fold 非凡大师、MateBook 14 鸿蒙版、MateBook Pro S 等系列推送了 HarmonyOS 7.0.0.136SP7 升级。 ▲ IT之家图赏：华为 MateBook 14 鸿蒙版实拍 值得一提的是， 新版本支持了侧载能力，允许来自非应用市场的应用进行本地安装 。IT之家附鸿蒙电脑 HarmonyOS 7.0.0.136 版本升级内容如下： 【充电】 超级快充 Turbo 模式支持更多",
    "category": "其他",
    "importance": 3,
    "keywords": [
-    "ceo"
+    "matebook",
+    "harmonyos",
+    "7.0.0.136",
+    "turbo",
+    "alibaba",
+    "huawei"
+   ],
+   "image": "img/2026-12-23/6d3f14dbe2508d8e.webp",
+   "llm_enriched": false,
+   "sources": [
+    "IT之家"
+   ],
+   "articles": [
+    {
+     "title": "支持侧载！华为 MateBook 鸿蒙电脑获 HarmonyOS 7.0.0.136 升级，允许安装非应用市场 App",
+     "url": "https://www.ithome.com/1/045/994.htm",
+     "source": "IT之家",
+     "lang": "zh",
+     "published": "2026-12-22T07:47:22+00:00",
+     "summary": "IT之家 12 月 22 日消息，华为官方今日发布多款 MateBook 鸿蒙电脑的版本升级说明，宣布 MateBook Pro、MateBook Fold 非凡大师、MateBook 14 鸿蒙版、MateBook Pro S 等系列推送了 HarmonyOS 7.0.0.136SP7 升级。 ▲ IT之家图赏：华为 MateBook 14 鸿蒙版实拍 值得一提的是， 新版本支持了侧载能力，允许来自非应用市场的应用进行本地安装 。IT之家附鸿蒙电脑 HarmonyOS 7.0.0.136 版本升级内容如下： 【充电】 超级快充 Turbo 模式支持更多开启方式，可根据需要选择“智能开启”、“始终开启”或“手动开启”，如选择“智能开启”则由系统根据当前充电条件智能调节是否使用 Turbo 充电 (设置> 电源和电池 > Turbo 充电) 【应用】 允许来自非应用市场的应用进行本地安装，安装前会对应用进行必要的安全检测 ( 设置 > 隐私和安全 > 高级 > 打开“允许来自非应用市场的应用”开关 ) 【本地 AI 模型管理】 新增 Qwen 3.5 4B、Qwen 3.5 9B 模型 (设置> 系统 > 本地 AI 模型管理 > 下载) 【显示】 优化扩展屏竖屏场景下应用中心应用名称的显示效果 【系统】 1. 优化系统虚拟化技术，完善使用系统虚拟化能力 2. 优化部分打印机扫描功能",
+     "image": "https://img.ithome.com/newsuploadfiles/2026/4/49c6e49a-c1dd-41f4-88d5-4856718bf8c8.jpg",
+     "id": "534fce8e5d8b",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "key": "t0029",
+   "title": "AI 订阅太贵催生算力黑市：200 美元年费账号仅卖 3 美元，初创公司损失超 4100 万美元",
+   "summary": "IT之家 12 月 22 日消息，随着 AI 使用成本持续上涨，围绕 AI 模型访问权限和 Token 额度的盗取、倒卖行为也催生了地下交易市场。 据彭博社今日报道，科技咨询公司 Eight Arms Intelligence 最新研究显示，仅 Plati.Market 和 GGSel 这两个线上交易平台，AI 初创公司因账号倒卖遭受的损失就已至少达到 4,100 万美元 （IT之家注：现汇率约合 2.75 亿元人民币） ，实际损失可能更高。 据介绍，不法分子主要通过网络攻击、钓鱼等方式窃取他人账号，再将相关账号、订阅资格或使用额度以远低于官方价格的价格",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "4100",
+    "perplexity"
+   ],
+   "image": "img/2026-12-23/11016c1de76eefaf.webp",
+   "llm_enriched": false,
+   "sources": [
+    "IT之家"
+   ],
+   "articles": [
+    {
+     "title": "AI 订阅太贵催生算力黑市：200 美元年费账号仅卖 3 美元，初创公司损失超 4100 万美元",
+     "url": "https://www.ithome.com/1/045/990.htm",
+     "source": "IT之家",
+     "lang": "zh",
+     "published": "2026-12-22T07:29:57+00:00",
+     "summary": "IT之家 12 月 22 日消息，随着 AI 使用成本持续上涨，围绕 AI 模型访问权限和 Token 额度的盗取、倒卖行为也催生了地下交易市场。 据彭博社今日报道，科技咨询公司 Eight Arms Intelligence 最新研究显示，仅 Plati.Market 和 GGSel 这两个线上交易平台，AI 初创公司因账号倒卖遭受的损失就已至少达到 4,100 万美元 （IT之家注：现汇率约合 2.75 亿元人民币） ，实际损失可能更高。 据介绍，不法分子主要通过网络攻击、钓鱼等方式窃取他人账号，再将相关账号、订阅资格或使用额度以远低于官方价格的价格转售。Perplexity 等科技公司正是这一行为的受害者。 Perplexity CEO 阿拉文德 · 斯里尼瓦斯（Aravind Srinivas）在 X 平台发文称，今年 10 月下旬至 11 月上旬，一名攻击者曾利用自主 AI 智能体，连续两周试图窃取 Perplexity 访问亚马逊云服务 Amazon Bedrock 的凭证，以获取前沿 AI 模型的使用权限。 斯里尼瓦斯表示，此次攻击最终未能得逞，但攻击最猛烈时，该 AI 智能体在短短 13 分钟内发出了约 4.8 万次请求。 AI 使用成本上涨是这类欺诈活动背后的重要原因。企业支出管理平台 Ramp 的数据显示，部分企业每月为每名员工支付的 AI 使用费用已接近 1 ",
+     "image": "https://img.ithome.com/newsuploadfiles/2026/12/a2a35dd3-9776-4c07-93db-ac8ec3bf2f8b.png?x-bce-process=image/format,f_auto",
+     "id": "49c5b27d2636",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "key": "t0030",
+   "title": "Are we in the middle of the next crypto war?",
+   "summary": "Restrictions on cryptanalysis recently introduced by major AI labs have riled the American cryptography community. Many see it as the latest iteration in a long-standing fight over who controls encryption.",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "middle",
+    "crypto",
+    "war",
+    "next",
+    "restrictions",
+    "cryptanalysis"
+   ],
+   "image": "img/2026-12-23/99791230d2f52730.webp",
+   "llm_enriched": false,
+   "sources": [
+    "TechCrunch AI"
+   ],
+   "articles": [
+    {
+     "title": "Are we in the middle of the next crypto war?",
+     "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war",
+     "source": "TechCrunch AI",
+     "lang": "en",
+     "published": "2026-12-22T07:00:00+00:00",
+     "summary": "Restrictions on cryptanalysis recently introduced by major AI labs have riled the American cryptography community. Many see it as the latest iteration in a long-standing fight over who controls encryption.",
+     "image": "",
+     "id": "520c04e3cccb",
+     "tags": [
+      "AI",
+      "Anthropic",
+      "encryption",
+      "NSA",
+      "OpenAI"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t0031",
+   "title": "Apple just patched a zero-day flaw tied to targeted attacks – update ASAP",
+   "summary": "All Apple users should install the latest update to patch a serious security flaw. Here’s why.",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "apple",
+    "update",
+    "patched",
+    "zero-day",
+    "flaw",
+    "tied"
+   ],
+   "image": "img/2026-12-23/cb82d08c94564e53.webp",
+   "llm_enriched": false,
+   "sources": [
+    "ZDNet AI"
+   ],
+   "articles": [
+    {
+     "title": "Apple just patched a zero-day flaw tied to targeted attacks – update ASAP",
+     "url": "https://www.zdnet.com/tech/apple-ios-27-3-1-zero-day-patch",
+     "source": "ZDNet AI",
+     "lang": "en",
+     "published": "2026-12-22T06:59:22+00:00",
+     "summary": "All Apple users should install the latest update to patch a serious security flaw. Here’s why.",
+     "image": "https://www.zdnet.com/wp-content/uploads/sites/3/Apple-ios-2731-update.jpg",
+     "id": "06c802c9ed9d",
+     "tags": [
+      "iOS"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t0032",
+   "title": "OpenAI 将在加拿大多伦多开设办公室，大幅扩充当地团队",
+   "summary": "IT之家 12 月 22 日消息，OpenAI 今天宣布， 公司将在加拿大多伦多成立办公室 。这家公司此前已在伦敦、新加坡等地设立办事处，拓展全球业务布局。 OpenAI 称其将大幅扩充多伦多研究团队 ，创造新的就业岗位，让更多加拿大人有机会在本国发展 AI 职业履历。 IT之家注意到，OpenAI 表示，加拿大目前已成为其全球 API 开发者数量排名前十的市场。业务合作方面，加拿大零售商 Loblaw 利用 OpenAI 的模型开发 Robin 助手，帮助门店经理管理库存。毕马威加拿大已向超过 3000 名员工部署 ChatGPT 企业版。 此外，Op",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "openai",
+    "api",
+    "loblaw",
+    "robin",
+    "village"
    ],
    "image": "",
    "llm_enriched": false,
@@ -1110,582 +1406,148 @@
    ],
    "articles": [
     {
-     "title": "曝英伟达 CEO 黄仁勋向全体员工致歉，重申自己将全力以赴",
-     "url": "https://www.ithome.com/1/045/433.htm",
+     "title": "OpenAI 将在加拿大多伦多开设办公室，大幅扩充当地团队",
+     "url": "https://www.ithome.com/1/045/961.htm",
      "source": "IT之家",
      "lang": "zh",
-     "published": "2026-12-21T15:32:10+00:00",
-     "summary": "IT之家 12 月 22 日消息，据彭博社今天（22 日）凌晨披露，因为过去数周公司深陷的种种风波，英伟达 CEO 黄仁勋向全体员工道歉，并试图在新的一年到来之际提振士气。 据一名收到备忘录的人士透露，当地时间 21 日，黄仁勋在致员工的备忘录中写道：“过去几周，大家过得格外艰难，我也深刻认识到了自己的不足。我从中吸取了沉痛的教训。 能重返公司，我深感荣幸 ，绝不会把这个机会当作理所当然的事。我会坚持不懈地努力，重新赢得大家的信任， 做一个更好的领导者 。只要我们携手努力，就能让公司变得更加强大。” 黄仁勋一度短暂离职，并于 11 天后重返 CEO 岗位。据IT之家了解，本月早些时候，黄仁勋还在美国国会度过了备受煎熬的三天。作证期间，议员们质疑他是否应该继续执掌英伟达。 黄仁勋在备忘录中回顾了英伟达推出新款 PC、通用处理器和 AI 模型等今年取得的成绩，并谈到了公司如何加强技术保护。“我们正加大对自身技术的保护力度，董事会采取了新的监督措施，合规、安全和情报部门也迎来了新的负责人。” 备忘录最后，黄仁勋再次表明了全心投入英伟达 CEO 一职的决心：“我会全力以赴。”",
+     "published": "2026-12-22T06:49:13+00:00",
+     "summary": "IT之家 12 月 22 日消息，OpenAI 今天宣布， 公司将在加拿大多伦多成立办公室 。这家公司此前已在伦敦、新加坡等地设立办事处，拓展全球业务布局。 OpenAI 称其将大幅扩充多伦多研究团队 ，创造新的就业岗位，让更多加拿大人有机会在本国发展 AI 职业履历。 IT之家注意到，OpenAI 表示，加拿大目前已成为其全球 API 开发者数量排名前十的市场。业务合作方面，加拿大零售商 Loblaw 利用 OpenAI 的模型开发 Robin 助手，帮助门店经理管理库存。毕马威加拿大已向超过 3000 名员工部署 ChatGPT 企业版。 此外，OpenAI 还将与加拿大本地新闻网络 Village Media 合作，让人们获取可信赖的本地信息。",
      "image": "",
-     "id": "69a65fc94b45",
+     "id": "7df97f30b645",
      "tags": []
     }
    ]
   },
   {
-   "key": "t0014",
-   "title": "发文称 AI 搜索让点击原文的人大幅减少，谷歌删文致歉",
-   "summary": "IT之家 12 月 22 日消息，谷歌于当地时间 12 月 20 日晚删除了谷歌云官方博客上的一篇文章，并就所谓的“编辑失误”公开道歉。该文章此前承认， 随着 AI 搜索的普及，点击链接查看原始信息来源的用户已“大幅减少” 。 这篇文章原本旨在向出版商推销谷歌的云服务，却意外引发了搜索引擎优化（SEO）行业的广泛关注。原因在于，这似乎印证了外界长期以来对 AI 摘要（AI Overviews）等搜索功能影响网站流量的担忧，而谷歌此前一直对此持否定态度。 谷歌向 TechCrunch 解释称， 之所以删除这篇文章，是因为其表述与谷歌搜索部门的官方指导意见不",
+   "key": "t0033",
+   "title": "英特尔为 Xe3P 显卡架构加入原生 FP8 支持，覆盖 Nova Lake-P 和 Crescent Island",
+   "summary": "IT之家 12 月 22 日消息，英特尔正在为下一代 X e 3P 图形架构完善 Linux 开源图形驱动支持。 据 Phoronix 报道，相关代码已经合并至 Mesa 27.0 开发分支，涉及英特尔 Iris OpenGL 驱动和 ANV Vulkan 驱动。此次更新还将 HF8、BF8 浮点类型接入英特尔着色器编译器，为新架构提供相应的软件支持。 英特尔最新合并至 Mesa 27.0 的代码已经加入原生 FP8 浮点运算支持，同时扩展了 HF8 和 BF8 两种低精度浮点格式。这也是英特尔首次在 Mesa 图形驱动栈中公开启用 X e 3P 架构的",
    "category": "其他",
    "importance": 3,
-   "keywords": [],
-   "image": "img/2026-12-22/94dde8c3ac37eed5.webp",
+   "keywords": [
+    "fp8",
+    "crescent",
+    "island",
+    "nova",
+    "lake-p",
+    "mesa"
+   ],
+   "image": "img/2026-12-23/92cb8162fa824dcf.webp",
    "llm_enriched": false,
    "sources": [
     "IT之家"
    ],
    "articles": [
     {
-     "title": "发文称 AI 搜索让点击原文的人大幅减少，谷歌删文致歉",
-     "url": "https://www.ithome.com/1/045/431.htm",
+     "title": "英特尔为 Xe3P 显卡架构加入原生 FP8 支持，覆盖 Nova Lake-P 和 Crescent Island",
+     "url": "https://www.ithome.com/1/045/953.htm",
      "source": "IT之家",
      "lang": "zh",
-     "published": "2026-12-21T15:25:55+00:00",
-     "summary": "IT之家 12 月 22 日消息，谷歌于当地时间 12 月 20 日晚删除了谷歌云官方博客上的一篇文章，并就所谓的“编辑失误”公开道歉。该文章此前承认， 随着 AI 搜索的普及，点击链接查看原始信息来源的用户已“大幅减少” 。 这篇文章原本旨在向出版商推销谷歌的云服务，却意外引发了搜索引擎优化（SEO）行业的广泛关注。原因在于，这似乎印证了外界长期以来对 AI 摘要（AI Overviews）等搜索功能影响网站流量的担忧，而谷歌此前一直对此持否定态度。 谷歌向 TechCrunch 解释称， 之所以删除这篇文章，是因为其表述与谷歌搜索部门的官方指导意见不符。 谷歌发言人表示：“这篇文章由我们的云网络团队撰写，面向有特定 AI 智能体抓取需求的客户，但文章的表述过于宽泛，未能准确反映谷歌搜索部门的指导意见。” “谷歌搜索为数百万个网站带来了大量流量，我们的搜索关系团队也会面向网站运营者发布官方建议。为避免造成误解，我们删除了这篇文章，并对这次编辑失误表示歉意。” 事实上，这篇谷歌云博客文章主要是为了推销产品。文章以网站点击量下降为切入点，向网站运营者介绍如何利用谷歌云服务，以更低的成本应对 AI 爬虫对网站内容的抓取。 根据文章介绍，网站可以借助谷歌的云内容分发网络（Cloud CDN）及相关工具，向 AI 爬虫提供经过精简的纯文本版网页。这样既能降低数据传输成本，也有助于 AI 系",
-     "image": "https://img.ithome.com/newsuploadfiles/2026/12/c5e874d3-a7b9-4bf3-91e6-52e98c96c65e.jpg?x-bce-process=image/format,f_auto",
-     "id": "ee38430f4771",
+     "published": "2026-12-22T06:09:32+00:00",
+     "summary": "IT之家 12 月 22 日消息，英特尔正在为下一代 X e 3P 图形架构完善 Linux 开源图形驱动支持。 据 Phoronix 报道，相关代码已经合并至 Mesa 27.0 开发分支，涉及英特尔 Iris OpenGL 驱动和 ANV Vulkan 驱动。此次更新还将 HF8、BF8 浮点类型接入英特尔着色器编译器，为新架构提供相应的软件支持。 英特尔最新合并至 Mesa 27.0 的代码已经加入原生 FP8 浮点运算支持，同时扩展了 HF8 和 BF8 两种低精度浮点格式。这也是英特尔首次在 Mesa 图形驱动栈中公开启用 X e 3P 架构的原生 FP8 支持。 此次更新主要面向英特尔未来的 X e 3P 产品，包括 Nova Lake-P 处理器的集显，以及代号为 Crescent Island 的数据中心 GPU。 英特尔此前公布的 Crescent Island 已采用 X e 3P 架构，后续以 Arc D 系列为名推出。其中，D270 配备 32 个 Xe 核心和 256 个 XMX AI 引擎，FP8 峰值算力最高可达 1.3 PFLOPS，整卡功耗为 350W。 在内存方面，英特尔官方公布的 D270 参考配置搭载 160GB LPDDR5X 内存，合作厂商定制方案的内存容量最高可扩展至 480GB。该产品主要面向 AI 推理负载，支持从 FP4 到 FP",
+     "image": "https://img.ithome.com/newsuploadfiles/2026/12/aa2e164a-621c-4e9e-8840-f043071f6983.jpg",
+     "id": "9bc692422de6",
      "tags": []
-    }
-   ]
-  },
-  {
-   "key": "t0015",
-   "title": "微软 Win11 26H1 28120.3816 预览发布：新版搜索一步搞定算术、单位换算等",
-   "summary": "IT之家 12 月 22 日消息，微软昨天（12 月 21 日）发布博文，邀请 Experimental (26H1) 频道的 Windows Insider 项目成员， 测试适用于 Windows 11 26H1 的预览版更新，版本号升级为 Build 28120.3816。 本次推送是 Windows Insider 团队 2026 年的最后一个预览版本，完成了上周面向 Beta、Beta (26H1)、Experimental、Experimental (Future Platforms) 全通道的版本布局，未来数周 Insider 团队将进入假期",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "windows",
-    "insider",
-    "28120.3816",
-    "microsoft",
-    "experimental",
-    "win11"
-   ],
-   "image": "img/2026-12-22/a2e8f68df9da3239.webp",
-   "llm_enriched": false,
-   "sources": [
-    "IT之家"
-   ],
-   "articles": [
-    {
-     "title": "微软 Win11 26H1 28120.3816 预览发布：新版搜索一步搞定算术、单位换算等",
-     "url": "https://www.ithome.com/1/045/417.htm",
-     "source": "IT之家",
-     "lang": "zh",
-     "published": "2026-12-21T15:18:06+00:00",
-     "summary": "IT之家 12 月 22 日消息，微软昨天（12 月 21 日）发布博文，邀请 Experimental (26H1) 频道的 Windows Insider 项目成员， 测试适用于 Windows 11 26H1 的预览版更新，版本号升级为 Build 28120.3816。 本次推送是 Windows Insider 团队 2026 年的最后一个预览版本，完成了上周面向 Beta、Beta (26H1)、Experimental、Experimental (Future Platforms) 全通道的版本布局，未来数周 Insider 团队将进入假期休整，筹备 2027 年的预览版本更新。 IT之家附 Windows 11 本次版本核心更新改进如下： 1、实时字幕新增盲文输出支持： 讲述人现在可以通过可刷新盲文显示器读取实时字幕内容，帮助聋盲用户更独立地跟进会议、课堂与实时对话。 用户可以按照自身节奏浏览字幕、回溯查看历史行，并通过快捷指令在讲述人输出与实时字幕输出之间快速切换。 2、蓝牙 LE 音频设备升级全保真通话能力： 蓝牙低功耗音频设备现在可以在调用设备麦克风的同时保持全范围立体声保真度，用户在游戏语音、语音通话、使用语音输入、与 Copilot Chat 进行语音对话时，依然可以获得优质的音频音质，无需在音频清晰度与麦克风可用性之间妥协。 3、新版 Windows 搜",
-     "image": "https://img.ithome.com/newsuploadfiles/2026/12/7c2d7e70-892f-467c-ae7d-28c175c1f7a6.jpg",
-     "id": "6c3e85a4283b",
-     "tags": []
-    }
-   ]
-  },
-  {
-   "key": "t0018",
-   "title": "Samsung’s 2027 home theater lineup looks a lot like a modular competitor – what’s new",
-   "summary": "Samsung’s CES 2027 home theater lineup came early — here’s what I’m looking forward to.",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "home",
-    "theater",
-    "lineup",
-    "samsung",
-    "looks",
-    "lot"
-   ],
-   "image": "img/2026-12-22/dc4e7893b4904156.webp",
-   "llm_enriched": false,
-   "sources": [
-    "ZDNet AI"
-   ],
-   "articles": [
-    {
-     "title": "Samsung’s 2027 home theater lineup looks a lot like a modular competitor – what’s new",
-     "url": "https://www.zdnet.com/home-and-office/samsung-2027-ces-home-theater-news",
-     "source": "ZDNet AI",
-     "lang": "en",
-     "published": "2026-12-21T15:00:10+00:00",
-     "summary": "Samsung’s CES 2027 home theater lineup came early — here’s what I’m looking forward to.",
-     "image": "https://www.zdnet.com/wp-content/uploads/sites/3/samsung27.jpg",
-     "id": "1ec5432ac9df",
-     "tags": [
-      "Home Entertainment"
-     ]
-    }
-   ]
-  },
-  {
-   "key": "t0019",
-   "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
-   "summary": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "labs",
-    "creating",
-    "cashing",
-    "microsoft",
-    "blasts",
-    "crisis"
-   ],
-   "image": "img/2026-12-22/260961d42e47e51e.webp",
-   "llm_enriched": false,
-   "sources": [
-    "TechCrunch AI"
-   ],
-   "articles": [
-    {
-     "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
-     "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it",
-     "source": "TechCrunch AI",
-     "lang": "en",
-     "published": "2026-12-21T13:55:48+00:00",
-     "summary": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.",
-     "image": "",
-     "id": "50c18b99e2fd",
-     "tags": [
-      "AI",
-      "TC"
-     ]
-    }
-   ]
-  },
-  {
-   "key": "t0020",
-   "title": "Vibe coders take on Strava's $80 \"Year in Sport\" paywall",
-   "summary": "Developers are turning free data export into shareable cards.",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "vibe",
-    "coders",
-    "strava",
-    "sport",
-    "paywall",
-    "take"
-   ],
-   "image": "img/2026-12-22/e979d2de16875eb9.webp",
-   "llm_enriched": false,
-   "sources": [
-    "Ars Technica AI"
-   ],
-   "articles": [
-    {
-     "title": "Vibe coders take on Strava's $80 \"Year in Sport\" paywall",
-     "url": "https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall",
-     "source": "Ars Technica AI",
-     "lang": "en",
-     "published": "2026-12-21T13:44:38+00:00",
-     "summary": "Developers are turning free data export into shareable cards.",
-     "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2292059313-500x500-1797888404.jpg",
-     "id": "f1e5e454aaec",
-     "tags": [
-      "AI",
-      "Policy",
-      "strava",
-      "vibe coding"
-     ]
-    }
-   ]
-  },
-  {
-   "key": "t0022",
-   "title": "When AI can outthink us, what still makes humans special?",
-   "summary": "A Catholic philosopher offers an alternative to Silicon Valley's moral vision.",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "outthink",
-    "still",
-    "humans",
-    "special",
-    "makes",
-    "catholic"
-   ],
-   "image": "img/2026-12-22/ee66a2a7bc6f51d9.webp",
-   "llm_enriched": false,
-   "sources": [
-    "Ars Technica AI"
-   ],
-   "articles": [
-    {
-     "title": "When AI can outthink us, what still makes humans special?",
-     "url": "https://arstechnica.com/ai/2026/12/when-ai-can-outthink-us-what-still-makes-humans-special",
-     "source": "Ars Technica AI",
-     "lang": "en",
-     "published": "2026-12-21T13:08:03+00:00",
-     "summary": "A Catholic philosopher offers an alternative to Silicon Valley's moral vision.",
-     "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Candid_Meghan-Sullivan-500x500-1797884939.jpg",
-     "id": "3a7e46b4e59b",
-     "tags": [
-      "AI",
-      "DELTA Project",
-      "Meghan Sullivan",
-      "notre dame",
-      "philosophy"
-     ]
-    }
-   ]
-  },
-  {
-   "key": "t0023",
-   "title": "Robots build solar farms as US solar power growth faces labor shortage",
-   "summary": "One robot can install 600 solar panels per day in tandem with a human coworker.",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "solar",
-    "robots",
-    "farms",
-    "power",
-    "faces",
-    "labor"
-   ],
-   "image": "img/2026-12-22/7e40662f7fd95c04.webp",
-   "llm_enriched": false,
-   "sources": [
-    "Ars Technica AI"
-   ],
-   "articles": [
-    {
-     "title": "Robots build solar farms as US solar power growth faces labor shortage",
-     "url": "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage",
-     "source": "Ars Technica AI",
-     "lang": "en",
-     "published": "2026-12-21T12:29:59+00:00",
-     "summary": "One robot can install 600 solar panels per day in tandem with a human coworker.",
-     "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Maximo-Solar-Panel-Installation-Aerial-500x500.jpg",
-     "id": "041cdce2b51a",
-     "tags": [
-      "AI",
-      "photovoltaic power",
-      "photovoltaics",
-      "physical AI",
-      "Robotics"
-     ]
-    }
-   ]
-  },
-  {
-   "key": "t0024",
-   "title": "Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines",
-   "summary": "The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance.",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "post",
-    "search",
-    "google",
-    "blames",
-    "editorial",
-    "lapse"
-   ],
-   "image": "img/2026-12-22/81b2370fa23f4d34.webp",
-   "llm_enriched": false,
-   "sources": [
-    "TechCrunch AI"
-   ],
-   "articles": [
-    {
-     "title": "Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines",
-     "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines",
-     "source": "TechCrunch AI",
-     "lang": "en",
-     "published": "2026-12-21T12:14:47+00:00",
-     "summary": "The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance.",
-     "image": "",
-     "id": "803ea778c46d",
-     "tags": [
-      "AI",
-      "Search",
-      "ai overviews"
-     ]
-    }
-   ]
-  },
-  {
-   "key": "t0025",
-   "title": "Your Android phone could wake to ‘Hey ChatGPT’ soon – what we know",
-   "summary": "Samsung appears to be planning to give Galaxy phones a new wake word.",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "wake",
-    "phone",
-    "hey",
-    "soon",
-    "know",
-    "samsung"
-   ],
-   "image": "img/2026-12-22/23ae173270c29722.webp",
-   "llm_enriched": false,
-   "sources": [
-    "ZDNet AI"
-   ],
-   "articles": [
-    {
-     "title": "Your Android phone could wake to ‘Hey ChatGPT’ soon – what we know",
-     "url": "https://www.zdnet.com/tech/samsung-galaxy-phones-hey-chatgpt-wake-word",
-     "source": "ZDNet AI",
-     "lang": "en",
-     "published": "2026-12-21T12:01:35+00:00",
-     "summary": "Samsung appears to be planning to give Galaxy phones a new wake word.",
-     "image": "https://www.zdnet.com/wp-content/uploads/sites/3/9059ab14-f950-45e6-b72b-3b3f7fcefd4c.jpg",
-     "id": "3f2af3b8a337",
-     "tags": [
-      "Android"
-     ]
-    }
-   ]
-  },
-  {
-   "key": "t0027",
-   "title": "94% of SMB leaders using AI say it saves their teams ‘meaningful’ time",
-   "summary": "New research shows that 83% of small and medium businesses with AI agents forecast growth over the next year – versus 67% of SMBs without agents.",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "smb",
-    "leaders",
-    "saves",
-    "teams",
-    "meaningful",
-    "using"
-   ],
-   "image": "img/2026-12-22/757aec9e10856fc0.webp",
-   "llm_enriched": false,
-   "sources": [
-    "ZDNet AI"
-   ],
-   "articles": [
-    {
-     "title": "94% of SMB leaders using AI say it saves their teams ‘meaningful’ time",
-     "url": "https://www.zdnet.com/business/smbs-ai-agents-stronger-growth-2027-salesforce-report",
-     "source": "ZDNet AI",
-     "lang": "en",
-     "published": "2026-12-21T11:47:31+00:00",
-     "summary": "New research shows that 83% of small and medium businesses with AI agents forecast growth over the next year – versus 67% of SMBs without agents.",
-     "image": "https://www.zdnet.com/wp-content/uploads/sites/3/buildingsgrowthGettyImages-2272042684.jpg",
-     "id": "2380305a339f",
-     "tags": [
-      "SMB"
-     ]
-    }
-   ]
-  },
-  {
-   "key": "t0028",
-   "title": "Why biologists sense an AI reckoning ahead",
-   "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseas",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "biologists",
-    "sense",
-    "reckoning",
-    "ahead",
-    "story",
-    "originally"
-   ],
-   "image": "img/2026-12-22/0c5801b137e29fd9.webp",
-   "llm_enriched": false,
-   "sources": [
-    "MIT Technology Review AI"
-   ],
-   "articles": [
-    {
-     "title": "Why biologists sense an AI reckoning ahead",
-     "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead",
-     "source": "MIT Technology Review AI",
-     "lang": "en",
-     "published": "2026-12-21T11:26:41+00:00",
-     "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases. It generated them by instructing Claude to examine available genomic data and find things that…",
-     "image": "",
-     "id": "ca72581ccdc9",
-     "tags": [
-      "Artificial intelligence",
-      "App",
-      "artificial intelligence",
-      "The Algorithm"
-     ]
-    }
-   ]
-  },
-  {
-   "key": "t0030",
-   "title": "Another AI employee leaves Google over frontier pacing concerns",
-   "summary": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete.",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "frontier",
-    "concerns",
-    "google",
-    "another",
-    "leaves",
-    "pacing"
-   ],
-   "image": "img/2026-12-22/aa01bf4706371e1a.webp",
-   "llm_enriched": false,
-   "sources": [
-    "TechCrunch AI"
-   ],
-   "articles": [
-    {
-     "title": "Another AI employee leaves Google over frontier pacing concerns",
-     "url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns",
-     "source": "TechCrunch AI",
-     "lang": "en",
-     "published": "2026-12-21T10:13:37+00:00",
-     "summary": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete.",
-     "image": "",
-     "id": "054103a3449e",
-     "tags": [
-      "AI",
-      "ai safety",
-      "Google",
-      "google deepmind"
-     ]
-    }
-   ]
-  },
-  {
-   "key": "t0031",
-   "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
-   "summary": "",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "faster",
-    "lfm3",
-    "laptops",
-    "dflash2",
-    "drafters",
-    "phones"
-   ],
-   "image": "img/2026-12-22/2410e9234e76227d.webp",
-   "llm_enriched": false,
-   "sources": [
-    "Hugging Face"
-   ],
-   "articles": [
-    {
-     "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
-     "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
-     "source": "Hugging Face",
-     "lang": "en",
-     "published": "2026-12-21T10:12:39+00:00",
-     "summary": "",
-     "image": "",
-     "id": "a1a890e0b687",
-     "tags": []
-    }
-   ]
-  },
-  {
-   "key": "t0032",
-   "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
-   "summary": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.",
-   "category": "其他",
-   "importance": 3,
-   "keywords": [
-    "unreleased",
-    "powerful",
-    "partners",
-    "wants",
-    "gpt-ada",
-    "model"
-   ],
-   "image": "img/2026-12-22/f6f05297e93035c4.webp",
-   "llm_enriched": false,
-   "sources": [
-    "TechCrunch AI"
-   ],
-   "articles": [
-    {
-     "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
-     "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model",
-     "source": "TechCrunch AI",
-     "lang": "en",
-     "published": "2026-12-21T10:05:35+00:00",
-     "summary": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.",
-     "image": "",
-     "id": "4c66e0b85ebe",
-     "tags": [
-      "AI",
-      "OpenAI"
-     ]
     }
    ]
   },
   {
    "key": "t0034",
-   "title": "Proton takes on Google Translate with a privacy-focused translation service",
-   "summary": "The AI-powered service translates text, images, and documents across 75 languages without retaining users' content or using it to train AI models.",
+   "title": "Bringing real-time security oversight to AI agents",
+   "summary": "An early assessment of Google DeepMind’s built-in security oversight agent.",
    "category": "其他",
    "importance": 3,
    "keywords": [
-    "service",
-    "proton",
-    "takes",
-    "translate",
-    "privacy-focused",
-    "translation"
+    "oversight",
+    "security",
+    "bringing",
+    "real-time",
+    "agents",
+    "google"
    ],
-   "image": "img/2026-12-22/6ed4d97f7277b8ba.webp",
+   "image": "img/2026-12-23/8bfc9735dd1f327c.webp",
    "llm_enriched": false,
    "sources": [
-    "TechCrunch AI"
+    "Google DeepMind"
    ],
    "articles": [
     {
-     "title": "Proton takes on Google Translate with a privacy-focused translation service",
-     "url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service",
-     "source": "TechCrunch AI",
+     "title": "Bringing real-time security oversight to AI agents",
+     "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+     "source": "Google DeepMind",
      "lang": "en",
-     "published": "2026-12-21T09:42:29+00:00",
-     "summary": "The AI-powered service translates text, images, and documents across 75 languages without retaining users' content or using it to train AI models.",
-     "image": "",
-     "id": "5c9f69a45347",
-     "tags": [
-      "AI",
-      "Proton",
-      "Translation"
-     ]
+     "published": "2026-12-22T06:02:46+00:00",
+     "summary": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+     "image": "https://lh3.googleusercontent.com/ZhM8IQLqznSEvNgPz5cIS2Y8XdnM8v8VvXVpNyuyVQPm0uEnw4t1nJL6CN2Z2lkL4lRbnvCu7PaHQ789CKLIU87IINwXApI9c25vTQCgracm9nPIrw=w528-h297-n-nu-rw-lo",
+     "id": "05b4320b4b5f",
+     "tags": []
     }
    ]
   },
   {
    "key": "t0035",
-   "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
-   "summary": "",
+   "title": "AI’s Next New Thing Could Be an Old Idea",
+   "summary": "In 2017, a paper transformed the AI industry by introducing the transformer. This software building block is now central to large language models and therefore chatbots (it’s the T in ChatGPT). At the time, the standard for processing data sequences such as text was a method call",
    "category": "其他",
    "importance": 3,
    "keywords": [
-    "action",
-    "sim",
-    "jetson",
-    "orin",
-    "nano",
-    "prompt"
+    "thing",
+    "old",
+    "idea",
+    "paper",
+    "data",
+    "recurrence."
    ],
-   "image": "img/2026-12-22/12ece8b9a36f7e6f.webp",
+   "image": "img/2026-12-23/6b6433d3f16bdb83.webp",
    "llm_enriched": false,
    "sources": [
-    "Hugging Face"
+    "IEEE Spectrum AI"
    ],
    "articles": [
     {
-     "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
-     "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
-     "source": "Hugging Face",
+     "title": "AI’s Next New Thing Could Be an Old Idea",
+     "url": "https://spectrum.ieee.org/recurrent-neural-network",
+     "source": "IEEE Spectrum AI",
      "lang": "en",
-     "published": "2026-12-21T09:08:49+00:00",
-     "summary": "",
+     "published": "2026-12-22T06:00:01+00:00",
+     "summary": "In 2017, a paper transformed the AI industry by introducing the transformer. This software building block is now central to large language models and therefore chatbots (it’s the T in ChatGPT). At the time, the standard for processing data sequences such as text was a method called recurrence. According to that 2017 paper, transformers allowed for “dispensing with recurrence…entirely.” But recently, something surprising has happened. Recurrence has made a recurrence. In a recurrent neural network, the system digests data one bite at a time. It updates its internal state with each bite and uses",
+     "image": "https://spectrum.ieee.org/media-library/diagram-of-neural-network-layers-and-attention-matrix-with-colored-shapes-and-squares.png?id=68941140&width=980",
+     "id": "b59bd5503832",
+     "tags": [
+      "Large-language-models",
+      "Recurrent-neural-networks",
+      "Chatbots",
+      "Neural-networks"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t0036",
+   "title": "摩根大通近两年来首次下调全球 CoWoS 需求预期，英伟达 Rubin 芯片放量不及预期",
+   "summary": "IT之家 12 月 22 日消息，近年来，市场对 AI 和 HPC（高性能计算）芯片的需求激增，使得市场对台积电的 CoWoS 先进封装产能的需求也越来越高，一度成为芯片生产中的瓶颈，迫使台积电不断扩大产能。 摩根大通近日（12 月 18 日）发布报告， 自 2025 年第一季度以来首次下调全球 CoWoS 先进封装需求预测 ，将 2026 年至 2028 年的需求预期分别下调 4%、5% 和 6%。此次下调主要受英伟达 Rubin 系列 AI 芯片放量不及预期、亚马逊 Trainium 3 放量放缓等因素影响。 摩根大通预计，2026 年全球 CoWo",
+   "category": "其他",
+   "importance": 3,
+   "keywords": [
+    "cowos",
+    "rubin",
+    "2028"
+   ],
+   "image": "",
+   "llm_enriched": false,
+   "sources": [
+    "IT之家"
+   ],
+   "articles": [
+    {
+     "title": "摩根大通近两年来首次下调全球 CoWoS 需求预期，英伟达 Rubin 芯片放量不及预期",
+     "url": "https://www.ithome.com/1/045/946.htm",
+     "source": "IT之家",
+     "lang": "zh",
+     "published": "2026-12-22T05:42:16+00:00",
+     "summary": "IT之家 12 月 22 日消息，近年来，市场对 AI 和 HPC（高性能计算）芯片的需求激增，使得市场对台积电的 CoWoS 先进封装产能的需求也越来越高，一度成为芯片生产中的瓶颈，迫使台积电不断扩大产能。 摩根大通近日（12 月 18 日）发布报告， 自 2025 年第一季度以来首次下调全球 CoWoS 先进封装需求预测 ，将 2026 年至 2028 年的需求预期分别下调 4%、5% 和 6%。此次下调主要受英伟达 Rubin 系列 AI 芯片放量不及预期、亚马逊 Trainium 3 放量放缓等因素影响。 摩根大通预计，2026 年全球 CoWoS 需求量将达 120.4 万片，同比增长 85%，2027 年进一步增至 235.4 万片，同比增长 96%，2028 年则将达到 323.2 万片，同比增速放缓至 37%。 英伟达是本次需求下调幅度较大的客户之一。摩根大通预计，Rubin 系列芯片放量偏慢的情况将持续至 2027 年第一季度，因此将英伟达未来三年的 CoWoS 需求预期分别下调 5%、4% 和 11%。 产能方面，台积电 CoWoS 月产能将在 2027 年底达到约 19.5 万片，2028 年底进一步增至 22 万片。日月光与安靠（IT之家注：Amkor）等委外封测厂商预计将在 2028 年合计新增约 4 万片月产能，届时两家公司的合计月产能将接近 10 万片",
      "image": "",
-     "id": "d7185ea5b9e1",
+     "id": "a8702b08fb4c",
      "tags": []
     }
    ]
