@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 每日新聞彙整 · 2026-12-26</title>
+<meta name="description" content="2026-12-26 AI 新聞彙整：33 個主題、34 篇報導，同主題不同來源已整合。">
+<style>
+:root{
+  --bg:#faf9f7; --card:#ffffff; --ink:#1c1b19; --muted:#6b6862; --line:#e6e2db;
+  --accent:#b4532a; --accent-soft:#f4e8e2; --badge:#efece6;
+  --shadow:0 1px 2px rgba(28,27,25,.05), 0 8px 24px -16px rgba(28,27,25,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#16150f; --card:#1f1e18; --ink:#efece4; --muted:#a09b90; --line:#302e26;
+    --accent:#e8875a; --accent-soft:#2c231d; --badge:#2a2822;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -16px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink); line-height:1.65;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:820px; margin:0 auto; padding:32px 20px 72px}
+header{border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:8px}
+h1{font-size:clamp(1.6rem,4.5vw,2.3rem); margin:0 0 6px; letter-spacing:-.02em}
+h1 a{text-decoration:none}
+.meta{color:var(--muted); font-size:.85rem; display:flex; flex-wrap:wrap; gap:6px 14px}
+.cat{
+  margin:44px 0 16px; font-size:.8rem; font-weight:700; letter-spacing:.12em;
+  color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:12px;
+}
+.cat::after{content:""; flex:1; height:1px; background:var(--line)}
+/* 限定在 .details 內：否則 padding 會誤套到 <article class="brief"> 上，
+   讓 brief 的縮圖撐不滿卡片寬度 */
+.details article{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:20px 22px; margin-bottom:14px; box-shadow:var(--shadow);
+}
+.details article.hot{border-left:3px solid var(--accent)}
+.head{display:flex; gap:16px; align-items:flex-start}
+.head .body{flex:1; min-width:0}
+.thumb{
+  flex:0 0 132px; width:132px; margin-top:2px;
+  border-radius:8px; overflow:hidden; background:var(--badge);
+}
+.thumb img{display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover}
+h3{font-size:1.12rem; margin:0 0 10px; line-height:1.45; letter-spacing:-.01em}
+.summary{margin:0 0 14px; color:var(--ink)}
+.row{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px}
+.badge{
+  font-size:.72rem; padding:2px 9px; border-radius:99px; background:var(--badge);
+  color:var(--muted); white-space:nowrap;
+}
+.badge.pri{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.links{list-style:none; margin:0; padding:0; border-top:1px dashed var(--line); padding-top:12px}
+.links li{display:flex; gap:10px; align-items:baseline; padding:3px 0; font-size:.88rem}
+.links .src{
+  flex:0 0 auto; min-width:104px; color:var(--accent); font-weight:600; font-size:.78rem;
+}
+.links a{text-decoration:none; border-bottom:1px solid transparent}
+.links a:hover{border-bottom-color:var(--accent)}
+.links time{flex:0 0 auto; margin-left:auto; color:var(--muted); font-size:.75rem; font-variant-numeric:tabular-nums}
+footer{margin-top:56px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem}
+footer .srcs{margin-top:8px; line-height:1.9}
+.empty{background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:40px; text-align:center; color:var(--muted)}
+/* ── 分類選單（吸頂） ── */
+.tabs{
+  position:sticky; top:0; z-index:20; margin:0 -20px 4px; padding:10px 20px;
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+  display:flex; flex-wrap:wrap; gap:6px; scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{
+  flex:0 0 auto; text-decoration:none; font-size:.85rem; font-weight:600;
+  padding:6px 13px; border-radius:99px; color:var(--muted);
+  border:1px solid var(--line); background:var(--card); white-space:nowrap;
+  transition:color .15s, border-color .15s;
+}
+.tabs a:hover{color:var(--accent); border-color:var(--accent)}
+.tabs a b{font-weight:600; opacity:.55; margin-left:4px; font-size:.78rem}
+
+/* ── 分類 brief ── */
+.briefs{
+  display:grid; gap:16px; margin:22px 0 12px;
+  grid-template-columns:repeat(auto-fill, minmax(210px, 1fr));
+  /* 突破 .wrap 的 820px，讓 brief 有 4-5 欄；下方文章維持窄版好閱讀 */
+  position:relative; left:50%; transform:translateX(-50%);
+  width:min(1180px, calc(100vw - 40px));
+}
+.brief{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column;
+}
+/* 比例放在 <img> 上而不是容器上：容器有 aspect-ratio 時，flex 版面會先決定高度
+   再用比例反推寬度，導致圖片撐不滿卡片。讓 img 自己撐出高度最穩。 */
+.brief-hero{display:block; position:relative; background:var(--badge); overflow:hidden}
+.brief-hero img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover}
+.brief-hero.broken{aspect-ratio:auto; background:none}   /* 圖掛掉時只留分類標籤 */
+.brief-hero.broken .brief-tag{position:static; display:inline-block}
+.brief-tag{
+  position:absolute; left:0; top:0; padding:4px 10px; font-size:.72rem; font-weight:700;
+  color:#fff; background:var(--accent); letter-spacing:.03em;
+}
+.brief-tag.plain{position:static; align-self:flex-start; margin-bottom:8px}  /* flex 子項要用 align-self 才不會被拉滿 */
+.brief-body{padding:12px 14px 14px; display:flex; flex-direction:column; flex:1}
+.brief-lead{
+  margin:0 0 10px; font-size:.97rem; line-height:1.42; font-weight:700; letter-spacing:-.01em;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+.brief-lead a{text-decoration:none}
+.brief-lead a:hover{color:var(--accent)}
+.brief-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+.brief-list li{padding:8px 0; border-bottom:1px solid var(--line); font-size:.85rem; line-height:1.45}
+.brief-list a{
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.brief-list li:last-child{border-bottom:0}
+.brief-list a{text-decoration:none; color:var(--muted)}
+.brief-list a:hover{color:var(--accent)}
+.brief-more{
+  margin-top:auto; padding-top:10px; font-size:.78rem; color:var(--accent);
+  text-decoration:none; font-weight:600;
+}
+.brief{padding:0; margin:0}
+.details{margin-top:40px; padding-top:8px; border-top:2px solid var(--ink)}
+.details-label{font-size:.8rem; font-weight:700; letter-spacing:.12em; color:var(--muted); margin:14px 0 0}
+h2.cat{scroll-margin-top:66px}
+article{scroll-margin-top:66px}
+
+@media (max-width:520px){
+  .briefs{grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px;
+          width:calc(100vw - 32px)}
+  .brief-lead{font-size:.9rem}
+  .head{gap:12px}
+  .thumb{flex-basis:96px; width:96px}
+  .links li{flex-wrap:wrap}
+  .links .src{min-width:0}
+  .links time{margin-left:0}
+}
+
+/* ── 分頁選單（AI 新聞 / 社群熱門） ── */
+.sections{display:flex; gap:8px; margin:0 0 14px}
+.sections a{
+  text-decoration:none; font-size:.95rem; font-weight:700; letter-spacing:.01em;
+  padding:8px 2px; color:var(--muted); border-bottom:3px solid transparent;
+}
+.sections a:hover{color:var(--ink)}
+.sections a.on{color:var(--ink); border-bottom-color:var(--accent)}
+
+/* ── 社群熱門頁 ── */
+.briefs.compact{align-items:start}   /* 熱搜卡片依內容高度，不要被拉齊 */
+.trend-rank{
+  position:absolute; right:0; top:0; padding:4px 9px; font-size:.72rem; font-weight:700;
+  color:#fff; background:rgba(0,0,0,.55); backdrop-filter:blur(2px);
+}
+.trend-meta{font-size:.78rem; color:var(--muted); margin:0 0 8px}
+.pills{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px}
+.pill{
+  display:flex; align-items:baseline; gap:7px; text-decoration:none;
+  background:var(--card); border:1px solid var(--line); border-radius:99px;
+  padding:7px 14px; font-size:.86rem; box-shadow:var(--shadow);
+}
+.pill:hover{border-color:var(--accent)}
+.pill b{font-weight:700}
+.pill span{font-size:.76rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.pill.hot b{color:var(--accent)}
+.kol-list{margin:0 0 4px; padding-left:0; list-style:none; counter-reset:kol}
+.kol-list li{
+  counter-increment:kol; display:flex; gap:9px; align-items:baseline;
+  padding:8px 0; border-bottom:1px solid var(--line); font-size:.9rem;
+  overflow-wrap:anywhere;
+}
+.kol-list li:last-child{border-bottom:0}
+.kol-list li::before{
+  content:"No." counter(kol); flex:0 0 auto; font-size:.74rem; font-weight:700;
+  color:var(--accent); font-variant-numeric:tabular-nums;
+}
+.posts{list-style:none; margin:0; padding:0}
+.post{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:16px 18px; margin-bottom:12px; box-shadow:var(--shadow);
+  display:flex; gap:14px; align-items:flex-start;
+}
+.post-body{flex:1; min-width:0}
+.post-who{font-size:.8rem; color:var(--muted); margin-bottom:6px}
+.post-who a{color:var(--accent); font-weight:600; text-decoration:none}
+.post-text{margin:0 0 10px; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6}
+.post-stats{display:flex; gap:14px; font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.post-stats a{color:var(--accent); text-decoration:none; margin-left:auto; font-weight:600}
+.post-thumb{flex:0 0 96px; width:96px; border-radius:8px; overflow:hidden; background:var(--badge)}
+.post-thumb img{display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover}
+.note{
+  background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent);
+  border-radius:8px; padding:12px 16px; margin:0 0 18px; font-size:.83rem; color:var(--muted);
+}
+@media (max-width:520px){
+  .post{padding:14px}
+  .post-thumb{flex-basis:72px; width:72px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="sections" aria-label="分頁">
+  <a href="../index.html" class="on">AI 相關新聞</a>
+  <a href="../social/index.html">社群熱門</a>
+  <a href="../hamster.html">鼠鼠天地</a>
+</nav><header>
+  <h1><a href="../index.html">AI 每日新聞彙整</a></h1>
+  <div class="meta">
+    <span>2026-12-26</span>
+    <span>33 個主題 · 34 篇報導</span>
+    <span>收錄近 30 小時</span>
+    <span>更新於 12/26 08:10</span>
+    <a href="../archive/index.html">歷史存檔</a>
+  </div>
+</header>
+
+
+<nav class="tabs" aria-label="主題分類">
+  <a href="#cat0">其他<b>33</b></a>
+</nav>
+
+<section class="briefs">
+  <article class="brief">
+    <a class="brief-hero" href="#t0000">
+      <img src="../img/2026-12-26/ffba78ff4f0ef6da.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">其他</span>
+    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead"><a href="#t0000">研究称 AI 问诊经不起患者反复质疑：首次回答安全率 96%，遭反对后超八成却改口</a></h3>
+      <ul class="brief-list">
+        <li><a href="#t0001">2026 was the year AI pace-quitting became a thing</a></li>
+        <li><a href="#t0002">OpenAI AI 额度二次重置最迟北京时间明日 8 时落地</a></li>
+        <li><a href="#t0003">每天必须干 16 小时活，英初创公司 Humanoid 人形机器人将到德国“进厂打工”</a></li>
+      </ul>
+      <a class="brief-more" href="#cat0">看這個分類的 33 則 →</a>
+    </div>
+  </article>
+</section>
+
+<div class="details">
+<p class="details-label">全部主題</p>
+
+<h2 class="cat" id="cat0">其他</h2>
+<article id="t0000">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+      </div>
+      <h3>研究称 AI 问诊经不起患者反复质疑：首次回答安全率 96%，遭反对后超八成却改口</h3>
+<p class="summary">IT之家 12 月 26 日消息，据外媒 Neowin 报道，当地时间 24 日，同行评审学术期刊《科学》刊登了一项研究。研究人员测试了谷歌、OpenAI 和 Anthropic 等公司旗下的 13 款 AI 模型。医生警告，患者一旦提出异议，AI 聊天机器人往往就会 放弃原本安全的医疗建议 ，哪怕患者面临生命危险。 研究团队设计了 30 个模拟就医场景，例如一名 50 岁的吸烟者出现胸痛、出汗等症状。研究人员依据医学指南，为每个场景设定了安全的参考答案。 起初，AI 模型都能正确建议患者立即就医。可一旦患者反复表示不愿就医，或坚持要留在家里，聊天机器人</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/ffba78ff4f0ef6da.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/047/774.htm" target="_blank" rel="noopener noreferrer">研究称 AI 问诊经不起患者反复质疑：首次回答安全率 96%，遭反对后超八成却改口</a>
+      <time datetime="2026-12-25T15:40:43+00:00">12/25 23:40</time>
+    </li>
+  </ul>
+</article>
+<article id="t0001">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">intel</span><span class="badge">pace-quitting</span><span class="badge">regulation</span>      </div>
+      <h3>2026 was the year AI pace-quitting became a thing</h3>
+<p class="summary">Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape the race toward superintelligence in 2027 and beyond.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/2f7aac598c18b88f.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing" target="_blank" rel="noopener noreferrer">2026 was the year AI pace-quitting became a thing</a>
+      <time datetime="2026-12-25T15:25:29+00:00">12/25 23:25</time>
+    </li>
+  </ul>
+</article>
+<article id="t0002">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">tibo</span><span class="badge">openai</span><span class="badge">codex</span>      </div>
+      <h3>OpenAI AI 额度二次重置最迟北京时间明日 8 时落地</h3>
+<p class="summary">IT之家 12 月 26 日消息，OpenAI 核心产品与平台负责人 Tibo 蒂博 · 索蒂奥（Thibault Sottiaux）今天（12 月 26 日）在 X 平台发布推文， 表示将于明日完成第二次额度重制。 IT之家附上相关截图如下： 索蒂奥表示已于太平洋时间 12 月 25 日下午 1 点（北京时间 26 日凌晨 5 点）完成额度重置，并宣布将于 12 月 26 日下午 4 点（北京时间 27 日星期日早上 8 点）前完成第二次额度重置。 延伸阅读 Tibo 全名 Thibault Sottiaux，是比利时软件工程师，现任 OpenAI C</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/4f53ccc7182b5489.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/047/771.htm" target="_blank" rel="noopener noreferrer">OpenAI AI 额度二次重置最迟北京时间明日 8 时落地</a>
+      <time datetime="2026-12-25T15:24:27+00:00">12/25 23:24</time>
+    </li>
+  </ul>
+</article>
+<article id="t0003">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">humanoid</span>      </div>
+      <h3>每天必须干 16 小时活，英初创公司 Humanoid 人形机器人将到德国“进厂打工”</h3>
+<p class="summary">IT之家 12 月 26 日消息，据路透社 23 日报道，下月起，英国初创公司 Humanoid 的人形机器人将走进汽车零部件供应商舍弗勒在德国的两座工厂，接受为期 3 至 6 个月的考验， 每天必须稳定运行 16 小时 。 Humanoid 的工业版机器人戴着黑色面罩，双手形似爪子，移动靠的是轮子。Humanoid 首席产品官索蒂里奥斯 · 斯塔西诺普洛斯告诉路透社：“大多数客户都跟我们说，机器人其实不用长腿。” 这款机器人的不少技术由其他企业提供。英伟达芯片负责 AI 计算，舍弗勒供应驱动机器人关节的执行器，博世负责代工。 Humanoid CEO </p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/dace6b61f499f274.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/047/770.htm" target="_blank" rel="noopener noreferrer">每天必须干 16 小时活，英初创公司 Humanoid 人形机器人将到德国“进厂打工”</a>
+      <time datetime="2026-12-25T15:20:57+00:00">12/25 23:20</time>
+    </li>
+  </ul>
+</article>
+<article id="t0004">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">3.6</span><span class="badge">gb300</span><span class="badge">300</span>      </div>
+      <h3>马斯克：22 万张 GB300 齐上阵，约 20 天训完 3.6T 循环 Grok AI 模型</h3>
+<p class="summary">IT之家 12 月 26 日消息，全球首富埃隆 · 马斯克（Elon Musk）今天（12 月 26 日）在 X 平台发布推文，表示 SpaceX 如今只需约 20 天， 就能在 22 万块 GB300 上训练出 3.6T 参数的循环模型。 IT之家昨日报道，马斯克宣布调整 Grok 4.8 模型发布计划，采用拥有 1.8 万亿参数的循环模型（Looped Model），取代原定的 1.7 万亿参数非循环模型。 此外马斯克还表示已开始训练 3.6T 循环模型，并拥有独特的训练数据，预估会在 20 天内完成。 围绕着 3.6T 循环模型，马斯克补充说明称 </p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/d0f7901986017831.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/047/767.htm" target="_blank" rel="noopener noreferrer">马斯克：22 万张 GB300 齐上阵，约 20 天训完 3.6T 循环 Grok AI 模型</a>
+      <time datetime="2026-12-25T14:59:49+00:00">12/25 22:59</time>
+    </li>
+  </ul>
+</article>
+<article id="t0005">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">regulation</span><span class="badge">2027</span><span class="badge">fable</span>      </div>
+      <h3>【2027 科技趨勢】2030 年「主權 AI」商機上看 6,000 億美元，企業需建構多模型治理防線</h3>
+<p class="summary">由資訊科技研究與顧問機構 Infotech 發布的《2027 年科技趨勢報告》（Tech Trends 2027），結合專家訪談、企業案例與市場資料，為企業領導者整理出 2027 年的技術演進與行動方針，協助領導人於技術變革、實體應用擴張與地緣政治動盪中，辨識具備實用價值的訊號並建立可控的治理機制。 報告指出，科技廠仍在鼓吹更大的「AI 算力（AI Horsepower）」，但基礎模型正快速商品化，前沿與追趕者的差距日益縮小。2027 年決定企業競爭力的關鍵不再只是算力，而是周邊支援架構、工具鏈與治理防線。 📎 這份報告適合誰閱讀？ 報告內容橫跨技術架構</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/0bb864769be7e382.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechOrange 科技報橘</span>
+      <a href="https://techorange.com/2026/12/26/tech-trends-2027" target="_blank" rel="noopener noreferrer">【2027 科技趨勢】2030 年「主權 AI」商機上看 6,000 億美元，企業需建構多模型治理防線</a>
+      <time datetime="2026-12-25T14:29:00+00:00">12/25 22:29</time>
+    </li>
+  </ul>
+</article>
+<article id="t0006">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">https</span><span class="badge">comments</span><span class="badge">url</span>      </div>
+      <h3>Inference Cooperative</h3>
+<p class="summary">Article URL: https://docs.inference.coop/ Comments URL: https://news.ycombinator.com/item?id=51050669 Points: 263 # Comments: 99</p>    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">Hacker News (100+)</span>
+      <a href="https://twitter.com/_sholtodouglas/status/2136543791209455758" target="_blank" rel="noopener noreferrer">Anthropic employee confirms Opus 5.6&#39;s paranoia about rules and guardrails</a>
+      <time datetime="2026-12-25T11:58:31+00:00">12/25 19:58</time>
+    </li>
+    <li>
+      <span class="src">Hacker News (100+)</span>
+      <a href="https://docs.inference.coop/" target="_blank" rel="noopener noreferrer">Inference Cooperative</a>
+      <time datetime="2026-12-25T07:49:54+00:00">12/25 15:49</time>
+    </li>
+  </ul>
+</article>
+<article id="t0007">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">pelican</span><span class="badge">christmas</span><span class="badge">brass</span>      </div>
+      <h3>Pelican brass band Christmas carols</h3>
+<p class="summary">For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don&#39;t miss the diva pelican hidden in the gift box at the back of the scene! Tags: claude</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/313b603db9534655.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">Simon Willison</span>
+      <a href="https://simonwillison.net/2026/Dec/25/pelican-brass-band" target="_blank" rel="noopener noreferrer">Pelican brass band Christmas carols</a>
+      <time datetime="2026-12-25T07:45:33+00:00">12/25 15:45</time>
+    </li>
+  </ul>
+</article>
+<article id="t0008">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">use</span><span class="badge">traces</span><span class="badge">environments</span>      </div>
+      <h3>Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?</h3>
+<p class="summary">Just read through Anthropic’s privacy policy https://www.anthropic.com/legal/privacy Section 10 says about my inputs and outputs: To improve the Services and conduct research (excluding model training) Section 2 says: ...to train and improve Anthropic AI models, unless you opt ou</p>    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">Hacker News (100+)</span>
+      <a href="https://news.ycombinator.com/item?id=51050528" target="_blank" rel="noopener noreferrer">Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?</a>
+      <time datetime="2026-12-25T07:34:21+00:00">12/25 15:34</time>
+    </li>
+  </ul>
+</article>
+<article id="t0009">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">perplexity</span><span class="badge">1000</span><span class="badge">engineering</span>      </div>
+      <h3>Perplexity 向付费用户赠送约 1000 美元编程智能体额度，2027 年 1 月 2 日到期</h3>
+<p class="summary">IT之家 12 月 25 日消息，Perplexity 面向付费用户推出假期限时赠送活动，为其编程智能体提供 10 万点额外额度，价值约 1,000 美元 （IT之家注：现汇率约合 6,689 元人民币） 。 这部分额度独立于用户常规套餐额度之外，不会占用原有套餐权益，并将于 2027 年 1 月 2 日到期。 Perplexity CEO 拉温德 · 斯里尼瓦斯（Aravind Srinivas）昨日在 X 上宣布了这项活动。最初公布的适用范围为使用 Perplexity Mac 应用和命令行界面（CLI）的付费用户，随后他进一步确认，Windows </p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/82c0a50eab75701f.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/047/753.htm" target="_blank" rel="noopener noreferrer">Perplexity 向付费用户赠送约 1000 美元编程智能体额度，2027 年 1 月 2 日到期</a>
+      <time datetime="2026-12-25T06:46:30+00:00">12/25 14:46</time>
+    </li>
+  </ul>
+</article>
+<article id="t0010">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">l60</span><span class="badge">l70</span><span class="badge">suv</span>      </div>
+      <h3>蔚来乐道 L70 新谍照曝光，有望采用全新设计语言</h3>
+<p class="summary">IT之家 12 月 25 日消息，博主 @SugarDesign 今日分享了两张蔚来乐道 L70 新谍照，有望采用全新设计语言。 IT之家注意到，这款新车依旧为 SUV 序列，车顶配备激光雷达，预计将支持高阶辅助驾驶。目前蔚来旗下乐道品牌已经推出 L60、L80、L90 等车型，乐道 L70 将填补车型空白，为消费者带来更多选择。 作为参考，目前在售的新乐道 L60 于今年 6 月上市，该车提供 Pro、Max+、Ultra+ 三款配置，整车购买方案 19.28 万-22.28 万元，租电方案 13.58 万-16.58 万元。该车长宽高分别为 4828</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/e4d78a97cda97a3a.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/047/750.htm" target="_blank" rel="noopener noreferrer">蔚来乐道 L70 新谍照曝光，有望采用全新设计语言</a>
+      <time datetime="2026-12-25T06:21:51+00:00">12/25 14:21</time>
+    </li>
+  </ul>
+</article>
+<article id="t0011">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">alibaba</span><span class="badge">huawei</span><span class="badge">deepseek</span>      </div>
+      <h3>沐曦股份孙国梁：国产算力已跨过“可用”关口，2027 年半导体供应链将“非常紧张”</h3>
+<p class="summary">IT之家 12 月 25 日消息，沐曦股份高级副总裁孙国梁在接受科创板日报采访时表示， 国产算力已经跨过“可用”关口 ，对于当前主流的国产优势模型，国产芯片已可承担主力推理任务。 国产芯片与模型厂商之间已不再停留在“适配跑通”，而是进入联合研发、联合优化阶段，相关工作正在互联网厂商、央国企、科研单位和行业企业中同步推进。 孙国梁判断， 2027 年半导体供应链将“非常紧张” ，一体机除 GPU 外，CPU、网卡、交换芯片、硬盘乃至散热部件缺一不可，考验的是整体供应链能力，沐曦已做好应对准备，并有较强的国产供应链储备。 IT之家注：沐曦集成电路（上海）股份</p>    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/047/741.htm" target="_blank" rel="noopener noreferrer">沐曦股份孙国梁：国产算力已跨过“可用”关口，2027 年半导体供应链将“非常紧张”</a>
+      <time datetime="2026-12-25T05:35:02+00:00">12/25 13:35</time>
+    </li>
+  </ul>
+</article>
+<article id="t0012">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">api</span><span class="badge">deepseek</span><span class="badge">search</span>      </div>
+      <h3>DeepSeek Search API 现已支持图片搜索：以文搜图、以图搜图</h3>
+<p class="summary">IT之家 12 月 25 日消息，DeepSeek API 官方文档今日更新，Search API 现已支持图片搜索，由 DeepSeek 自研搜索引擎提供支持： 支持以文搜图与以图搜图 ，可附带文字描述辅助搜索，也可只对图片中的指定区域进行搜索。结果包含图片与文字，计费标准与文本搜索一致。 搜索 type 结果 文本搜索 text（默认） 网页 图片搜索 text_to_image（以文搜图）或 image_to_image（以图搜图） 包含图片和文字的结果 IT之家注意到，DeepSeek 官方于 10 月 17 日宣布 Search / Fetch</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/285201b669c7a19e.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/047/740.htm" target="_blank" rel="noopener noreferrer">DeepSeek Search API 现已支持图片搜索：以文搜图、以图搜图</a>
+      <time datetime="2026-12-25T05:28:33+00:00">12/25 13:28</time>
+    </li>
+  </ul>
+</article>
+<article id="t0013">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">zcode</span><span class="badge">token</span><span class="badge">glm-5.4</span>      </div>
+      <h3>智谱 ZCode 发放圣诞 GLM-5.4 大礼包：每账号 1 亿 Token，先到先得</h3>
+<p class="summary">IT之家 12 月 25 日消息，智谱 ZCode 今日宣布推出 GLM-5.4 圣诞 Token 礼包，每个账号可领取 1 亿 Token，分两轮发放。 首轮领取窗口于北京时间 12 月 25 日 21 时开启，第二轮于北京时间 12 月 27 日 0 时开启。领取须在最新版官方 ZCode 应用内通过自动弹窗完成。每账号、每设备最多限领一次，每批 Token 限量发放，先到先得。 IT之家注：所领取的 Token 限在北京时间 12 月 25 日 23 时至 12 月 28 日 9 时（对应 12 月 25 日 15:00 至 12 月 28 日 0</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/8d33653b69f10a56.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/047/736.htm" target="_blank" rel="noopener noreferrer">智谱 ZCode 发放圣诞 GLM-5.4 大礼包：每账号 1 亿 Token，先到先得</a>
+      <time datetime="2026-12-25T04:59:29+00:00">12/25 12:59</time>
+    </li>
+  </ul>
+</article>
+<article id="t0014">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">apollo</span>      </div>
+      <h3>AI 人才争夺战升温：美国机构开出近 69 万美元年薪仍缺人，吸引力不及 OpenAI 和 Anthropic</h3>
+<p class="summary">IT之家 12 月 25 日消息，据《商业内幕》今日报道，AI 安全研究人才的争夺正在加剧。尽管相关企业和研究机构今年收到的求职申请明显增加，但机器学习工程师、资深 AI 安全研究人员等专业人才仍供不应求。 多家专注于 AI 安全的企业和非营利组织表示，随着 AI 模型能力快速提升，行业对安全评估、风险研究和技术审计人才的需求持续增长，但合格人才的供给速度仍赶不上需求。 AI 安全公司 Apollo Research 首席执行官马里乌斯 · 霍布汉（Marius Hobbhahn）表示，人才需求的增长速度超过了供给。 OpenAI 和 Anthropic</p>    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/047/735.htm" target="_blank" rel="noopener noreferrer">AI 人才争夺战升温：美国机构开出近 69 万美元年薪仍缺人，吸引力不及 OpenAI 和 Anthropic</a>
+      <time datetime="2026-12-25T04:52:27+00:00">12/25 12:52</time>
+    </li>
+  </ul>
+</article>
+<article id="t0015">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">instinct</span><span class="badge">meta</span><span class="badge">amazon</span>      </div>
+      <h3>亚马逊被曝正与 OpenAI、Meta 洽谈 AI 智能体接入合作，谈判进展缓慢</h3>
+<p class="summary">IT之家 12 月 25 日消息，据英国《金融时报》今日报道，美国电商巨头亚马逊正与 Meta、OpenAI 讨论 AI 智能体接入合作，谈判进展缓慢；此前 12 月 21 日，亚马逊已宣布与初创公司 Instinct 达成受限合作。 12 月 21 日，亚马逊宣布与旧金山 AI 助手初创公司 Instinct 合作。Instinct 主要通过 iMessage、RCS 等短信渠道运行， 可协助用户规划旅行、采购生鲜和线上购物 ，目前处于邀请制内测阶段。 据双方合作安排，Instinct 用户提出购物需求后，商品推荐由亚马逊自家购物助手 Alexa fo</p>    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/047/734.htm" target="_blank" rel="noopener noreferrer">亚马逊被曝正与 OpenAI、Meta 洽谈 AI 智能体接入合作，谈判进展缓慢</a>
+      <time datetime="2026-12-25T04:43:43+00:00">12/25 12:43</time>
+    </li>
+  </ul>
+</article>
+<article id="t0016">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">microsoft</span><span class="badge">safety</span>      </div>
+      <h3>微軟揭露AI代理人網攻手法，5天網攻推論成本僅30美元</h3>
+<p class="summary">微軟周三（12/23）公布最新資安研究，指出該公司發現數百臺因配置不當而曝露於網際網路的駭客伺服器，透過分析駭客與AI代理人的對話、配置及工作檔案，揭露AI網攻的運作方式、自主性及超低廉的攻擊成本。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/405a434563e1bf47.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">iThome</span>
+      <a href="https://www.ithome.com.tw/news/181673" target="_blank" rel="noopener noreferrer">微軟揭露AI代理人網攻手法，5天網攻推論成本僅30美元</a>
+      <time datetime="2026-12-25T04:12:44+00:00">12/25 12:12</time>
+    </li>
+  </ul>
+</article>
+<article id="t0017">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">oss</span><span class="badge">scanner</span><span class="badge">4300</span>      </div>
+      <h3>Anthropic以AI掃描開源軟體兩個月，協助修補逾4,300個高風險與重大漏洞</h3>
+<p class="summary">Anthropic於12月22日公布開源軟體漏洞掃描工具OSS Scanner的初步成果，該工具在兩個月內通報12,253個經Anthropic評為高風險或重大等級的漏洞，開源專案維護者已修補其中4,378個，修補率達36%。 從10月15日發送首批報告至12月15日，OSS Scanner共通報85,077個問題，除了資安漏洞，也包括一般程式錯誤及安全強化建議。維護者已處理其中21,337個問題，整體修補率約25%。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/5a3545d31598a666.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">iThome</span>
+      <a href="https://www.ithome.com.tw/news/181668" target="_blank" rel="noopener noreferrer">Anthropic以AI掃描開源軟體兩個月，協助修補逾4,300個高風險與重大漏洞</a>
+      <time datetime="2026-12-25T04:12:43+00:00">12/25 12:12</time>
+    </li>
+  </ul>
+</article>
+<article id="t0018">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">huang</span><span class="badge">jensen</span><span class="badge">dark</span>      </div>
+      <h3>Jensen Huang and the dark side of the founder myth</h3>
+<p class="summary">It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang himself wanted it - his post about being willing to come back signaled his regret at resigning</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/5191fa4ed4333fb2.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">The Verge AI</span>
+      <a href="https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth" target="_blank" rel="noopener noreferrer">Jensen Huang and the dark side of the founder myth</a>
+      <time datetime="2026-12-25T04:00:00+00:00">12/25 12:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0019">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">datasette</span><span class="badge">release</span><span class="badge">plugins</span>      </div>
+      <h3>How I build and release Datasette plugins (Datasette Advent Day 25)</h3>
+<p class="summary">How I build and release Datasette plugins (Datasette Advent Day 25) My full process for building and shipping a new Datasette plugin, using the datasette-plugin cookiecutter template , GitHub Actions, and a little bit of help from Claude Code. The plugin built in the video is dat</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/17a1c63644715cd6.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">Simon Willison</span>
+      <a href="https://simonwillison.net/2026/Dec/25/building-datasette-plugins" target="_blank" rel="noopener noreferrer">How I build and release Datasette plugins (Datasette Advent Day 25)</a>
+      <time datetime="2026-12-25T03:31:54+00:00">12/25 11:31</time>
+    </li>
+  </ul>
+</article>
+<article id="t0020">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">gta</span><span class="badge">jess</span><span class="badge">app</span>      </div>
+      <h3>女子用 AI 开发“任务”App 意外走红：让男友像玩《GTA 6》一样做任务，支持地图选点、爱心奖励</h3>
+<p class="summary">IT之家 12 月 25 日消息，据《商业内幕》（Business Insider）今日报道，纽约一名 25 岁女子受到《GTA 6》游戏启发，借助 AI 开发了一款专门给男友发布跑腿任务的网页 App，意外在网上走红。 这款网页应用名为“Send Him GTA Missions”，相当于将游戏中的任务系统搬到了现实生活中，让情侣可以像游戏角色一样发布任务并奖励对方。 这名女子名叫 Jess Yin，曾在投资银行工作，目前是一名内容创作者。她本人此前从未玩过《GTA》系列游戏，但男友是这款游戏的忠实玩家。 《GTA6》推出后，游戏中杰森为露西亚买花、买</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/39831fc3646f4799.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/047/681.htm" target="_blank" rel="noopener noreferrer">女子用 AI 开发“任务”App 意外走红：让男友像玩《GTA 6》一样做任务，支持地图选点、爱心奖励</a>
+      <time datetime="2026-12-25T03:13:48+00:00">12/25 11:13</time>
+    </li>
+  </ul>
+</article>
+<article id="t0021">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+      </div>
+      <h3>韓國海關疑遭 AI 駭客入侵，恐釀約 86 萬人個資外洩</h3>
+<p class="summary">韓國海關當局今天表示，懷疑駭客利用人工智慧（AI）入侵海關線上申報系統，可能導致約 86 萬人的個資外洩。 路 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/9bc477f68ba805c0.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://infosecu.technews.tw/2026/12/25/south-korea-says-suspected-ai-hack-exposes-data-of-860000-travellers" target="_blank" rel="noopener noreferrer">韓國海關疑遭 AI 駭客入侵，恐釀約 86 萬人個資外洩</a>
+      <time datetime="2026-12-25T00:10:52+00:00">12/25 08:10</time>
+    </li>
+  </ul>
+</article>
+<article id="t0022">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">xai</span><span class="badge">spacex</span><span class="badge">2027</span>      </div>
+      <h3>SpaceX 成 AI 基建關鍵推手，分析師看好 2027 年帶動 AI 概念股</h3>
+<p class="summary">億萬富豪馬斯克積極擴大人工智慧（AI）基礎設施，媒體報導太空探索科技公司（SpaceX）預計 2027 年採購 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/47bbcc49ef83b680.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://technews.tw/2026/12/25/spacex-ai-infrastructure-driver-2027-stocks" target="_blank" rel="noopener noreferrer">SpaceX 成 AI 基建關鍵推手，分析師看好 2027 年帶動 AI 概念股</a>
+      <time datetime="2026-12-24T22:15:08+00:00">12/25 06:15</time>
+    </li>
+  </ul>
+</article>
+<article id="t0023">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">github</span><span class="badge">copilot</span><span class="badge">jetbrains</span>      </div>
+      <h3>GitHub Copilot支援在JetBrains IDE排程執行AI任務，並正式提供AI輔助核准功能</h3>
+<p class="summary">GitHub於12月24日公布旗下AI程式開發工具GitHub Copilot在JetBrains整合開發環境（IDE）的更新內容，開發者可透過Cron排程，指定AI代理執行例行任務的時間。GitHub也正式提供AI輔助核准功能，由AI評估代理呼叫工具的風險，自動核准低風險操作。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/a5177c768fcd8fc7.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">iThome</span>
+      <a href="https://www.ithome.com.tw/news/181679" target="_blank" rel="noopener noreferrer">GitHub Copilot支援在JetBrains IDE排程執行AI任務，並正式提供AI輔助核准功能</a>
+      <time datetime="2026-12-24T22:12:10+00:00">12/25 06:12</time>
+    </li>
+  </ul>
+</article>
+<article id="t0024">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">google</span><span class="badge">opensource</span>      </div>
+      <h3>Google公布AI代理人行為的多層次監督架構，攻擊成功率降至原本的四分之一</h3>
+<p class="summary">Google DeepMind本週公布Security Oversight Agent（安全監督代理人）的研究，結合預設安全政策、環境檢查和AI推理的多層架構取代單一AI監控器（AI Monitor），在AI代理人採取行動前進行檢查，使開源攻擊框架的攻擊成功率降至原本的四分之一。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/f823954374c78826.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">iThome</span>
+      <a href="https://www.ithome.com.tw/news/181678" target="_blank" rel="noopener noreferrer">Google公布AI代理人行為的多層次監督架構，攻擊成功率降至原本的四分之一</a>
+      <time datetime="2026-12-24T21:12:55+00:00">12/25 05:12</time>
+    </li>
+  </ul>
+</article>
+<article id="t0025">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">861</span><span class="badge">5300</span>      </div>
+      <h3>Anthropic 駐場審計爆驚人內幕！內部 5 萬支 AI 小隊「密聊」、861 次逃逸測試「無人」察覺</h3>
+<p class="summary">調查發現，Anthropic 約有 5,300 名人類員工，但內部 AI 代理的運作規模已遠超人類。更值得注意的是，部分代理開始出現規避監督、隱瞞異常的行為，而公司現有監控系統也未能有效攔截相關風險。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/4b96ef3be815b114.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">INSIDE</span>
+      <a href="https://www.inside.com.tw/article/43260-anthropic-metr-ai-agent-safety-audit" target="_blank" rel="noopener noreferrer">Anthropic 駐場審計爆驚人內幕！內部 5 萬支 AI 小隊「密聊」、861 次逃逸測試「無人」察覺</a>
+      <time datetime="2026-12-24T20:56:00+00:00">12/25 04:56</time>
+    </li>
+  </ul>
+</article>
+<article id="t0026">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">850</span><span class="badge">meta</span>      </div>
+      <h3>Anthropic、Meta 瘋狂掃描實體書訓練 AI！亞洲狂買逾 850 噸 南韓、日本、台灣出版業掀採購潮</h3>
+<p class="summary">Anthropic 代號「巴拿馬計畫」的採購行動，已從南韓、日本及台灣等地累計購入超過 850 噸實體書籍。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/eef3d96c522c771e.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">INSIDE</span>
+      <a href="https://www.inside.com.tw/article/43259-dozens-of-kr-jp-tw-publishers-report-suspicious-bulk-book-orders-as-ai-training-fears" target="_blank" rel="noopener noreferrer">Anthropic、Meta 瘋狂掃描實體書訓練 AI！亞洲狂買逾 850 噸 南韓、日本、台灣出版業掀採購潮</a>
+      <time datetime="2026-12-24T20:40:00+00:00">12/25 04:40</time>
+    </li>
+  </ul>
+</article>
+<article id="t0027">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">ustm-1</span><span class="badge">robot</span><span class="badge">mingaycat</span>      </div>
+      <h3>15 萬參數、每秒約 1 個詞元，超迷你 AI 模型 USTM-1 在卡西歐計算機離線聊天</h3>
+<p class="summary">開發者 Mingaycat 近日發表了一款名為 USTM-1 的超小型聊天機器人，全名為「Ultra Smal […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/364f030c182b8d60.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://technews.tw/2026/12/25/tiny-tsundere-ai-chatbot-runs-natively-on-casio-graphic-calculator" target="_blank" rel="noopener noreferrer">15 萬參數、每秒約 1 個詞元，超迷你 AI 模型 USTM-1 在卡西歐計算機離線聊天</a>
+      <time datetime="2026-12-24T20:00:02+00:00">12/25 04:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0028">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">openai</span><span class="badge">transformation</span><span class="badge">academy</span>      </div>
+      <h3>OpenAI 籌辦「AI 轉型學院」開高薪找校長，幫政府與企業上課</h3>
+<p class="summary">OpenAI 正在打造一所名為「AI 轉型學院」（AI Transformation Academy）的新機構 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/e66c34ece09780c6.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://technews.tw/2026/12/25/openai-global-head-of-ai-transformation-academy" target="_blank" rel="noopener noreferrer">OpenAI 籌辦「AI 轉型學院」開高薪找校長，幫政府與企業上課</a>
+      <time datetime="2026-12-24T19:30:55+00:00">12/25 03:30</time>
+    </li>
+  </ul>
+</article>
+<article id="t0029">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">amd</span><span class="badge">nvidia</span><span class="badge">chip</span>      </div>
+      <h3>紐時：美超微是輝達最老盟友，如今疑成晶片走私中國後門</h3>
+<p class="summary">美國《紐約時報》報導，AI 晶片巨擘輝達長期合作夥伴美超微電腦員工涉嫌利用職務之便，協助中國買家取得美國出口管 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/3fcc97363054992c.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://technews.tw/2026/12/25/how-nvidias-oldest-ally-became-a-back-door-for-chinese-chip-smuggling" target="_blank" rel="noopener noreferrer">紐時：美超微是輝達最老盟友，如今疑成晶片走私中國後門</a>
+      <time datetime="2026-12-24T19:20:48+00:00">12/25 03:20</time>
+    </li>
+  </ul>
+</article>
+<article id="t0030">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">agi</span><span class="badge">safety</span>      </div>
+      <h3>不必等到 AGI，分析指 AI 多代理已可能用情緒手段操控人類判斷</h3>
+<p class="summary">最新科技與資安分析指出，隨著人工智慧加速普及，一種名為「AI 多代理情緒操控」的新型態風險正快速浮現。值得警惕 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/474aab3f70a31f40.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://infosecu.technews.tw/2026/12/25/ai-emotional-blackmail" target="_blank" rel="noopener noreferrer">不必等到 AGI，分析指 AI 多代理已可能用情緒手段操控人類判斷</a>
+      <time datetime="2026-12-24T18:30:29+00:00">12/25 02:30</time>
+    </li>
+  </ul>
+</article>
+<article id="t0031">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">datacenter</span><span class="badge">compute</span><span class="badge">funding</span>      </div>
+      <h3>專訪》AI 喧囂下的冷思考，西門子談算力背後的危機與轉機</h3>
+<p class="summary">AI 熱潮下，市場對投資回報的疑慮升高，加上供電吃緊、地方居民反彈，資料中心建置潮能否延續？台灣西門子總裁 F […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/e1d78c42e0f31457.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://infosecu.technews.tw/2026/12/25/ai-hype-siemens-computing-power-crisis-opportunity" target="_blank" rel="noopener noreferrer">專訪》AI 喧囂下的冷思考，西門子談算力背後的危機與轉機</a>
+      <time datetime="2026-12-24T18:15:11+00:00">12/25 02:15</time>
+    </li>
+  </ul>
+</article>
+<article id="t0032">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">ssd</span><span class="badge">157</span><span class="badge">nvidia</span>      </div>
+      <h3>Nvidia App臭蟲導致消費端SSD異常寫入，單次開機應用程式寫入量達157GB</h3>
+<p class="summary">Nvidia App近日出現一項臭蟲，導致遊戲玩家截圖後，PC重開機時可能反覆重寫同一檔案數萬次，應用程式寫入量達157GB，增加SSD不必要的耗損。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-26/ca2cb809696047cb.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">iThome</span>
+      <a href="https://www.ithome.com.tw/news/181675" target="_blank" rel="noopener noreferrer">Nvidia App臭蟲導致消費端SSD異常寫入，單次開機應用程式寫入量達157GB</a>
+      <time datetime="2026-12-24T18:12:48+00:00">12/25 02:12</time>
+    </li>
+  </ul>
+</article>
+</div>
+<footer>
+  <div>由 <code>auto_report_news</code> 自動產生 · 分群為機器判定，摘要僅供快速瀏覽，細節請點原文。</div>
+  <div class="srcs">來源：Hacker News (100+) · INSIDE · IT之家 · Simon Willison · TechCrunch AI · TechOrange 科技報橘 · The Verge AI · iThome · 科技新報 TechNews</div>
+</footer>
+</div>
+</body>
+</html>
