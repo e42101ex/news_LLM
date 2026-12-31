@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 每日新聞彙整 · 2026-12-31</title>
+<meta name="description" content="2026-12-31 AI 新聞彙整：40 個主題、54 篇報導，同主題不同來源已整合。">
+<style>
+:root{
+  --bg:#faf9f7; --card:#ffffff; --ink:#1c1b19; --muted:#6b6862; --line:#e6e2db;
+  --accent:#b4532a; --accent-soft:#f4e8e2; --badge:#efece6;
+  --shadow:0 1px 2px rgba(28,27,25,.05), 0 8px 24px -16px rgba(28,27,25,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#16150f; --card:#1f1e18; --ink:#efece4; --muted:#a09b90; --line:#302e26;
+    --accent:#e8875a; --accent-soft:#2c231d; --badge:#2a2822;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -16px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink); line-height:1.65;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:820px; margin:0 auto; padding:32px 20px 72px}
+header{border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:8px}
+h1{font-size:clamp(1.6rem,4.5vw,2.3rem); margin:0 0 6px; letter-spacing:-.02em}
+h1 a{text-decoration:none}
+.meta{color:var(--muted); font-size:.85rem; display:flex; flex-wrap:wrap; gap:6px 14px}
+.cat{
+  margin:44px 0 16px; font-size:.8rem; font-weight:700; letter-spacing:.12em;
+  color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:12px;
+}
+.cat::after{content:""; flex:1; height:1px; background:var(--line)}
+/* 限定在 .details 內：否則 padding 會誤套到 <article class="brief"> 上，
+   讓 brief 的縮圖撐不滿卡片寬度 */
+.details article{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:20px 22px; margin-bottom:14px; box-shadow:var(--shadow);
+}
+.details article.hot{border-left:3px solid var(--accent)}
+.head{display:flex; gap:16px; align-items:flex-start}
+.head .body{flex:1; min-width:0}
+.thumb{
+  flex:0 0 132px; width:132px; margin-top:2px;
+  border-radius:8px; overflow:hidden; background:var(--badge);
+}
+.thumb img{display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover}
+h3{font-size:1.12rem; margin:0 0 10px; line-height:1.45; letter-spacing:-.01em}
+.summary{margin:0 0 14px; color:var(--ink)}
+.row{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px}
+.badge{
+  font-size:.72rem; padding:2px 9px; border-radius:99px; background:var(--badge);
+  color:var(--muted); white-space:nowrap;
+}
+.badge.pri{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.links{list-style:none; margin:0; padding:0; border-top:1px dashed var(--line); padding-top:12px}
+.links li{display:flex; gap:10px; align-items:baseline; padding:3px 0; font-size:.88rem}
+.links .src{
+  flex:0 0 auto; min-width:104px; color:var(--accent); font-weight:600; font-size:.78rem;
+}
+.links a{text-decoration:none; border-bottom:1px solid transparent}
+.links a:hover{border-bottom-color:var(--accent)}
+.links time{flex:0 0 auto; margin-left:auto; color:var(--muted); font-size:.75rem; font-variant-numeric:tabular-nums}
+footer{margin-top:56px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem}
+footer .srcs{margin-top:8px; line-height:1.9}
+.empty{background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:40px; text-align:center; color:var(--muted)}
+/* ── 分類選單（吸頂） ── */
+.tabs{
+  position:sticky; top:0; z-index:20; margin:0 -20px 4px; padding:10px 20px;
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+  display:flex; flex-wrap:wrap; gap:6px; scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{
+  flex:0 0 auto; text-decoration:none; font-size:.85rem; font-weight:600;
+  padding:6px 13px; border-radius:99px; color:var(--muted);
+  border:1px solid var(--line); background:var(--card); white-space:nowrap;
+  transition:color .15s, border-color .15s;
+}
+.tabs a:hover{color:var(--accent); border-color:var(--accent)}
+.tabs a b{font-weight:600; opacity:.55; margin-left:4px; font-size:.78rem}
+
+/* ── 分類 brief ── */
+.briefs{
+  display:grid; gap:16px; margin:22px 0 12px;
+  grid-template-columns:repeat(auto-fill, minmax(210px, 1fr));
+  /* 突破 .wrap 的 820px，讓 brief 有 4-5 欄；下方文章維持窄版好閱讀 */
+  position:relative; left:50%; transform:translateX(-50%);
+  width:min(1180px, calc(100vw - 40px));
+}
+.brief{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column;
+}
+/* 比例放在 <img> 上而不是容器上：容器有 aspect-ratio 時，flex 版面會先決定高度
+   再用比例反推寬度，導致圖片撐不滿卡片。讓 img 自己撐出高度最穩。 */
+.brief-hero{display:block; position:relative; background:var(--badge); overflow:hidden}
+.brief-hero img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover}
+.brief-hero.broken{aspect-ratio:auto; background:none}   /* 圖掛掉時只留分類標籤 */
+.brief-hero.broken .brief-tag{position:static; display:inline-block}
+.brief-tag{
+  position:absolute; left:0; top:0; padding:4px 10px; font-size:.72rem; font-weight:700;
+  color:#fff; background:var(--accent); letter-spacing:.03em;
+}
+.brief-tag.plain{position:static; align-self:flex-start; margin-bottom:8px}  /* flex 子項要用 align-self 才不會被拉滿 */
+.brief-body{padding:12px 14px 14px; display:flex; flex-direction:column; flex:1}
+.brief-lead{
+  margin:0 0 10px; font-size:.97rem; line-height:1.42; font-weight:700; letter-spacing:-.01em;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+.brief-lead a{text-decoration:none}
+.brief-lead a:hover{color:var(--accent)}
+.brief-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+.brief-list li{padding:8px 0; border-bottom:1px solid var(--line); font-size:.85rem; line-height:1.45}
+.brief-list a{
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.brief-list li:last-child{border-bottom:0}
+.brief-list a{text-decoration:none; color:var(--muted)}
+.brief-list a:hover{color:var(--accent)}
+.brief-more{
+  margin-top:auto; padding-top:10px; font-size:.78rem; color:var(--accent);
+  text-decoration:none; font-weight:600;
+}
+.brief{padding:0; margin:0}
+.details{margin-top:40px; padding-top:8px; border-top:2px solid var(--ink)}
+.details-label{font-size:.8rem; font-weight:700; letter-spacing:.12em; color:var(--muted); margin:14px 0 0}
+h2.cat{scroll-margin-top:66px}
+article{scroll-margin-top:66px}
+
+@media (max-width:520px){
+  .briefs{grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px;
+          width:calc(100vw - 32px)}
+  .brief-lead{font-size:.9rem}
+  .head{gap:12px}
+  .thumb{flex-basis:96px; width:96px}
+  .links li{flex-wrap:wrap}
+  .links .src{min-width:0}
+  .links time{margin-left:0}
+}
+
+/* ── 分頁選單（AI 新聞 / 社群熱門） ── */
+.sections{display:flex; gap:8px; margin:0 0 14px}
+.sections a{
+  text-decoration:none; font-size:.95rem; font-weight:700; letter-spacing:.01em;
+  padding:8px 2px; color:var(--muted); border-bottom:3px solid transparent;
+}
+.sections a:hover{color:var(--ink)}
+.sections a.on{color:var(--ink); border-bottom-color:var(--accent)}
+
+/* ── 社群熱門頁 ── */
+.briefs.compact{align-items:start}   /* 熱搜卡片依內容高度，不要被拉齊 */
+.trend-rank{
+  position:absolute; right:0; top:0; padding:4px 9px; font-size:.72rem; font-weight:700;
+  color:#fff; background:rgba(0,0,0,.55); backdrop-filter:blur(2px);
+}
+.trend-meta{font-size:.78rem; color:var(--muted); margin:0 0 8px}
+.pills{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px}
+.pill{
+  display:flex; align-items:baseline; gap:7px; text-decoration:none;
+  background:var(--card); border:1px solid var(--line); border-radius:99px;
+  padding:7px 14px; font-size:.86rem; box-shadow:var(--shadow);
+}
+.pill:hover{border-color:var(--accent)}
+.pill b{font-weight:700}
+.pill span{font-size:.76rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.pill.hot b{color:var(--accent)}
+.kol-list{margin:0 0 4px; padding-left:0; list-style:none; counter-reset:kol}
+.kol-list li{
+  counter-increment:kol; display:flex; gap:9px; align-items:baseline;
+  padding:8px 0; border-bottom:1px solid var(--line); font-size:.9rem;
+  overflow-wrap:anywhere;
+}
+.kol-list li:last-child{border-bottom:0}
+.kol-list li::before{
+  content:"No." counter(kol); flex:0 0 auto; font-size:.74rem; font-weight:700;
+  color:var(--accent); font-variant-numeric:tabular-nums;
+}
+.posts{list-style:none; margin:0; padding:0}
+.post{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:16px 18px; margin-bottom:12px; box-shadow:var(--shadow);
+  display:flex; gap:14px; align-items:flex-start;
+}
+.post-body{flex:1; min-width:0}
+.post-who{font-size:.8rem; color:var(--muted); margin-bottom:6px}
+.post-who a{color:var(--accent); font-weight:600; text-decoration:none}
+.post-text{margin:0 0 10px; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6}
+.post-stats{display:flex; gap:14px; font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.post-stats a{color:var(--accent); text-decoration:none; margin-left:auto; font-weight:600}
+.post-thumb{flex:0 0 96px; width:96px; border-radius:8px; overflow:hidden; background:var(--badge)}
+.post-thumb img{display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover}
+.note{
+  background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent);
+  border-radius:8px; padding:12px 16px; margin:0 0 18px; font-size:.83rem; color:var(--muted);
+}
+@media (max-width:520px){
+  .post{padding:14px}
+  .post-thumb{flex-basis:72px; width:72px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="sections" aria-label="分頁">
+  <a href="../index.html" class="on">AI 相關新聞</a>
+  <a href="../social/index.html">社群熱門</a>
+  <a href="../hamster.html">鼠鼠天地</a>
+</nav><header>
+  <h1><a href="../index.html">AI 每日新聞彙整</a></h1>
+  <div class="meta">
+    <span>2026-12-31</span>
+    <span>40 個主題 · 54 篇報導</span>
+    <span>收錄近 30 小時</span>
+    <span>更新於 12/31 08:10</span>
+    <a href="../archive/index.html">歷史存檔</a>
+  </div>
+</header>
+
+
+<nav class="tabs" aria-label="主題分類">
+  <a href="#cat0">其他<b>40</b></a>
+</nav>
+
+<section class="briefs">
+  <article class="brief">
+    <a class="brief-hero" href="#t0031">
+      <img src="../img/2026-12-31/c328b46448e85cb3.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.classList.add('broken'); this.remove()">
+      <span class="brief-tag">其他</span>
+    </a>
+    <div class="brief-body">
+      <h3 class="brief-lead"><a href="#t0031">從算力差距、資安風險到 token 稅，微軟 AI 執行長蘇萊曼預測 2027 年 15 大變化</a></h3>
+      <ul class="brief-list">
+        <li><a href="#t0042">駭客從測試環境竊走Google Gemini 4 Hydrogen、Carbon部分版本的程式碼</a></li>
+        <li><a href="#t0043">不只電腦版中招，Anthropic 坦承 Claude 手機版暗藏裝置檢測碼並緊急關閉</a></li>
+        <li><a href="#t0012">马斯克被曝利用 Anthropic 模型训练 Grok 遭封禁，SpaceX 相关员工被永久切断访问权限</a></li>
+      </ul>
+      <a class="brief-more" href="#cat0">看這個分類的 40 則 →</a>
+    </div>
+  </article>
+</section>
+
+<div class="details">
+<p class="details-label">全部主題</p>
+
+<h2 class="cat" id="cat0">其他</h2>
+<article id="t0031" class="hot">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">3 家媒體報導</span><span class="badge">microsoft</span><span class="badge">2027</span><span class="badge">compute</span>      </div>
+      <h3>從算力差距、資安風險到 token 稅，微軟 AI 執行長蘇萊曼預測 2027 年 15 大變化</h3>
+<p class="summary">Microsoft AI（MAI）執行長蘇萊曼（Mustafa Suleyman）在 X 平台發表長文，提出 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/c328b46448e85cb3.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/027.htm" target="_blank" rel="noopener noreferrer">微软 AI 掌舵者苏莱曼预测超级智能有望在 2027 年底前出现、明年有超 10 万台人形机器人出货，大多数在中国制造</a>
+      <time datetime="2026-12-30T05:14:12+00:00">12/30 13:14</time>
+    </li>
+    <li>
+      <span class="src">數位時代</span>
+      <a href="https://www.bnext.com.tw/article/93703/mustafa-suleyman-15-ai-predictions-2027" target="_blank" rel="noopener noreferrer">微軟AI掌門人2027年15大預測：AI自己開公司、賺錢買算力，連人類都難以關掉它？</a>
+      <time datetime="2026-12-30T03:44:00+00:00">12/30 11:44</time>
+    </li>
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://technews.tw/2026/12/30/mustafa-suleyman-outlines-15-ai-predictions-for-2027" target="_blank" rel="noopener noreferrer">從算力差距、資安風險到 token 稅，微軟 AI 執行長蘇萊曼預測 2027 年 15 大變化</a>
+      <time datetime="2026-12-30T00:34:51+00:00">12/30 08:34</time>
+    </li>
+  </ul>
+</article>
+<article id="t0042" class="hot">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">3 家媒體報導</span><span class="badge">hydrogen</span><span class="badge">carbon</span><span class="badge">gemini</span>      </div>
+      <h3>駭客從測試環境竊走Google Gemini 4 Hydrogen、Carbon部分版本的程式碼</h3>
+<p class="summary">12月29日Google公告其雲端測試環境在聖誕假期遭到駭客入侵，關於Gemini 4 Hydrogen和Carbon這兩款已廣泛開放使用的AI模型，有部分版本程式碼遭竊。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/3c9fc1ee4d03a183.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">iThome</span>
+      <a href="https://www.ithome.com.tw/news/181793" target="_blank" rel="noopener noreferrer">駭客從測試環境竊走Google Gemini 4 Hydrogen、Carbon部分版本的程式碼</a>
+      <time datetime="2026-12-30T03:12:40+00:00">12/30 11:12</time>
+    </li>
+    <li>
+      <span class="src">TechOrange 科技報橘</span>
+      <a href="https://techorange.com/2026/12/30/google-gemini-4-code-stolen-in-hack" target="_blank" rel="noopener noreferrer">Google 證實測試環境遭駭！兩款 Gemini 4 模型程式碼遭竊，「模型權重」是否外流成關鍵</a>
+      <time datetime="2026-12-29T20:25:40+00:00">12/30 04:25</time>
+    </li>
+    <li>
+      <span class="src">INSIDE</span>
+      <a href="https://www.inside.com.tw/article/43287-google-gemini-4-hydrogen-carbon-code-theft" target="_blank" rel="noopener noreferrer">Google 聖誕節遭駭！兩款 Gemini 4 模型程式碼遭竊，下一代模型未見受影響</a>
+      <time datetime="2026-12-29T19:40:00+00:00">12/30 03:40</time>
+    </li>
+    <li>
+      <span class="src">iThome</span>
+      <a href="https://www.ithome.com.tw/news/181805" target="_blank" rel="noopener noreferrer">【資安日報】12月30日，MyData近46萬戶戶籍資料疑外洩，多次資安檢測未能發現弱點，數發部將強化API安全</a>
+      <time datetime="2026-12-29T18:12:16+00:00">12/30 02:12</time>
+    </li>
+  </ul>
+</article>
+<article id="t0043" class="hot">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">3 家媒體報導</span><span class="badge">claude</span><span class="badge">anthropic</span><span class="badge">desktop</span>      </div>
+      <h3>不只電腦版中招，Anthropic 坦承 Claude 手機版暗藏裝置檢測碼並緊急關閉</h3>
+<p class="summary">Anthropic 的裝置檢測爭議從電腦延伸到手機。該公司證實，除了 Claude Desktop 桌面程式外 […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/524ada474e8fb9c0.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">iThome</span>
+      <a href="https://www.ithome.com.tw/news/181798" target="_blank" rel="noopener noreferrer">Anthropic證實行動版Claude亦涉及裝置掃描測試，將移除程式碼及刪除資料</a>
+      <time datetime="2026-12-30T03:12:21+00:00">12/30 11:12</time>
+    </li>
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://infosecu.technews.tw/2026/12/30/anthropic-device-detection-controversy" target="_blank" rel="noopener noreferrer">不只電腦版中招，Anthropic 坦承 Claude 手機版暗藏裝置檢測碼並緊急關閉</a>
+      <time datetime="2026-12-29T22:50:42+00:00">12/30 06:50</time>
+    </li>
+    <li>
+      <span class="src">INSIDE</span>
+      <a href="https://www.inside.com.tw/article/43284-claude-desktop-umber-finch-device-check-module-reverse-engineering-anthropic-test-turned-off" target="_blank" rel="noopener noreferrer">Claude Desktop 被挖出監控使用者電腦，Anthropic 稱是反帳號農場測試且已關閉</a>
+      <time datetime="2026-12-29T20:20:00+00:00">12/30 04:20</time>
+    </li>
+  </ul>
+</article>
+<article id="t0012">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">2 家媒體報導</span><span class="badge">grok</span><span class="badge">xai</span><span class="badge">spacex</span>      </div>
+      <h3>马斯克被曝利用 Anthropic 模型训练 Grok 遭封禁，SpaceX 相关员工被永久切断访问权限</h3>
+<p class="summary">IT之家 12 月 30 日消息，据《纽约时报》报道，马斯克旗下 SpaceX 工程师秘密利用 Anthropic 的人工智能模型训练自家 Grok 聊天机器人，被 Anthropic 发现后，相关访问权限遭到切断， 涉及数百名参与数据标注和模型训练的员工 。 Anthropic 发现后向 SpaceX 管理层提出交涉，SpaceX 随后关闭相关员工的模型访问权限， 并叫停利用 Anthropic 模型训练 Grok 的项目 。十余名 SpaceX 现任、前员工受访时称，一年多以来，SpaceX 一直借助 Anthropic 的模型优化 Grok，每次被</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/71b14e3001cc86ef.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/073.htm" target="_blank" rel="noopener noreferrer">《纽约时报》曝 Grok 秘密蒸馏 Claude 模型超一年，马斯克怒斥“地球最垃圾报纸”</a>
+      <time datetime="2026-12-30T15:34:06+00:00">12/30 23:34</time>
+    </li>
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://technews.tw/2026/12/31/grok-trained-claude-musk-says-data-minimal" target="_blank" rel="noopener noreferrer">傳 Grok 利用 Claude 進行訓練，馬斯克稱相關資料微乎其微</a>
+      <time datetime="2026-12-30T15:26:51+00:00">12/30 23:26</time>
+    </li>
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/061.htm" target="_blank" rel="noopener noreferrer">马斯克被曝利用 Anthropic 模型训练 Grok 遭封禁，SpaceX 相关员工被永久切断访问权限</a>
+      <time datetime="2026-12-30T07:58:41+00:00">12/30 15:58</time>
+    </li>
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/019.htm" target="_blank" rel="noopener noreferrer">马斯克又“画饼”？承诺年内推出的 AI 版《奥德赛》悬了</a>
+      <time datetime="2026-12-30T04:53:14+00:00">12/30 12:53</time>
+    </li>
+  </ul>
+</article>
+<article id="t0017">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">2 家媒體報導</span><span class="badge">pixel</span><span class="badge">phones</span><span class="badge">features</span>      </div>
+      <h3>7 underrated Pixel features I swear by – after a decade with Google’s phones</h3>
+<p class="summary">While the latest phones are chock full of cool tricks, many of these features have trickled down to older models, too.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/cc9435093cb09712.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">ZDNet AI</span>
+      <a href="https://www.zdnet.com/tech/7-underrated-pixel-features-i-swear-by-after-a-decade-with-googles-phones" target="_blank" rel="noopener noreferrer">7 underrated Pixel features I swear by – after a decade with Google’s phones</a>
+      <time datetime="2026-12-30T08:26:12+00:00">12/30 16:26</time>
+    </li>
+    <li>
+      <span class="src">The Verge AI</span>
+      <a href="https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature" target="_blank" rel="noopener noreferrer">Google pulls yet another Pixel AI feature that it hyped at launch</a>
+      <time datetime="2026-12-30T03:00:48+00:00">12/30 11:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0000">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">samsung</span><span class="badge">agent</span><span class="badge">digitimes</span>      </div>
+      <h3>三星首度讓AI代理操作電腦　半導體部門導入面臨資安考驗</h3>
+<p class="summary">三星電子（Samsung Electronics）加速推動人工智慧轉型（AX），繼2026年6月開放員工使用外部生成式AI服務後，進一步導入自有辦公AI代理SPICA（Samsung Productive Intelligent Co-work Agent），讓AI...</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/730330c7a59864e0.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000779809_7W19FK18LBNRD5LK1MBO4&amp;wpidx=5" target="_blank" rel="noopener noreferrer">DIGITIMES Today：中國AI算力「退路」接連關閉 | Tesla領航台灣EV總銷售拚5萬輛 | 三星首度讓AI代理操作電腦</a>
+      <time datetime="2026-12-30T21:00:00+00:00">12/31 05:00</time>
+    </li>
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000779732_2DS80FWL2KBVYZ3TH9YCK&amp;wpidx=5" target="_blank" rel="noopener noreferrer">三星首度讓AI代理操作電腦　半導體部門導入面臨資安考驗</a>
+      <time datetime="2026-12-30T16:00:00+00:00">12/31 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0001">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">rapidus</span><span class="badge">nvidia</span><span class="badge">rapid</span>      </div>
+      <h3>Rapidus 攜手 NVIDIA 布局 AI 晶圓廠，日本半導體復興尋求新突破</h3>
+<p class="summary">日本半導體國家隊 Rapidus 正加速推動 2 奈米先進製程量產計畫。近期 Rapidus 發表「Rapid […]</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/d83049c4d3b7e30e.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">科技新報 TechNews</span>
+      <a href="https://technews.tw/2026/12/31/japans-rapidus-taps-nvidia-to-speed-up-chipmaking" target="_blank" rel="noopener noreferrer">Rapidus 攜手 NVIDIA 布局 AI 晶圓廠，日本半導體復興尋求新突破</a>
+      <time datetime="2026-12-30T16:00:52+00:00">12/31 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0002">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">huawei</span><span class="badge">regulation</span><span class="badge">nvidia</span>      </div>
+      <h3>中國AI算力「退路」接連關閉　華為成主要依靠卻僧多粥少</h3>
+<p class="summary">中國AI模型業者過去取得先進算力，普遍都是透過購買NVIDIA合規晶片、租用海外資料中心，或改用本土晶片。但在2026年底，因應美國最新的晶片管制法案，前兩條路幾乎同時受阻。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/79f89f95db46c050.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&amp;cat=40&amp;id=0000779768_U9X8M5L95SGQ4K95LUTE7&amp;wpidx=3" target="_blank" rel="noopener noreferrer">中國AI算力「退路」接連關閉　華為成主要依靠卻僧多粥少</a>
+      <time datetime="2026-12-30T16:00:00+00:00">12/31 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0003">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">vdc</span><span class="badge">1500</span><span class="badge">datacenter</span>      </div>
+      <h3>AI供電探索1,500VDC　電源櫃獨立化、轉換模組貼近晶片</h3>
+<p class="summary">隨著AI晶片功耗及機櫃運算密度持續攀升，AI資料中心（AIDC）的電力需求已非單純提高電源供應器功率所能滿足，從電網、資料中心配電到晶片端供電，均面臨架構上的改變。除了目前積極推動的±400V及800V高壓直流（HVDC）供電架構外，據了解...</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/4067e2ad7ebdf88b.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&amp;cat=90&amp;id=0000779770_IVW8GYHB6NIPF91YWMMAT&amp;wpidx=3" target="_blank" rel="noopener noreferrer">AI供電探索1,500VDC　電源櫃獨立化、轉換模組貼近晶片</a>
+      <time datetime="2026-12-30T16:00:00+00:00">12/31 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0004">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">datacenter</span><span class="badge">funding</span><span class="badge">hyperscaler</span>      </div>
+      <h3>AI基建投資沒有煞車　科技巨擘搶建算力、資料中心能否賺回千億投資？</h3>
+<p class="summary">人工智慧（AI）帶動算力需求快速成長，科技大廠持續加碼AI基礎設施投資。2026年美國超大規模（Hyperscaler）雲端業者資本支出上看7,600億美元。大量資金投入資料中心與運算設備，也讓市場開始關注——AI需求能否持續成長，撐起這...</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/a7be6f6beaa3212c.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&amp;cat=40&amp;id=0000778718_5YC8KZY4098IXV9JGN3VR&amp;wpidx=3" target="_blank" rel="noopener noreferrer">AI基建投資沒有煞車　科技巨擘搶建算力、資料中心能否賺回千億投資？</a>
+      <time datetime="2026-12-30T16:00:00+00:00">12/31 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0005">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">robot</span><span class="badge">embodied</span>      </div>
+      <h3>中國智平方擴大南韓製造業布局　瞄準中小企業缺工、尋求AI模型合作</h3>
+<p class="summary">中國具身智慧（Embodied AI）機器人新創智平方（AI² Robotics）加速拓展南韓市場，繼攜手當地產學界規劃將機器人導入工業馬達產線後，目前已接觸多家具有不同生產需求的南韓中小企業，除瞄準製造業缺工商機外，亦有意與當地機器人基礎模型開發業者...</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/1abbb1ed7f87a6ac.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000779614_KJO55GTH2674YO32Q0A5Z&amp;wpidx=5" target="_blank" rel="noopener noreferrer">中國智平方擴大南韓製造業布局　瞄準中小企業缺工、尋求AI模型合作</a>
+      <time datetime="2026-12-30T16:00:00+00:00">12/31 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0006">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">hbm</span><span class="badge">dram</span><span class="badge">sk-hynix</span>      </div>
+      <h3>客製HBM燒向單元設計　三星、SK海力士領跑3D DRAM氧化物電晶體</h3>
+<p class="summary">人工智慧（AI）推論需求快速成長，推動高頻寬記憶體（HBM）技術走向新一輪架構變革。未來記憶體堆疊技術將從DRAM晶粒垂直堆疊，進一步延伸至晶粒內部的記憶體單元（cell）堆疊，HBM客製化競爭重心也可望由基礎晶粒（base die）逐漸轉向記憶體單元設計。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/102bb01a30bfaee2.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000779727_9PR6ISTO3411IL605955O&amp;wpidx=5" target="_blank" rel="noopener noreferrer">客製HBM燒向單元設計　三星、SK海力士領跑3D DRAM氧化物電晶體</a>
+      <time datetime="2026-12-30T16:00:00+00:00">12/31 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0007">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+      </div>
+      <h3>電網擴建難追用電需求　AI輔助調度釋放輸電潛力</h3>
+<p class="summary">AI世代下全球電力產業面臨的不只是發電量不足，更有電力無法順利送達用電端的輸電瓶頸。但由於新建輸電線路及變電所耗時，業者也開始設法透過人工智慧（AI）及最佳化軟體，提高既有電網的使用效率。目前除了Google投入相關AI模型開發，美國、歐洲也已有電網業者導入相...</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/6f5835746e7f203e.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000779681_10T5M5IW9V4NGF00L3BC1&amp;wpidx=5" target="_blank" rel="noopener noreferrer">電網擴建難追用電需求　AI輔助調度釋放輸電潛力</a>
+      <time datetime="2026-12-30T16:00:00+00:00">12/31 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0008">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">datacenter</span><span class="badge">funding</span>      </div>
+      <h3>AI熱潮推升大馬經濟　檳城、柔佛、雪州各有布局</h3>
+<p class="summary">過去一年，人工智慧（AI）帶動馬來西亞經濟成長，電機與電子（E&amp;E）出口表現強勁，資料中心投資熱度不減，但也呈現產業與地區集中的現象。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/0a9aa07100758d1f.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=9&amp;id=0000779790_T3V84BWT8H45BI1NY2Z6P&amp;wpidx=5" target="_blank" rel="noopener noreferrer">AI熱潮推升大馬經濟　檳城、柔佛、雪州各有布局</a>
+      <time datetime="2026-12-30T16:00:00+00:00">12/31 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0009">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">openai</span>      </div>
+      <h3>【漫圖秒懂】甲骨文建廠資金到位　能否回收關鍵在OpenAI</h3>
+    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/f930c16398319238.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">DIGITIMES</span>
+      <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlId=1&amp;id=0000779349_N7U4VA0M396EFAL22OX49&amp;wpidx=5" target="_blank" rel="noopener noreferrer">【漫圖秒懂】甲骨文建廠資金到位　能否回收關鍵在OpenAI</a>
+      <time datetime="2026-12-30T16:00:00+00:00">12/31 00:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0010">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">opus</span><span class="badge">github</span><span class="badge">copilot</span>      </div>
+      <h3>微软首席开发者布道师称对软件彻底失去兴趣：AI 时代敲几句提示词就能做出应用</h3>
+<p class="summary">IT之家 12 月 31 日消息，当地时间 29 日，微软首席开发者布道师伯克 · 霍兰德发表了一篇题为《我对软件彻底失去兴趣了》的博文。在他看来，有 Anthropic 的 Claude Opus 等工具代写代码，做什么软件都不过是一句提示词的事。 “我就不信有什么东西你能做出来，我开口让 AI 做却做不出来。我不需要你开发的工具。真要用到什么工具，我随时可以让 Opus 现做一个。用完这一次，也许我这辈子都不会再碰它了。那又怎样？” 霍兰德曾参与推出微软旗下 AI 编程助手 GitHub Copilot 的多项功能。在他看来，面对 AI 的冲击，恐怕</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/46d61d4a5f5fe667.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/078.htm" target="_blank" rel="noopener noreferrer">微软首席开发者布道师称对软件彻底失去兴趣：AI 时代敲几句提示词就能做出应用</a>
+      <time datetime="2026-12-30T15:54:19+00:00">12/30 23:54</time>
+    </li>
+  </ul>
+</article>
+<article id="t0011">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">gpt-6.3</span><span class="badge">astra</span><span class="badge">6.3</span>      </div>
+      <h3>隔 12 天就“变笨”了：OpenAI GPT-6.3 Astra AI 被曝暗中“降智”</h3>
+<p class="summary">IT之家 12 月 31 日消息，开发者 @marcthecreatorr 今天（12 月 31 日）在 X 平台发布推文，分享了一段对比视频， 展示了 2026 年 12 月 18 日和 12 月 30 日（相隔 12 天）完成同一任务时的两组输出，从而质疑 GPT-6.3 Astra 模型被“降智”。 该开发者于 12 月 18 日发布测试视频，对比 GPT-6.3 Astra 和 Claude Fable 5.2 模型。使用完全相同的提示词，他于 12 月 30 日再次测试 GPT-6.3 Astra，发现效果明显变差，因此怀疑模型能力被调低。IT</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/bee59b5bb031a0ee.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/077.htm" target="_blank" rel="noopener noreferrer">隔 12 天就“变笨”了：OpenAI GPT-6.3 Astra AI 被曝暗中“降智”</a>
+      <time datetime="2026-12-30T15:50:33+00:00">12/30 23:50</time>
+    </li>
+  </ul>
+</article>
+<article id="t0013">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">fbi</span><span class="badge">gemini</span>      </div>
+      <h3>IT早报 1231：2027 首批国补资金下达；曝微信 iOS 灰测云备份聊天记录功能；谷歌承认两款最强 Gemini 4 模型被盗；格力推出家用冰箱十年免费包修服务...</h3>
+<p class="summary">“IT早报”时间，大家好，现在是 2026 年 12 月 31 日星期四，今天的重要科技资讯有： 1. 400 亿元！2027 年第一批“国补”资金正式下达 近日，国家发展改革委会同有关部门，下达 2027 年第一批超长期特别国债支持设备更新项目清单，共安排约 490 亿元资金支持住宅老旧电梯、工业、交通运输、教育、医疗、检验检测等方面约 2500 个项目；下达 2027 年第一批 400 亿元超长期特别国债支持消费品以旧换新资金，支持地方抓紧启动实施 2027 年以旧换新政策，更好满足元旦、春节假期群众消费需求。&gt;&gt; 查看详情 2. 曝微信 iOS 版</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/339e1757299b8a33.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/071.htm" target="_blank" rel="noopener noreferrer">IT早报 1231：2027 首批国补资金下达；曝微信 iOS 灰测云备份聊天记录功能；谷歌承认两款最强 Gemini 4 模型被盗；格力推出家用冰箱十年免费包修服务...</a>
+      <time datetime="2026-12-30T15:24:48+00:00">12/30 23:24</time>
+    </li>
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/069.htm" target="_blank" rel="noopener noreferrer">黑客盯上的不只谷歌最强 AI 模型？曝 Anthropic 也发现并挫败类似入侵企图</a>
+      <time datetime="2026-12-30T15:05:16+00:00">12/30 23:05</time>
+    </li>
+  </ul>
+</article>
+<article id="t0014">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">windows</span><span class="badge">win32</span><span class="badge">win11</span>      </div>
+      <h3>前微软高管：C# 扼杀 Win11 客户端开发，AI 时代应回归 Win32</h3>
+<p class="summary">IT之家 12 月 31 日消息，戴维 · 索贝斯基（David Sobeski）于 12 月 29 日在 X 平台发布推文， 认为 C#“扼杀”了 Windows 客户端开发，AI 时代应回归 Win32。 IT之家查询公开资料，索贝斯基是一位美国资深科技与产品高管，职业生涯超过三十年。他曾在微软（1994~2006）、雅虎、迪士尼、Salesforce、阿迪达斯和惠普担任要职，目前常驻西雅图，担任技术顾问。 在微软任职期间，索贝斯基曾担任微软总经理，参与开发 Windows、Internet Explorer、Visual Basic、Exchang</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/3969db7c9f8bd25f.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/070.htm" target="_blank" rel="noopener noreferrer">前微软高管：C# 扼杀 Win11 客户端开发，AI 时代应回归 Win32</a>
+      <time datetime="2026-12-30T15:22:14+00:00">12/30 23:22</time>
+    </li>
+  </ul>
+</article>
+<article id="t0015">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">phone</span><span class="badge">one-handed</span><span class="badge">easier</span>      </div>
+      <h3>How to use your Android phone one-handed: 6 settings that make it easier</h3>
+<p class="summary">Whether it’s out of convenience or necessity, using your phone one-handed is easier than ever. Here’s how to set up your device.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/5fe70ad7d8d3ad39.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">ZDNet AI</span>
+      <a href="https://www.zdnet.com/tech/android-phone-one-handed-features-accessibility" target="_blank" rel="noopener noreferrer">How to use your Android phone one-handed: 6 settings that make it easier</a>
+      <time datetime="2026-12-30T14:00:14+00:00">12/30 22:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0016">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">linux</span><span class="badge">even</span><span class="badge">distro</span>      </div>
+      <h3>This 100MB Linux distro is incredibly lightweight and fast – even on old PCs</h3>
+<p class="summary">SliTaz delivers a fully functional Linux desktop that you can even carry around on a USB drive.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/5b413618537e0edc.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">ZDNet AI</span>
+      <a href="https://www.zdnet.com/tech/slitaz-lightweight-linux-distro-100mb-usb" target="_blank" rel="noopener noreferrer">This 100MB Linux distro is incredibly lightweight and fast – even on old PCs</a>
+      <time datetime="2026-12-30T11:00:03+00:00">12/30 19:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0018">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">firecrawl</span><span class="badge">chatgpt</span><span class="badge">2.5</span>      </div>
+      <h3>Firecrawl 推出人物搜尋，讓ChatGPT 與 Claude 可查 2.5 億筆職場檔案</h3>
+<p class="summary">Firecrawl 推出 ChatGPT 與 Claude 適用的人物搜尋，可依職位、公司與地點搜尋超過 2.5 億筆檔案，並在 65 家以上的人物資料供應商之間自動換源。使用者需要登入 Firecrawl 帳號或使用 API key。</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/f48acb935ff5d860.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">INSIDE</span>
+      <a href="https://www.inside.com.tw/article/43285-firecrawl-people-search-chatgpt-claude-250-million-profiles-65-providers-alexandria" target="_blank" rel="noopener noreferrer">Firecrawl 推出人物搜尋，讓ChatGPT 與 Claude 可查 2.5 億筆職場檔案</a>
+      <time datetime="2026-12-30T08:24:00+00:00">12/30 16:24</time>
+    </li>
+  </ul>
+</article>
+<article id="t0019">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">ps6</span><span class="badge">atlite1</span><span class="badge">amd</span>      </div>
+      <h3>索尼 PS6 芯片疑遭曝光，AMD RDNA 5 驱动显示“ATLite1”已达 B0 修订</h3>
+<p class="summary">IT之家 12 月 30 日消息，Wccftech 今日报道，索尼 PlayStation 6（PS6）芯片研发可能已经进入较为成熟的阶段。 AnandTech 论坛用户 SixPie 今日在 AMD 即将推出的 Alpha Trion（RDNA 5）Windows 驱动中，发现了疑似与索尼下一代游戏主机有关的芯片代号，其中 ATLite1 已标记为 B0 修订版本。 驱动中出现的相关条目包括 ATLite1 B0 和 ATLite3。由于 AMD 此前曾使用 Lite 后缀命名游戏主机 GPU，例如 PS5 的 GPU 代号为 Navi10Lite，因</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/22fa6dc5fdcc24e1.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/060.htm" target="_blank" rel="noopener noreferrer">索尼 PS6 芯片疑遭曝光，AMD RDNA 5 驱动显示“ATLite1”已达 B0 修订</a>
+      <time datetime="2026-12-30T07:57:59+00:00">12/30 15:57</time>
+    </li>
+  </ul>
+</article>
+<article id="t0020">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">mh370</span><span class="badge">370</span><span class="badge">gpt-6.3</span>      </div>
+      <h3>AI 用 4 分钟破解马航 MH370 坠毁之谜？真相令人失望，模拟扫描被包装成真实发现</h3>
+<p class="summary">IT之家 12 月 30 日消息，X 用户 @ayro0x 昨日发帖称，OpenAI 最新 GPT-6.3 Astra 模型仅用 3 分钟 51 秒就找到了 MH370。相比之下，人类耗时 12 年，花费约 2 亿美元 （IT之家注：现汇率约合 13.36 亿元人民币） ，扫描超过 12 万平方公里海域，仍未找到飞机主体残骸。 这一消息很快在各大平台传播开来，仅 X 平台原文目前浏览量就已经超过 56 万次。但实际上，目前没有任何证据证明 AI 找到了飞机残骸。或者说，目前能找到的 GPT-6.3 Astra 关于 MH370 的唯一公开成果，是六天前发</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/db16d9a17c649354.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/058.htm" target="_blank" rel="noopener noreferrer">AI 用 4 分钟破解马航 MH370 坠毁之谜？真相令人失望，模拟扫描被包装成真实发现</a>
+      <time datetime="2026-12-30T07:39:26+00:00">12/30 15:39</time>
+    </li>
+  </ul>
+</article>
+<article id="t0021">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">mate</span><span class="badge">harmonyos</span><span class="badge">7.0.0.130</span>      </div>
+      <h3>华为 Mate XT 非凡大师三折叠手机获 HarmonyOS 7.0.0.130 升级，新增三分屏窗口等功能</h3>
+<p class="summary">IT之家 12 月 30 日消息，华为官方今日宣布，Mate XT 非凡大师初代三折叠手机开启鸿蒙 HarmonyOS 7.0.0.130 SP6 版本升级。据介绍，新版本桌面新增 AI 快捷栏，同时带来了智感畅行模式、待机屏保、三分屏窗口等功能。 ▲ IT之家开箱：华为 Mate XT 非凡大师图赏 IT之家附华为 Mate XT 非凡大师本次更新内容如下： 亮点功能 桌面 1. 桌面新增 AI 快捷栏 ，按住 AI 圆环可直接说话，点击可探索更多 AI 服务 (设置&gt; 桌面和个性化 &gt; 桌面设置 &gt; AI 快捷栏) 2. 新增待机屏保功能 ，可自定义</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/94763fade3585d0f.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/057.htm" target="_blank" rel="noopener noreferrer">华为 Mate XT 非凡大师三折叠手机获 HarmonyOS 7.0.0.130 升级，新增三分屏窗口等功能</a>
+      <time datetime="2026-12-30T07:36:55+00:00">12/30 15:36</time>
+    </li>
+  </ul>
+</article>
+<article id="t0022">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">headphones</span><span class="badge">tested</span><span class="badge">best</span>      </div>
+      <h3>The best headphones we tested in 2026 aren’t from Sony or Bose</h3>
+<p class="summary">From innovative ear cushions to easily replaceable batteries, two pairs of headphones stood out from the dozens we tested this year.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/0bc2a0106993fa82.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">ZDNet AI</span>
+      <a href="https://www.zdnet.com/tech/zdnet-best-headphones-of-2026" target="_blank" rel="noopener noreferrer">The best headphones we tested in 2026 aren’t from Sony or Bose</a>
+      <time datetime="2026-12-30T07:29:43+00:00">12/30 15:29</time>
+    </li>
+  </ul>
+</article>
+<article id="t0023">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">pop-ups</span><span class="badge">docs</span><span class="badge">away</span>      </div>
+      <h3>How to get the AI pop-ups in your Google Docs to go away</h3>
+<p class="summary">Here&#39;s what you need to do to get those pesky &#34;write with Gemini&#34; pop-ups to go away.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/0c6eff5ac3ba0e7f.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechCrunch AI</span>
+      <a href="https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs" target="_blank" rel="noopener noreferrer">How to get the AI pop-ups in your Google Docs to go away</a>
+      <time datetime="2026-12-30T07:27:00+00:00">12/30 15:27</time>
+    </li>
+  </ul>
+</article>
+<article id="t0024">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">kospi</span><span class="badge">sk-hynix</span>      </div>
+      <h3>三星电子 2026 年第四季度股价累计下跌 34%，创 26 年来最大单季跌幅</h3>
+<p class="summary">IT之家 12 月 30 日消息，据彭博社当地时间 12 月 30 日报道，由于市场对人工智能（AI）前景的担忧加剧，给存储芯片利润前景蒙上阴影，三星电子股价创下自 2000 年以来的最差单季表现。 周三（12 月 30 日）是韩国股市 2026 年的最后一个交易日。三星电子股价当日下跌 2.8%， 使其第四季度累计跌幅达到 34%，创下 26 年来最差季度表现 。 竞争对手 SK 海力士当日下跌 2.9%，同样创下自 2008 年以来的最大单季跌幅。 这轮下跌凸显出， 今年早些时候 AI 热潮的最大受益者，如今在市场质疑其增长可持续性的抛售潮中受创最深</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/fbf2f3dd99f14518.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/054.htm" target="_blank" rel="noopener noreferrer">三星电子 2026 年第四季度股价累计下跌 34%，创 26 年来最大单季跌幅</a>
+      <time datetime="2026-12-30T07:05:47+00:00">12/30 15:05</time>
+    </li>
+  </ul>
+</article>
+<article id="t0025">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">deepseek</span>      </div>
+      <h3>玉渊潭天：智谱等国产大模型企业正推进国产芯片适配工作，近期会有好消息发布</h3>
+<p class="summary">IT之家 12 月 30 日消息，据中央广播电视总台新媒体新闻专栏“玉渊潭天”报道，智谱等国产大模型企业正在推进国产芯片适配工作，并在实际模型开发中取得成效。 近期，就会有好消息发布 。 中国国产 AI 芯片的市场格局正在发生显著变化。上海财经大学特聘教授胡延平分享了一组行业内部的数据： 去年国产 AI 芯片整体市场份额约六成，今年预计将升至 80% 以上 。 目前，中国首个全国产十万卡 AI 超集群已经正式落成，并接入国家超算互联网。上面提到的智谱，今年建设的 1GW 级算力数据中心， 同样全部采用国产 AI 芯片 。 据IT之家此前报道，在 2026</p>    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/053.htm" target="_blank" rel="noopener noreferrer">玉渊潭天：智谱等国产大模型企业正推进国产芯片适配工作，近期会有好消息发布</a>
+      <time datetime="2026-12-30T07:05:16+00:00">12/30 15:05</time>
+    </li>
+  </ul>
+</article>
+<article id="t0026">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">oura</span><span class="badge">ring</span><span class="badge">got</span>      </div>
+      <h3>Got a new Oura Ring? 7 exceptional features I’d start using – from day one</h3>
+<p class="summary">Spot illness, beat jet lag, track nutrition – there’s way more to the Oura Ring than sleep-tracking.</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/f229f16f48ff51c3.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">ZDNet AI</span>
+      <a href="https://www.zdnet.com/tech/oura-ring-setup-settings-enable-features" target="_blank" rel="noopener noreferrer">Got a new Oura Ring? 7 exceptional features I’d start using – from day one</a>
+      <time datetime="2026-12-30T07:00:13+00:00">12/30 15:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0027">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">code</span><span class="badge">fbi</span><span class="badge">breach</span>      </div>
+      <h3>Google’s Gemini AI code breach is being investigated by the FBI</h3>
+<p class="summary">The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing &#34;a person familiar with the matter,&#34; the Financial Times reports that Google is working with the agency to resolve the inciden</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/1620b4bb885cdbb9.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">The Verge AI</span>
+      <a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" target="_blank" rel="noopener noreferrer">Google’s Gemini AI code breach is being investigated by the FBI</a>
+      <time datetime="2026-12-30T06:28:47+00:00">12/30 14:28</time>
+    </li>
+  </ul>
+</article>
+<article id="t0028">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">sli</span><span class="badge">dmark</span><span class="badge">5090</span>      </div>
+      <h3>没有 NVLink 接口也能组 SLI？英伟达 RTX 5090 双卡跑分跻身 3DMark 前三</h3>
+<p class="summary">IT之家 12 月 30 日消息，英伟达（NVIDIA）已逐步放弃消费级显卡的 SLI（可扩展链接接口）技术，但玩家没有放弃。 根据 Madness! 今日分享的测试结果，他成功在 RTX 50 系列显卡上解锁了 SLI 功能，然后使用两张华硕 RTX 5090 显卡完成 3DMark 基准测试，并在 Time Spy Extreme 排行榜中取得第三名的成绩，一举打入 3DMark “名人堂”。 该测试平台采用了两张经过水冷改造的华硕 RTX 5090 显卡，以及英特尔酷睿 i9-14900K 处理器，最终 3DMark Time Spy Extrem</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/ba5c61e80228f300.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/039.htm" target="_blank" rel="noopener noreferrer">没有 NVLink 接口也能组 SLI？英伟达 RTX 5090 双卡跑分跻身 3DMark 前三</a>
+      <time datetime="2026-12-30T06:08:07+00:00">12/30 14:08</time>
+    </li>
+  </ul>
+</article>
+<article id="t0029">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">tech</span><span class="badge">top</span><span class="badge">like</span>      </div>
+      <h3>Top Tech 2027</h3>
+<p class="summary">2026 will go down as one of the weirder years in tech. On the doorstep of 2027, nobody is quite sure what to expect. But let’s make a few predictions nonetheless. Much of the activity this year will revolve around either keeping the AI boom going—like power-grid-aware data center</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/9332b43e112507c9.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IEEE Spectrum AI</span>
+      <a href="https://spectrum.ieee.org/special-reports/top-tech-2027" target="_blank" rel="noopener noreferrer">Top Tech 2027</a>
+      <time datetime="2026-12-30T05:51:35+00:00">12/30 13:51</time>
+    </li>
+  </ul>
+</article>
+<article id="t0030">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">dabus</span>      </div>
+      <h3>最高法：人工智能系统不能作为专利法意义上的发明人</h3>
+<p class="summary">IT之家 12 月 30 日消息，最高人民法院知识产权法庭今日发文，称人工智能系统不能作为专利法意义上的发明人。 据介绍，史蒂芬 ·L· 泰勒（Stephen·Lee·Thaler，以下简称泰勒）向包括我国在内的全球 18 个主要法域提出同族专利申请，并要求将其人工智能系统“达布斯（DABUS）”登记为发明人。 近日，最高人民法院知识产权法庭对泰勒提起的发明专利申请驳回复审行政纠纷案件作出终审判决， 明确人工智能系统不属于民事主体，不能被认定为专利法意义上的发明人 。该认定与目前全球大部分法域认定结果相同。 IT之家附本案基本案情： 泰勒在涉案专利申请文</p>    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/031.htm" target="_blank" rel="noopener noreferrer">最高法：人工智能系统不能作为专利法意义上的发明人</a>
+      <time datetime="2026-12-30T05:34:09+00:00">12/30 13:34</time>
+    </li>
+  </ul>
+</article>
+<article id="t0032">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">dram</span><span class="badge">apple</span><span class="badge">hbm</span>      </div>
+      <h3>消息称三星向苹果提出移动 DRAM 涨价约 30%，对方已接受</h3>
+<p class="summary">IT之家 12 月 30 日消息，据《首尔经济日报》（서울경제）韩国时间 12 月 30 日报道，智能手机所搭载的存储芯片价格走势正出现明显分化。 预测显示，明年（2027 年）第一季度移动 DRAM 固定交易价将环比大涨最高 21%，而同期用于智能手机的 NAND 闪存产品 UFS 固定交易价却将下跌 8%。 分析指出，存储厂商将产能集中投向人工智能（AI）服务器用的高附加值 DRAM，导致移动 DRAM 供应趋紧；相比之下，NAND 闪存则面临终端需求低迷与库存压力的双重夹击，价格下行压力持续加大。 根据 IT 市场调研机构群智咨询（Sigmaint</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/6c95b4133d454dfc.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/025.htm" target="_blank" rel="noopener noreferrer">消息称三星向苹果提出移动 DRAM 涨价约 30%，对方已接受</a>
+      <time datetime="2026-12-30T05:10:28+00:00">12/30 13:10</time>
+    </li>
+  </ul>
+</article>
+<article id="t0033">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">companies</span><span class="badge">funded</span><span class="badge">explosion</span>      </div>
+      <h3>Nvidia funded an explosion of AI companies — now it might leave them hanging</h3>
+<p class="summary">Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The industry was built with a great deal of support from Nvidia. The chipmaker has invested in neoclouds such as CoreWeave, Crusoe,</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/6302b073fe9e2419.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">The Verge AI</span>
+      <a href="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing" target="_blank" rel="noopener noreferrer">Nvidia funded an explosion of AI companies — now it might leave them hanging</a>
+      <time datetime="2026-12-30T05:00:00+00:00">12/30 13:00</time>
+    </li>
+  </ul>
+</article>
+<article id="t0034">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">zero</span><span class="badge">air</span><span class="badge">ces</span>      </div>
+      <h3>雷神预告 ZERO Air 15 轻薄游戏本赛车版，CES 2027 展出</h3>
+<p class="summary">IT之家 12 月 30 日消息，雷神 (THUNDEROBOT) 今日宣布将在 CES 2027 展出 全新 ZERO Air 15 轻薄游戏本的赛车版 。其 A 面以白色为基调，红黑两色点缀塑造出醒目的车道图案。 2026 款 ZERO Air 15 搭载英特尔酷睿 Ultra 3x6H &#34;Panther Lake 4844&#34; 处理器、NVIDIA（英伟达）GeForce RTX 5060 / 5070 笔记本电脑 GPU。其采用镁合金材质、均热板散热， 在 1.54kg 的机身内支持 160W 性能释放 。 IT之家注意到， 雷神此前展出过赛道版的</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/d5ff39a36559d30d.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/020.htm" target="_blank" rel="noopener noreferrer">雷神预告 ZERO Air 15 轻薄游戏本赛车版，CES 2027 展出</a>
+      <time datetime="2026-12-30T04:55:33+00:00">12/30 12:55</time>
+    </li>
+  </ul>
+</article>
+<article id="t0035">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">neo</span>      </div>
+      <h3>OpenAI 押注的 1X NEO 机器人终于交付，但首批用户仅限团队亲友</h3>
+<p class="summary">IT之家 12 月 30 日消息，获得 OpenAI 投资的人形机器人初创公司 1X 已开始交付其家用机器人 NEO，不过首批用户并非普通消费者，而是公司团队成员的亲友。 1X CEO 贝恩特 · 伯尔尼希（Bernt Børnich）当地时间 12 月 29 日发布年终公开信，宣布公司已于本月启动首批交付，产品仍处于早期阶段，暂时只向有限用户开放。 1X NEO 此前以 2 万美元 （IT之家注：现汇率约合 13.4 万元人民币） 的价格开放预订，消费者也可以选择每月支付 499 美元 （现汇率约合 3,334 元人民币） 订阅使用。 根据 1X 公布</p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/4f7f2c8ab0d3617d.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">IT之家</span>
+      <a href="https://www.ithome.com/1/050/017.htm" target="_blank" rel="noopener noreferrer">OpenAI 押注的 1X NEO 机器人终于交付，但首批用户仅限团队亲友</a>
+      <time datetime="2026-12-30T04:47:40+00:00">12/30 12:47</time>
+    </li>
+  </ul>
+</article>
+<article id="t0036">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">helen</span><span class="badge">toner</span><span class="badge">quoting</span>      </div>
+      <h3>Quoting Helen Toner</h3>
+<p class="summary">If Google&#39;s model weights were not stolen, they should make that crystal clear immediately. The current announcement makes it sound like the weights might indeed have been taken, which would be the first known case of this happening to a leading AI company. — Helen Toner , respon</p>    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">Simon Willison</span>
+      <a href="https://simonwillison.net/2026/Dec/30/helen-toner" target="_blank" rel="noopener noreferrer">Quoting Helen Toner</a>
+      <time datetime="2026-12-30T04:44:22+00:00">12/30 12:44</time>
+    </li>
+  </ul>
+</article>
+<article id="t0059">
+  <div class="head">
+    <div class="body">
+      <div class="row">
+<span class="badge">2027</span><span class="badge">agent</span><span class="badge">compute</span>      </div>
+      <h3>【DEAT 專欄】從 AI 硬體大國到智慧服務經濟：展望 2027 臺灣數位平台產業新局</h3>
+<p class="summary">文／台灣數位平台經濟協會（DEAT） 想像 2027 年的某個早晨，出門前對手機說出今天的行程，AI 助理便能根據會議時間、即時交通資訊與個人偏好，協助規劃路線、比較叫車與共享運具，甚至安排午餐及預約其他生活服務。當使用者完成確認和必要授權，一連串原本需要切換多個 App 才能處理的事情，就有機會在同一個介面完成。 這樣的情境，反映了 2026 年數位平台產業值得關注的變化。臺灣擁有全球領先的半導體與 AI 硬體產業，同時也具備普及的數位支付、交通媒合、外送、共享租賃與線上學習服務。隨著 AI 技術逐漸進入實際營運流程，如何讓這些既有優勢相互連結，將是 </p>    </div>
+    <div class="thumb">
+      <img src="../img/2026-12-31/42a2c2d1a1f2c9cd.webp"
+           alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           onerror="this.parentNode.remove()">
+    </div>
+  </div>
+  <ul class="links">
+    <li>
+      <span class="src">TechOrange 科技報橘</span>
+      <a href="https://techorange.com/2026/12/30/ai-cheaper-to-use-pricier-to-build-2027" target="_blank" rel="noopener noreferrer">GPU 租金恐再翻倍、AI 用起來卻更便宜：投資人看 2027 年，前沿實驗室定價權將面臨考驗</a>
+      <time datetime="2026-12-29T19:47:42+00:00">12/30 03:47</time>
+    </li>
+    <li>
+      <span class="src">TechOrange 科技報橘</span>
+      <a href="https://techorange.com/2026/12/30/deat-ai-agent" target="_blank" rel="noopener noreferrer">【DEAT 專欄】從 AI 硬體大國到智慧服務經濟：展望 2027 臺灣數位平台產業新局</a>
+      <time datetime="2026-12-29T19:11:17+00:00">12/30 03:11</time>
+    </li>
+  </ul>
+</article>
+</div>
+<footer>
+  <div>由 <code>auto_report_news</code> 自動產生 · 分群為機器判定，摘要僅供快速瀏覽，細節請點原文。</div>
+  <div class="srcs">來源：DIGITIMES · IEEE Spectrum AI · INSIDE · IT之家 · Simon Willison · TechCrunch AI · TechOrange 科技報橘 · The Verge AI · ZDNet AI · iThome · 數位時代 · 科技新報 TechNews</div>
+</footer>
+</div>
+</body>
+</html>
